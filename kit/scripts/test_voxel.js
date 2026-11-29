@@ -25,8 +25,16 @@ const Voxel = globalThis.Voxel;
 const colour = Uint8Array.from([1, 1, 2, 2,  3, 3, 3, 3]);
 const layer = Uint8Array.from([1, 1, 1, 0,  2, 2, 1, 1]);
 const r = Voxel.runs(colour, layer, 4, 2);
-check(JSON.stringify(r) === JSON.stringify([0, 0, 2, 1, 1,  2, 0, 1, 1, 2,  0, 1, 2, 2, 3,  2, 1, 2, 1, 3]),
+check(JSON.stringify(r) === JSON.stringify([0, 0, 2, 1, 1, 0,  2, 0, 1, 1, 2, 0,  0, 1, 2, 2, 3, 0,  2, 1, 2, 1, 3, 0]),
   'runs join equal pixels in a row and skip layer 0: ' + JSON.stringify(r));
+// inner: a 5 x 5 square of layer 1 is 1 on its edge, 2 a step in and 3 at its centre
+const sq = new Uint8Array(49); for (let y = 1; y < 6; y++) for (let x = 1; x < 6; x++) sq[y * 7 + x] = 1;
+const d = Voxel.inner(sq, 7, 7, 9);
+check(d[1 * 7 + 1] === 1 && d[2 * 7 + 2] === 2 && d[3 * 7 + 3] === 3 && d[0] === 0, 'inner counts the steps in from the edge: ' + [d[8], d[16], d[24], d[0]]);
+check(Voxel.inner(sq, 7, 7, 2)[3 * 7 + 3] === 2, 'inner stops at its cap');
+// with the distances, a run breaks where the depth changes
+const r2 = Voxel.runs(new Uint8Array(49).fill(4), sq, 7, 7, d);
+check(r2.length / 6 === 1 + 3 + 5 + 3 + 1, 'runs split at a change of distance (rows of 1, 3, 5, 3 and 1 runs): ' + r2.length / 6);
 
 // no WebGL2 here: the view cannot draw, and the controls still work
 const cv = El('canvas'); cv.width = 384; cv.height = 272; cv.getContext = () => null;

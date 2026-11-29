@@ -9,9 +9,12 @@
 //     canvas    the canvas to draw on, over the game's own
 //     palette   [[r, g, b], ...] for the colour indices the page passes
 //     width, height   the picture's size in pixels
-//     layers    [{ z, depth }, ...] indexed by layer number from 1 (0 is no block): z is how far
-//               in front of the screen a layer's blocks start, depth how far they stand out, in
-//               the picture's pixels
+//     layers    [{ z, depth, round }, ...] indexed by layer number from 1 (0 is no block): z is
+//               how far in front of the screen a layer's blocks start, depth how far they stand
+//               out, in the picture's pixels. With round (a number of pixels), a block is as
+//               deep as the layer only that far inside its shape, and thinner towards the edge,
+//               centred on the layer, so a shape bulges like a cushion rather than standing
+//               flat (a pixel-art voxeliser's trick: depth from the silhouette)
 //     controls  an element to fill with the camera's controls: Turn and Tilt sliders, each with
 //               its angle written beside it, and a Face on button; dragging the canvas turns and
 //               tilts too, and the wheel moves the camera nearer or further
@@ -20,7 +23,8 @@
 //                           by row; more pairs after the first add their blocks too, so a
 //                           backdrop can lie whole behind the pixels drawn over it
 //   v.ok                    false where the browser has no WebGL2 (the page hides its button)
-//   v.view, v.set({ yaw, pitch, dist }), Voxel.runs(colour, layer, width, height)
+//   v.view, v.set({ yaw, pitch, dist }), Voxel.runs(colour, layer, width, height, inner)
+//   Voxel.inner(layer, width, height, cap)   each pixel's distance inside its layer's shape
 // Each row's pixels of one colour and layer are joined into one block, so a picture costs a few
 // thousand blocks, drawn in one call.
 (function (root) {
@@ -28,7 +32,27 @@
   const VIEW0 = { yaw: -22, pitch: 16, dist: 1 };
 
   // the blocks for a picture: x, y, width, layer and colour of each run of equal pixels in a row
-  function runs(colour, layer, W, H) {
+  // how far each pixel is inside the shape of its layer, in steps of one pixel any way (diagonals
+  // too), up to cap: 1 on the edge. Two passes of a chamfer distance.
+  function inner(layer, W, H, cap) {
+    const d = new Uint8Array(W * H);
+    const same = (o, x, y) => x >= 0 && y >= 0 && x < W && y < H && layer[y * W + x] === layer[o];
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const o = y * W + x; if (!layer[o]) continue;
+      let m = cap;
+      for (const [dx, dy] of [[-1, 0], [-1, -1], [0, -1], [1, -1]]) m = Math.min(m, same(o, x + dx, y + dy) ? d[o + dy * W + dx] + 1 : 1);
+      d[o] = m;
+    }
+    for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) {
+      const o = y * W + x; if (!layer[o]) continue;
+      let m = d[o];
+      for (const [dx, dy] of [[1, 0], [1, 1], [0, 1], [-1, 1]]) m = Math.min(m, same(o, x + dx, y + dy) ? d[o + dy * W + dx] + 1 : 1);
+      d[o] = m;
+    }
+    return d;
+  }
+
+  function runs(colour, layer, W, H, inn) {
     const out = [];
     for (let y = 0; y < H; y++) {
       let x = 0;
@@ -37,8 +61,9 @@
         if (!L) { x++; continue; }
         const c = colour[o];
         let e = x + 1;
-        while (e < W && layer[y * W + e] === L && colour[y * W + e] === c) e++;
-        out.push(x, y, e - x, L, c);
+        const k = inn ? inn[o] : 0;
+        while (e < W && layer[y * W + e] === L && colour[y * W + e] === c && (!inn || inn[y * W + e] === k)) e++;
+        out.push(x, y, e - x, L, c, k);
         x = e;
       }
     }
@@ -169,13 +194,22 @@ void main() { o = vec4(col, 1.0); }`;
       last = true;
       if (!api.ok) return;
       let r = [];
-      for (let k = 0; k < pairs.length; k += 2) { const q = runs(pairs[k], pairs[k + 1], W, H); for (let i = 0; i < q.length; i++) r.push(q[i]); }
-      const n = r.length / 5;
+      const cap = Math.max(0, ...layers.map(L => L.round || 0));
+      for (let k = 0; k < pairs.length; k += 2) {
+        const inn = cap ? inner(pairs[k + 1], W, H, cap) : null;
+        const q = runs(pairs[k], pairs[k + 1], W, H, inn); for (let i = 0; i < q.length; i++) r.push(q[i]);
+      }
+      const n = r.length / 6;
       if (data.length < n * 9) data = new Float32Array(n * 9 * 2);
-      for (let i = 0, j = 0; i < r.length; i += 5, j += 9) {
+      for (let i = 0, j = 0; i < r.length; i += 6, j += 9) {
         const L = layers[r[i + 3] - 1], c = pal[r[i + 4]];
         data[j] = r[i]; data[j + 1] = r[i + 1]; data[j + 2] = r[i + 2]; data[j + 3] = 1;
-        data[j + 4] = L.z; data[j + 5] = L.depth;
+        let z = L.z, dep = L.depth;
+        if (L.round) {                                   // a quarter circle from the edge in
+          const t = Math.min(r[i + 5], L.round) / L.round, f = Math.sqrt(1 - (1 - t) * (1 - t));
+          dep = Math.max(1, L.depth * f); z = L.z + (L.depth - dep) / 2;
+        }
+        data[j + 4] = z; data[j + 5] = dep;
         data[j + 6] = c[0] / 255; data[j + 7] = c[1] / 255; data[j + 8] = c[2] / 255;
       }
       count = n;
@@ -203,5 +237,5 @@ void main() { o = vec4(col, 1.0); }`;
     return api;
   }
 
-  root.Voxel = { attach, runs, VIEW0 };
+  root.Voxel = { attach, runs, inner, VIEW0 };
 })(typeof window !== 'undefined' ? window : globalThis);

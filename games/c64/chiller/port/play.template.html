@@ -403,7 +403,7 @@ const fx = (function () {
   // behind the scenery ($D01B set) sits inside it, and the other sprites stand in front of it
   const voxCv = $('pl-vox'), voxCtl = $('pl-vox-ctl');
   const vox = Voxel.attach(voxCv, { palette: RGB, width: 384, height: 272, controls: voxCtl,
-    layers: [{ z: -3, depth: 3 }, { z: 0, depth: 7 }, { z: 0, depth: 3 }, { z: 9, depth: 3 }],
+    layers: [{ z: -3, depth: 3 }, { z: 0, depth: 9, round: 4 }, { z: 0, depth: 4, round: 3 }, { z: 10, depth: 6, round: 3 }],
     onChange() { if (rt && mode === 'vox' && (paused || !running)) MODES.vox(); } });
   if (!vox.ok) document.querySelector('#pl-view [data-view="vox"]').hidden = true;
   const back = new Uint8Array(384 * 272), lay1 = new Uint8Array(384 * 272).fill(1), all = new Uint8Array(384 * 272);
