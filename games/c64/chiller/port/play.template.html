@@ -89,6 +89,20 @@ th{font-weight:700;color:var(--ink-soft)}
 .pl-vox-ctl input[type=range]{width:110px}
 .pl-vox-ctl .vox-deg{font:12px var(--fm);min-width:3.2em;color:var(--ink-soft)}
 #pl-vox{cursor:grab;touch-action:none}
+#pl-vox.vox-picking{cursor:crosshair}
+.pl-vox-edit{margin-top:12px;padding:12px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2)}
+.pl-vox-edit[hidden]{display:none}
+.pl-vox-edit .ve-head{margin:0 0 10px;font-size:14px;color:var(--ink-soft)}
+.pl-vox-edit .ve-body{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.pl-vox-edit .ve-body[hidden]{display:none}
+.pl-vox-edit .ve-grid{cursor:crosshair;border-radius:3px;max-width:100%}
+.pl-vox-edit .ve-tools{flex:1;min-width:240px}
+.pl-vox-edit .ve-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:13px}
+.pl-vox-edit .ve-row>span:first-child{min-width:6.5em;color:var(--ink-soft)}
+.pl-vox-edit .ve-row button{font-size:13px;padding:4px 9px}
+.pl-vox-edit .ve-val{font:13px var(--fm);min-width:2.4em;text-align:center}
+.pl-vox-edit .ve-hint{font-size:12px;color:var(--ink-mute);flex-basis:100%}
+.pl-vox-edit .ve-note{font-size:12px;color:var(--ink-mute);margin:4px 0 0;min-height:1em}
 .pl-levels{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
 .pl-levels span{font-size:14px;color:var(--ink-soft);margin-right:4px}
 .pl-levels button{font-size:13px;padding:6px 10px}
@@ -210,6 +224,11 @@ section table{margin:6px 0 18px}
     <div class="pl-levels pl-vox-ctl" id="pl-vox-ctl" hidden aria-label="The camera for the 3D view">
       <span>Camera</span>
     </div>
+    <div class="pl-levels" id="pl-vox-edit-row" hidden>
+      <span>Shapes</span>
+      <button type="button" id="pl-vox-edit-on" aria-pressed="false" title="Click a block to change the depth and shape of the tile or sprite frame it belongs to">✏️ Shape editor</button>
+    </div>
+    <div class="pl-vox-edit" id="pl-vox-edit" hidden aria-label="The shape editor"></div>
     <div class="pl-levels" id="pl-art-options" hidden aria-label="Parallax artwork">
       <span>Artwork</span>
       <label class="pl-painted"><input type="checkbox" id="pl-painted"> Painted scenery</label>
@@ -296,6 +315,7 @@ section table{margin:6px 0 18px}
 <script src="../../lib/sound.js"></script>
 <script src="../../lib/play-controls.js"></script>
 <script src="../../lib/voxel.js"></script>
+<script src="../../lib/voxel-edit.js"></script>
 <!-- port -->
 <script>
 /* the page: the port on a virtual PAL clock, drawn each frame, the keyboard and the joystick */
@@ -402,10 +422,59 @@ const fx = (function () {
   // over it each pixel of the characters' foreground stands out as scenery, a sprite the game puts
   // behind the scenery ($D01B set) sits inside it, and the other sprites stand in front of it
   const voxCv = $('pl-vox'), voxCtl = $('pl-vox-ctl');
-  const vox = Voxel.attach(voxCv, { palette: RGB, width: 384, height: 272, controls: voxCtl,
-    layers: [{ z: -3, depth: 3 }, { z: 0, depth: 9, round: 4 }, { z: 0, depth: 4, round: 3 }, { z: 10, depth: 6, round: 3 }],
-    onChange() { if (rt && mode === 'vox' && (paused || !running)) MODES.vox(); } });
+  const VOX_LAYERS = [{ z: -3, depth: 3 }, { z: 0, depth: 9, round: 4 }, { z: 0, depth: 4, round: 3 }, { z: 10, depth: 6, round: 3 }];
+  const vox = Voxel.attach(voxCv, { palette: RGB, width: 384, height: 272, controls: voxCtl, layers: VOX_LAYERS,
+    onChange() { if (rt && mode === 'vox' && (paused || !running)) MODES.vox(); },
+    onPick(hit) { if (!editing) return; if (hit.item >= 0) { ed.open(describe(hit.item)); vox.focus(hit.item); } else vox.focus(null); } });
   if (!vox.ok) document.querySelector('#pl-view [data-view="vox"]').hidden = true;
+  // The shape editor (site/lib/voxel-edit.js). Each pixel is numbered by what it was drawn from:
+  // a character, by its set ($D018), its code and whether it is multicolour (item below 8192),
+  // or a sprite frame, by its pointer and whether it is multicolour (8192 on); and by its place
+  // in that tile or frame, counted in the chip's own pixels (two screen pixels wide in multicolour)
+  const SPR = 8192, hex2 = n => '$' + n.toString(16).toUpperCase().padStart(2, '0');
+  const keyOf = i => i < SPR ? 'c' + (i >> 9) + '.' + (i & 255) + (i & 256 ? 'm' : '') : 's' + ((i - SPR) >> 1) + ((i - SPR) & 1 ? 'm' : '');
+  let editing = false;
+  const edPanel = $('pl-vox-edit'), edBtn = $('pl-vox-edit-on');
+  const ed = VoxelEdit.attach({ panel: edPanel, store: 'gamesexplained.voxel.c64.chiller', layers: VOX_LAYERS, palette: RGB, keyOf,
+    onChange() { if (rt && mode === 'vox') MODES.vox(); } });
+  edBtn.addEventListener('click', () => {
+    editing = !editing; edBtn.setAttribute('aria-pressed', String(editing));
+    edPanel.hidden = !editing; voxCv.classList.toggle('vox-picking', editing);
+    vox.focus(editing && ed.current ? ed.current.item : null);
+  });
+  // what a picked item looks like: its pixels in the colours it has on this screen
+  function describe(item) {
+    const M = rt.M, v = rt.chips.vic, scr = (v[0x18] >> 4) << 10, cr = rt.chips.colour;
+    if (item < SPR) {
+      const set = item >> 9, code = item & 255, multi = !!(item & 256), chars = set << 11;
+      let cc = 1, count = 0;
+      for (let k = 0; k < 1000; k++) if (M[scr + k] === code && (!!(cr[k] & 8) && !!(v[0x16] & 0x10)) === multi) { if (!count) cc = cr[k] & 15; count++; }
+      const w = multi ? 4 : 8, colours = new Uint8Array(w * 8).fill(255);
+      for (let y = 0; y < 8; y++) {
+        const g = M[chars + code * 8 + y];
+        for (let x = 0; x < w; x++) {
+          if (multi) { const p = (g >> (6 - 2 * x)) & 3; colours[y * w + x] = p === 0 ? 255 : p === 1 ? v[0x22] & 15 : p === 2 ? v[0x23] & 15 : cc & 7; }
+          else colours[y * w + x] = (g >> (7 - x)) & 1 ? cc : 255;
+        }
+      }
+      return { item, key: keyOf(item), label: 'Tile ' + code + ' (' + hex2(code) + (multi ? ', multicolour' : '') + ')', w, h: 8, colours, layer: 2, count, wide: multi ? 2 : 1 };
+    }
+    const ptr = (item - SPR) >> 1, mc = (item - SPR) & 1, data = ptr * 64;
+    let n0 = -1, count = 0;
+    for (let n = 0; n < 8; n++) if ((v[0x15] >> n & 1) && M[scr + 0x3F8 + n] === ptr && (v[0x1C] >> n & 1) === mc) { if (n0 < 0) n0 = n; count++; }
+    const sc = n0 < 0 ? 1 : v[0x27 + n0] & 15, m0 = v[0x25] & 15, m1 = v[0x26] & 15;
+    const w = mc ? 12 : 24, colours = new Uint8Array(w * 21).fill(255);
+    for (let r = 0; r < 21; r++) {
+      const bits = (M[data + r * 3] << 16) | (M[data + r * 3 + 1] << 8) | M[data + r * 3 + 2];
+      for (let x = 0; x < w; x++) {
+        if (mc) { const p = (bits >> (22 - 2 * x)) & 3; colours[r * w + x] = p === 0 ? 255 : p === 1 ? m0 : p === 2 ? sc : m1; }
+        else colours[r * w + x] = (bits >> (23 - x)) & 1 ? sc : 255;
+      }
+    }
+    const behind = n0 >= 0 && (v[0x1B] >> n0 & 1);
+    return { item, key: keyOf(item), label: 'Sprite frame ' + ptr + ' (' + hex2(ptr) + (mc ? ', multicolour' : '') + ')', w, h: 21, colours, layer: behind ? 3 : 4, count, wide: mc ? 2 : 1 };
+  }
+  const voxItem = new Int32Array(384 * 272), voxCell = new Int16Array(384 * 272);
   const back = new Uint8Array(384 * 272), lay1 = new Uint8Array(384 * 272).fill(1), all = new Uint8Array(384 * 272);
   const spMask = new Uint8Array(384 * 272), voxLayer = new Uint8Array(384 * 272);
   const parallax = ChillerParallax.create();
@@ -427,17 +496,34 @@ const fx = (function () {
       for (let n = 0; n < 8; n++) {
         if (!(v[0x15] >> n & 1)) continue;
         const x = (v[2 * n] | ((v[0x10] >> n & 1) << 8)) + 8, y = v[2 * n + 1] + 1 - 16;
-        boxes.push([x, y, x + 24 * (1 + (v[0x1D] >> n & 1)), y + 21 * (1 + (v[0x17] >> n & 1)), v[0x1B] >> n & 1]);
+        const ex = v[0x1D] >> n & 1, ey = v[0x17] >> n & 1, mc = v[0x1C] >> n & 1, ptr = rt.M[(((v[0x18] >> 4) << 10)) + 0x3F8 + n];
+        boxes.push([x, y, x + 24 * (1 + ex), y + 21 * (1 + ey), v[0x1B] >> n & 1, ex, ey, mc, SPR + ptr * 2 + mc]);
       }
+      const M = rt.M, cr = rt.chips.colour, ys = v[0x11] & 7, xs = v[0x16] & 7, mcm = v[0x16] & 0x10;
+      const scr = (v[0x18] >> 4) << 10, cset = ((v[0x18] >> 1) & 7) << 9;
       for (let i = 0; i < voxLayer.length; i++) {
+        const x = i % 384, y = (i / 384) | 0;
+        voxItem[i] = -1; voxCell[i] = -1;
         if (spMask[i]) {
-          const x = i % 384, y = (i / 384) | 0;
-          let behind = 0;
-          for (const b of boxes) if (x >= b[0] && x < b[2] && y >= b[1] && y < b[3]) { behind = b[4]; break; }
-          voxLayer[i] = behind ? 3 : 4;
-        } else voxLayer[i] = inside(i) && bg[i] !== b0 ? 2 : 0;
+          let b = null;
+          for (const q of boxes) if (x >= q[0] && x < q[2] && y >= q[1] && y < q[3]) { b = q; break; }
+          voxLayer[i] = b && b[4] ? 3 : 4;
+          if (b) {
+            const sx = (x - b[0]) >> b[5], r = (y - b[1]) >> b[6];
+            voxItem[i] = b[8]; voxCell[i] = b[7] ? r * 12 + (sx >> 1) : r * 24 + sx;
+          }
+        } else if (inside(i) && bg[i] !== b0) {
+          voxLayer[i] = 2;
+          const ly = y + 16 - 0x30 - ys, tx = x - 32 - xs;
+          if (ly >= 0 && ly < 200 && tx >= 0 && tx < 320) {
+            const k = (ly >> 3) * 40 + (tx >> 3), code = M[scr + k], multi = mcm && (cr[k] & 8);
+            voxItem[i] = cset | (multi ? 256 : 0) | code;
+            voxCell[i] = multi ? (ly & 7) * 4 + ((tx & 7) >> 1) : (ly & 7) * 8 + (tx & 7);
+          }
+        } else voxLayer[i] = 0;
       }
-      vox.draw(back, lay1, all, voxLayer);
+      const pass = ed.apply({ colour: all, layer: voxLayer, item: voxItem, cell: voxCell });
+      vox.draw({ colour: back, layer: lay1 }, pass);
     },
     // Torchlight: the whole screen dark but for a pool of light round the boy that flickers like a
     // flame; enemies outside it show only as two faint eyes
@@ -550,7 +636,8 @@ const fx = (function () {
     mode = m === 'flat' ? null : m;
     $('pl-art-options').hidden = mode !== 'parallax';
     cvx.hidden = !mode || mode === 'layers' || mode === 'vox'; lay.hidden = mode !== 'layers';
-    voxCv.hidden = voxCtl.hidden = mode !== 'vox';
+    voxCv.hidden = voxCtl.hidden = $('pl-vox-edit-row').hidden = mode !== 'vox';
+    edPanel.hidden = mode !== 'vox' || !editing;
     if (rt) frame();
   }
   return { frame, set, get mode() { return mode; } };

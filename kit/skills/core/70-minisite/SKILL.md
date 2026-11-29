@@ -757,7 +757,13 @@ number per pixel, from the memory and video registers it already reads,
 so the view changes nothing in the game. Faces are shaded by the way
 they point, so the depth reads without colour. Hide the view's button
 where `ok` is false (no WebGL2). The header of `site/lib/voxel.js`
-gives the options.
+gives the options. A page that also numbers each pixel by what it was
+drawn from (a tile, a sprite frame) and its place in it can add
+`../../lib/voxel-edit.js`: the viewer clicks a block and paints the
+depth of that item's pixels, which changes it wherever it is drawn.
+The shapes are only depth numbers, kept in the viewer's browser and
+exported as a file; a set worth keeping can ship with the page through
+the `shapes` option.
 
 A Play tab has no Start again or Reset button, since reloading the page
 starts the game again. It has a Pause button only for a game whose
