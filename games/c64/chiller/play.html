@@ -84,6 +84,11 @@ th{font-weight:700;color:var(--ink-soft)}
 .pl-painted{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
 .pl-painted input{width:16px;height:16px}
 .pl-levels[hidden]{display:none}
+.pl-vox-ctl .vox-slider{display:flex;align-items:center;gap:6px;font-size:13px}
+.pl-vox-ctl .vox-slider span{margin-right:0}
+.pl-vox-ctl input[type=range]{width:110px}
+.pl-vox-ctl .vox-deg{font:12px var(--fm);min-width:3.2em;color:var(--ink-soft)}
+#pl-vox{cursor:grab;touch-action:none}
 .pl-levels{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
 .pl-levels span{font-size:14px;color:var(--ink-soft);margin-right:4px}
 .pl-levels button{font-size:13px;padding:6px 10px}
@@ -154,6 +159,7 @@ section table{margin:6px 0 18px}
       <canvas id="pl-cv" width="384" height="272" role="img" aria-label="The Commodore 64 screen of Chiller"></canvas>
       <canvas id="pl-fx" class="pl-3d" width="768" height="544" hidden role="img" aria-label="The game drawn another way, as the View row sets"></canvas>
       <div id="pl-layers" hidden role="group" aria-label="The video chip's layers as a stack of ten panes, each labelled"><div class="stage"></div><div class="ctl"><label>Spread <input type="range" min="8" max="100" value="40" data-l="gap"></label><label>Zoom <input type="range" min="-900" max="300" value="-420" data-l="zoom"></label><button type="button" data-l="reset">Reset the view</button></div><p class="key">Drag to turn the stack. Back to front: <b>BG</b> the border and background colour, <b>CH</b> the characters (the scenery and the score), then a pane for each sprite, <b>S0</b> to <b>S7</b>. S0 is the one you steer; S2 to S6 are the enemies, each on its path script. A sprite the game puts behind the scenery slides back behind CH; a dashed pane is a sprite switched off.</p></div>
+      <canvas id="pl-vox" class="pl-3d pl-native" width="1536" height="1088" hidden role="img" aria-label="The game rebuilt as a model and seen from the camera's angle: the backdrop at the back, the scenery standing out of it, the sprites in front. Drag to swing the camera."></canvas>
       <div class="pl-race" id="pl-race" hidden><span id="pl-race-msg"></span> <button type="button" id="pl-race-go">👻 Race your ghost</button> <button type="button" id="pl-race-no" aria-label="No thanks">✕</button></div>
       <div class="pl-over" id="pl-over"><span id="pl-over-msg">Loading the game's bytes…</span></div>
     </div>
@@ -199,6 +205,10 @@ section table{margin:6px 0 18px}
       <button type="button" data-view="layers" aria-pressed="false" title="The video chip's layers pulled apart: border and background, the sprites behind the scenery, the characters, the sprites in front">Layers</button>
       <button type="button" data-view="parallax" aria-pressed="false" title="A forest remix with distant trees, moonlight, mist and foreground branches">Parallax</button>
       <button type="button" data-view="torch" aria-pressed="false" title="Darkness, but for the light the boy carries; enemies beyond it are two eyes">Torchlight</button>
+      <button type="button" data-view="vox" aria-pressed="false" title="The game rebuilt as a model, the scenery and sprites standing out as blocks, seen from an angle you choose">3D</button>
+    </div>
+    <div class="pl-levels pl-vox-ctl" id="pl-vox-ctl" hidden aria-label="The camera for the 3D view">
+      <span>Camera</span>
     </div>
     <div class="pl-levels" id="pl-art-options" hidden aria-label="Parallax artwork">
       <span>Artwork</span>
@@ -305,6 +315,7 @@ section table{margin:6px 0 18px}
 <script src="../../lib/crt.js"></script>
 <script src="../../lib/sound.js"></script>
 <script src="../../lib/play-controls.js"></script>
+<script src="../../lib/voxel.js"></script>
 <script>
 /* port/src/kernal.js */
 // Stand-ins for the four KERNAL routines Chiller calls with the KERNAL banked in: the tail of the
@@ -3493,6 +3504,16 @@ const fx = (function () {
     g.addColorStop(0, 'rgba(255,255,255,' + a + ')'); g.addColorStop(0.25, rgba(n, a * 0.9)); g.addColorStop(1, rgba(n, 0));
     c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
   };
+  // 3D: the picture rebuilt as blocks (site/lib/voxel.js). The backdrop is one layer at the back;
+  // over it each pixel of the characters' foreground stands out as scenery, a sprite the game puts
+  // behind the scenery ($D01B set) sits inside it, and the other sprites stand in front of it
+  const voxCv = $('pl-vox'), voxCtl = $('pl-vox-ctl');
+  const vox = Voxel.attach(voxCv, { palette: RGB, width: 384, height: 272, controls: voxCtl,
+    layers: [{ z: -3, depth: 3 }, { z: 0, depth: 7 }, { z: 0, depth: 3 }, { z: 9, depth: 3 }],
+    onChange() { if (rt && mode === 'vox' && (paused || !running)) MODES.vox(); } });
+  if (!vox.ok) document.querySelector('#pl-view [data-view="vox"]').hidden = true;
+  const back = new Uint8Array(384 * 272), lay1 = new Uint8Array(384 * 272).fill(1), all = new Uint8Array(384 * 272);
+  const spMask = new Uint8Array(384 * 272), voxLayer = new Uint8Array(384 * 272);
   const parallax = ChillerParallax.create();
   $('pl-painted').addEventListener('change', () => {
     parallax.setPainted($('pl-painted').checked);
@@ -3501,6 +3522,29 @@ const fx = (function () {
   });
   const MODES = {
     parallax() { parallax.draw(c, rt, cv); },
+    vox() {
+      const v = rt.chips.vic, b0 = v[0x21] & 15;
+      background();
+      for (let i = 0; i < back.length; i++) back[i] = inside(i) ? b0 : bg[i];
+      // every sprite in front of the characters, to find all its pixels, then each pixel to the
+      // lowest-numbered sprite whose box holds it, as the video chip gives overlaps
+      vic0.set(v); vic0[0x1B] = 0; ChillerScreen.draw(rt.M, vic0, rt.chips.colour, all, null, spMask);
+      const boxes = [];
+      for (let n = 0; n < 8; n++) {
+        if (!(v[0x15] >> n & 1)) continue;
+        const x = (v[2 * n] | ((v[0x10] >> n & 1) << 8)) + 8, y = v[2 * n + 1] + 1 - 16;
+        boxes.push([x, y, x + 24 * (1 + (v[0x1D] >> n & 1)), y + 21 * (1 + (v[0x17] >> n & 1)), v[0x1B] >> n & 1]);
+      }
+      for (let i = 0; i < voxLayer.length; i++) {
+        if (spMask[i]) {
+          const x = i % 384, y = (i / 384) | 0;
+          let behind = 0;
+          for (const b of boxes) if (x >= b[0] && x < b[2] && y >= b[1] && y < b[3]) { behind = b[4]; break; }
+          voxLayer[i] = behind ? 3 : 4;
+        } else voxLayer[i] = inside(i) && bg[i] !== b0 ? 2 : 0;
+      }
+      vox.draw(back, lay1, all, voxLayer);
+    },
     // Torchlight: the whole screen dark but for a pool of light round the boy that flickers like a
     // flame; enemies outside it show only as two faint eyes
     torch() {
@@ -3611,7 +3655,8 @@ const fx = (function () {
   function set(m) {
     mode = m === 'flat' ? null : m;
     $('pl-art-options').hidden = mode !== 'parallax';
-    cvx.hidden = !mode || mode === 'layers'; lay.hidden = mode !== 'layers';
+    cvx.hidden = !mode || mode === 'layers' || mode === 'vox'; lay.hidden = mode !== 'layers';
+    voxCv.hidden = voxCtl.hidden = mode !== 'vox';
     if (rt) frame();
   }
   return { frame, set, get mode() { return mode; } };

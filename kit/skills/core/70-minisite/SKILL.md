@@ -747,6 +747,18 @@ attach it, a page with the joystick that keeps its own pad, a page
 whose text explains the joystick or Full screen, a page that uses
 Right Ctrl, and a page with a button that starts the game again.
 
+A Play tab may offer a 3D view: `../../lib/voxel.js` and
+`Voxel.attach(canvas, { palette, width, height, layers, controls })`
+rebuild the page's picture as blocks, each pixel standing out of the
+screen by its layer's depth (backdrop, scenery, sprites behind and in
+front), seen through a camera the viewer turns and tilts with sliders
+or by dragging. The page passes each frame a colour index and a layer
+number per pixel, from the memory and video registers it already reads,
+so the view changes nothing in the game. Faces are shaded by the way
+they point, so the depth reads without colour. Hide the view's button
+where `ok` is false (no WebGL2). The header of `site/lib/voxel.js`
+gives the options.
+
 A Play tab has no Start again or Reset button, since reloading the page
 starts the game again. It has a Pause button only for a game whose
 action goes on in time and that has no pause of its own: look in the
