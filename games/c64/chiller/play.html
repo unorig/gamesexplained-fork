@@ -84,6 +84,10 @@ th{font-weight:700;color:var(--ink-soft)}
 .pl-painted{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer}
 .pl-painted input{width:16px;height:16px}
 .pl-levels[hidden]{display:none}
+.pl-tilt .tilt-slider{display:flex;align-items:center;gap:6px;font-size:13px}
+.pl-tilt .tilt-slider span{margin-right:0}
+.pl-tilt input[type=range]{width:110px}
+.pl-tilt .tilt-deg{font:12px var(--fm);min-width:3.2em;color:var(--ink-soft)}
 .pl-levels{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:14px}
 .pl-levels span{font-size:14px;color:var(--ink-soft);margin-right:4px}
 .pl-levels button{font-size:13px;padding:6px 10px}
@@ -200,6 +204,9 @@ section table{margin:6px 0 18px}
       <button type="button" data-view="parallax" aria-pressed="false" title="A forest remix with distant trees, moonlight, mist and foreground branches">Parallax</button>
       <button type="button" data-view="torch" aria-pressed="false" title="Darkness, but for the light the boy carries; enemies beyond it are two eyes">Torchlight</button>
     </div>
+    <div class="pl-levels pl-tilt" id="pl-tilt" aria-label="Tilt the screen">
+      <span>Tilt</span>
+    </div>
     <div class="pl-levels" id="pl-art-options" hidden aria-label="Parallax artwork">
       <span>Artwork</span>
       <label class="pl-painted"><input type="checkbox" id="pl-painted"> Painted scenery</label>
@@ -305,6 +312,7 @@ section table{margin:6px 0 18px}
 <script src="../../lib/crt.js"></script>
 <script src="../../lib/sound.js"></script>
 <script src="../../lib/play-controls.js"></script>
+<script src="../../lib/tilt.js"></script>
 <script>
 /* port/src/kernal.js */
 // Stand-ins for the four KERNAL routines Chiller calls with the KERNAL banked in: the tail of the
@@ -3925,6 +3933,7 @@ const sound = (function () {
 Sound.attach(document.querySelector('[data-sound]'), sound.set);   // the sound switch (site/lib/sound.js)
 // the row of switches over the screen, full screen and the touch joystick (site/lib/play-controls.js)
 PlayControls.attach({ screen, canvas: cv, bar: $('pl-bar'), pad: true, onPad(bits) { padBits = bits; input(); } });
+Tilt.attach(screen, { row: $('pl-tilt') });
 
 // --- the loop: one frame of C64 time per frame of real time --------------------------------
 let acc = 0, last = 0;

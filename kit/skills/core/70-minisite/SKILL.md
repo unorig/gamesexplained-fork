@@ -747,6 +747,14 @@ attach it, a page with the joystick that keeps its own pad, a page
 whose text explains the joystick or Full screen, a page that uses
 Right Ctrl, and a page with a button that starts the game again.
 
+A Play tab may offer a tilted view: `../../lib/tilt.js` and
+`Tilt.attach(screen, { row })` add Lean and Turn sliders to `row`, each
+with its angle written beside it, and a Level button. They turn the
+whole screen element with a CSS 3D transform, so the game's drawing,
+the CRT screen and every view the page has keep working under it, and
+the angles a viewer sets hold on every page with the control. The
+header of `site/lib/tilt.js` gives the options.
+
 A Play tab has no Start again or Reset button, since reloading the page
 starts the game again. It has a Pause button only for a game whose
 action goes on in time and that has no pause of its own: look in the
