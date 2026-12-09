@@ -470,14 +470,17 @@
   <p>Seventeen stops, in the order the code needs them. The player draws the walk to each stop, the map after it shows the whole route at once, and the cards under that show what the screen looks like at every stop.</p>
   <div id="mn-play" class="plate" style="margin:12px 0">
     <style>
-      #mn-play .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:10px 0}
+      #mn-play .bar{margin:10px 0}
       #mn-play button{font-size:14px;padding:8px 18px}
-      #mn-play .act{flex:1 1 320px;min-height:44px;border:1.5px solid var(--line);padding:6px 12px;background:var(--surface);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-      #mn-play .act.hold{border:3px solid var(--ink);padding:4.5px 10.5px}
-      #mn-play .act b{font:700 12px var(--fm);letter-spacing:.06em;text-transform:uppercase}
-      #mn-play .act span{flex:1 1 300px}
       #mn-play .mapwrap,#mn-whole-wrap{position:relative;background:#000;border-radius:4px;overflow:hidden}
       #mn-view{width:100%;aspect-ratio:3/2;display:block}
+      #mn-play .say{position:absolute;z-index:2;width:max-content;max-width:min(340px,78%);transform:translateX(-50%);background:#fff;color:#111;border:3px solid #000;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.4;box-shadow:0 0 0 2px #fff}
+      #mn-play .say[hidden]{display:none}
+      #mn-play .say span{display:block}
+      #mn-play .say button{margin-top:8px}
+      #mn-play .say i{position:absolute;width:16px;height:16px;background:#fff;border:3px solid #000;border-top:0;border-left:0;margin-left:-8px}
+      #mn-play .say.up i{bottom:-11px;transform:rotate(45deg)}
+      #mn-play .say.down i{top:-11px;transform:rotate(225deg)}
       #mn-whole{width:100%;aspect-ratio:3/2;display:block}
       #mn-play .mini{position:absolute;right:8px;top:8px;width:140px;border:2px solid #fff;background:#000;line-height:0;box-shadow:0 0 0 2px #000}
       #mn-play .mini svg{width:100%;display:block}
@@ -498,9 +501,9 @@
     <p>Press Play to watch Bond walk the solution. Whenever something has to be done, the walk pauses and says what to do.<sup class="fn"><a href="about.html#src-8" title="How the mine route was traced">8</a></sup></p>
     <div class="bar">
       <button type="button" id="mnp-play" aria-label="Play or pause the walk">▶ Play</button>
-      <div class="act" id="mnp-act" role="status"><b id="mnp-acth"></b><span id="mnp-actt"></span><button type="button" id="mnp-cont" hidden>Continue ▶</button></div>
     </div>
-    <div class="mapwrap">
+    <div class="mapwrap" id="mnp-wrap">
+      <div class="say" id="mnp-say" role="status" hidden><span id="mnp-sayt"></span><button type="button" id="mnp-cont">Continue ▶</button><i></i></div>
           <svg id="mn-view" viewBox="0 0 2400 1600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The mine map, zoomed to the current stop, with Bond's walk drawn on it">
             <image href="reference/mine-map.png" x="0" y="0" width="2400" height="1680" style="image-rendering:pixelated;filter:grayscale(1) brightness(.5) contrast(1.15)"/>
             <g id="mnp-old"></g><g id="mnp-cur"></g><g id="mnp-pins"></g>
@@ -680,18 +683,20 @@
     var gO=$('mnp-old'), gC=$('mnp-cur'), gP=$('mnp-pins'); gO.textContent=''; gC.textContent=''; gP.textContent='';
     for(var i=0;i<cur;i++) line(gO,S[i].q,k,true);
     line(gC,s.q.slice(0,Math.max(2,t+1)),k,false); arrows(gC,s.q,k,Math.max(10,Math.round(26*k)),t);
-    if(!held) pin(gP,cur,k,true,s.n);
-    if(held){ var hg=el('g',{transform:'translate('+b[0]+','+b[1]+')'}); hg.appendChild(el('circle',{r:20*k,fill:'none',stroke:'#fff','stroke-width':3*k})); hg.appendChild(el('circle',{r:20*k,fill:'none',stroke:'#000','stroke-width':3*k,'stroke-dasharray':(5*k)+' '+(5*k)})); tag(hg,b,11*k,k,held[2],b[0]>vb[0]+vb[2]*.6?'L':null); gP.appendChild(hg); }
+    if(t<L) pin(gP,cur,k,true,s.n);
+    if(held||(!timer&&t>=L)) gP.appendChild(el('circle',{cx:b[0],cy:b[1],r:20*k,fill:'none',stroke:'#fff','stroke-width':3*k,'stroke-dasharray':(5*k)+' '+(5*k)}));
     gP.appendChild(el('circle',{cx:b[0],cy:b[1],r:7*k,fill:'#fff',stroke:'#000','stroke-width':3*k}));
     gP.appendChild(el('circle',{cx:b[0],cy:b[1],r:2.2*k,fill:'#000'}));
     var m=$('mnp-minir'); m.setAttribute('x',vb[0]); m.setAttribute('y',vb[1]); m.setAttribute('width',vb[2]); m.setAttribute('height',vb[3]);
     $('mnp-minib').setAttribute('cx',b[0]); $('mnp-minib').setAttribute('cy',b[1]);
     $('mnp-mini').style.display=vb[2]>2000?'none':'';
-    var last=s.a.length?s.a[s.a.length-1]:null, atStop=!timer&&!held&&t>=L&&last;
-    $('mnp-act').classList.toggle('hold',!!held);
-    $('mnp-acth').hidden=!!held; $('mnp-acth').textContent=held?'':atStop?'Stop '+(cur+1)+' of '+S.length:'Stop '+(cur+1)+' of '+S.length+', on the way to';
-    $('mnp-actt').textContent=held?held[1]:atStop?last[1]:s.t.charAt(0).toLowerCase()+s.t.slice(1);
-    $('mnp-cont').hidden=!held||(cur===S.length-1&&t>=L);
+    var last=s.a.length?s.a[s.a.length-1]:null, say=held||(!timer&&t>=L&&cur>0?last:null), sy=$('mnp-say');
+    sy.hidden=!say;
+    if(say){ $('mnp-sayt').textContent=say[1]; $('mnp-cont').hidden=!held||(cur===S.length-1&&t>=L);
+      var fx=(b[0]-vb[0])/vb[2], fy=(b[1]-vb[1])/vb[3], cx=Math.max(.24,Math.min(.76,fx)), up=fy>.42;
+      sy.className='say '+(up?'up':'down'); sy.style.left=(cx*100)+'%';
+      sy.style.top=up?'auto':'calc('+(fy*100)+'% + 38px)'; sy.style.bottom=up?'calc('+((1-fy)*100)+'% + 38px)':'auto';
+      sy.lastChild.style.left='calc(50% + '+Math.round((fx-cx)*$('mnp-wrap').clientWidth)+'px)'; }
   }
   function go(i,whole){ cur=Math.max(0,Math.min(S.length-1,i)); t=whole?S[cur].q.length-1:0; held=null; pi=whole?S[cur].a.length:0; render(); }
   function stop(){ if(timer){clearInterval(timer); timer=null;} held=null; $('mnp-play').textContent='▶ Play'; render(); }
