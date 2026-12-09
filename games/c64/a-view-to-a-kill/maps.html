@@ -479,7 +479,7 @@
       #mn-play .pz[hidden]{display:none}
       #mn-play .pz.r{left:auto;right:10px}
       #mn-play .say span{display:block}
-      #mn-play .say button{margin-top:8px}
+      #mn-play .say button{margin-top:8px;margin-right:8px}
       #mn-play .say i{position:absolute;width:16px;height:16px;background:#fff;border:3px solid #000;border-top:0;border-left:0;margin-left:-8px}
       #mn-play .say.up i{bottom:-11px;transform:rotate(45deg)}
       #mn-play .say.down i{top:-11px;transform:rotate(225deg)}
@@ -499,9 +499,9 @@
       .mn-card button{margin-top:10px;font-size:12.5px;padding:5px 12px}
     </style>
     <h3 style="margin-top:0">Walk through the mine</h3>
-    <p>Press Play on the map to watch Bond walk the solution. Whenever something has to be done, the walk pauses and says what to do. Show the whole map puts all seventeen stops on one picture.<sup class="fn"><a href="about.html#src-8" title="How the mine route was traced">8</a></sup></p>
+    <p>Press Play on the map to watch Bond walk the solution. Whenever something has to be done, the walk pauses and says what to do. Back returns to the pause before. Show the whole map puts all seventeen stops on one picture.<sup class="fn"><a href="about.html#src-8" title="How the mine route was traced">8</a></sup></p>
     <div class="mapwrap" id="mnp-wrap">
-      <div class="say" id="mnp-say" role="status" hidden><span id="mnp-sayt"></span><button type="button" id="mnp-cont">Continue ▶</button><i></i></div>
+      <div class="say" id="mnp-say" role="status" hidden><span id="mnp-sayt"></span><button type="button" id="mnp-back">◀ Back</button><button type="button" id="mnp-cont">Continue ▶</button><i></i></div>
       <button type="button" id="mnp-all" class="pz r">Show the whole map</button>
       <button type="button" id="mnp-pause" class="pz" aria-label="Pause the walk" hidden>❚❚ Pause</button>
           <svg id="mn-view" viewBox="0 0 2400 1600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The mine map, zoomed to the current stop, with Bond's walk drawn on it">
@@ -702,12 +702,16 @@
     }
     if(end) lab='▶ Play again';
     $('mnp-pause').hidden=!timer; sy.hidden=!say;
-    if(say){ $('mnp-sayt').textContent=say; $('mnp-cont').textContent=lab;
+    if(say){ $('mnp-sayt').textContent=say; $('mnp-cont').textContent=lab; $('mnp-back').hidden=!prev();
       var fx=(b[0]-vb[0])/vb[2], fy=(b[1]-vb[1])/vb[3], cx=Math.max(.24,Math.min(.76,fx)), up=fy>.42;
       sy.className='say '+(up?'up':'down'); sy.style.left=(cx*100)+'%';
       sy.style.top=up?'auto':'calc('+(fy*100)+'% + 38px)'; sy.style.bottom=up?'calc('+((1-fy)*100)+'% + 38px)':'auto';
       sy.lastChild.style.left='calc(50% + '+Math.round((fx-cx)*$('mnp-wrap').clientWidth)+'px)'; }
   }
+  function prev(){ var c=cur, j;
+    if(held) j=pi-2; else for(j=S[c].a.length-1;j>=0&&S[c].a[j][0]>=t;j--);
+    while(j<0&&c>0){ c--; j=S[c].a.length-1; }
+    return j<0?null:[c,j]; }
   function go(i,whole){ cur=Math.max(0,Math.min(S.length-1,i)); t=whole?S[cur].q.length-1:0; held=null; pi=whole?S[cur].a.length:0; render(); }
   function stop(){ if(timer){clearInterval(timer); timer=null;} held=null; render(); }
   function hold(a){ clearInterval(timer); timer=null; held=a; render(); }
@@ -718,6 +722,7 @@
     if(cur<S.length-1){ go(cur+1,false); return; }
     stop(); }
   $('mnp-cont').onclick=function(){ var L=S[cur].q.length-1; if(t>=L) go(cur===S.length-1?0:cur+1,false); run(); };
+  $('mnp-back').onclick=function(){ var q=prev(); if(!q) return; if(timer){clearInterval(timer); timer=null;} cur=q[0]; pi=q[1]+1; t=S[cur].a[q[1]][0]; hold(S[cur].a[q[1]]); };
   $('mnp-pause').onclick=function(){ stop(); };
   $('mnp-all').onclick=function(){ all=!all; stop(); };
   go(0,false);
