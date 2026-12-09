@@ -470,39 +470,18 @@
   <p>Seventeen stops, in the order the code needs them. The player draws the walk to each stop, the map after it shows the whole route at once, and the cards under that show what the screen looks like at every stop.</p>
   <div id="mn-play" class="plate" style="margin:12px 0">
     <style>
-      #mn-play .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
-      #mn-play button{font-size:13px;padding:7px 14px}#mn-play select{font-size:13px}
-      #mn-play .phs{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
-      #mn-play .ph{border:1px solid var(--line);border-radius:6px;padding:6px 8px 8px;flex:1 1 auto}
-      #mn-play .ph.cur{border:2px solid var(--ink);padding:5px 7px 7px}
-      #mn-play .ph b{display:block;font:500 11.5px/1.2 var(--fm);color:var(--ink-soft);margin:0 0 6px;white-space:nowrap}
-      #mn-play .ph.cur b{color:var(--ink)}
-      #mn-play .ph span{display:flex;gap:4px;flex-wrap:wrap}
-      #mn-play .ph button{padding:3px 0;width:44px;font-size:13px;text-align:center}
-      #mn-play .now{border-left:4px solid var(--ink);padding:6px 12px;margin:8px 0;background:var(--surface)}
-      #mn-play .now b{display:block}
-      #mn-play .act{border:3px solid var(--ink);padding:8px 12px;margin:8px 0;background:var(--surface);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
-      #mn-play .act[hidden]{display:none}
+      #mn-play .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin:10px 0}
+      #mn-play button{font-size:14px;padding:8px 18px}
+      #mn-play .act{flex:1 1 320px;min-height:44px;border:1.5px solid var(--line);padding:6px 12px;background:var(--surface);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+      #mn-play .act.hold{border:3px solid var(--ink);padding:4.5px 10.5px}
       #mn-play .act b{font:700 12px var(--fm);letter-spacing:.06em;text-transform:uppercase}
       #mn-play .act span{flex:1 1 300px}
-      #mn-play .grid{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:14px;align-items:start}
-      @media(max-width:760px){#mn-play .grid{grid-template-columns:1fr}}
       #mn-play .mapwrap,#mn-whole-wrap{position:relative;background:#000;border-radius:4px;overflow:hidden}
       #mn-view{width:100%;aspect-ratio:3/2;display:block}
       #mn-whole{width:100%;aspect-ratio:3/2;display:block}
       #mn-play .mini{position:absolute;right:8px;top:8px;width:140px;border:2px solid #fff;background:#000;line-height:0;box-shadow:0 0 0 2px #000}
       #mn-play .mini svg{width:100%;display:block}
       #mn-play .mini i{position:absolute;left:0;bottom:0;font:normal 600 10px/1.5 var(--fb);background:#000;color:#fff;padding:0 4px}
-      #mn-play .chk h4{margin:0 0 6px;font:700 13px var(--fb)}
-      #mn-play .chk h4 small{font-weight:400;color:var(--ink-soft)}
-      #mn-play .chk ul{list-style:none;margin:0 0 12px;padding:0}
-      #mn-play .chk li{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:13.5px;padding:3px 8px;margin:3px 0;border:1.5px dashed var(--line);border-radius:5px;color:var(--ink-soft)}
-      #mn-play .chk li i{font:normal 500 11px var(--fm);white-space:nowrap}
-      #mn-play .chk li.have{border:1.5px solid var(--ink);color:var(--ink);font-weight:700}
-      #mn-play .chk li.used{border:1.5px solid var(--ink);background:var(--ink);color:#fff}
-      #mn-play .chk li.new{outline:3px solid var(--ink);outline-offset:1px}
-      .mn-key{display:flex;flex-wrap:wrap;gap:6px 16px;font:13px var(--fm);color:var(--ink-soft);margin:8px 0 0}
-      .mn-key svg{vertical-align:-4px;margin-right:4px}
       .mn-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:14px 0}
       .mn-card{margin:0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--surface)}
       .mn-card img{width:100%;height:auto;display:block;image-rendering:pixelated}
@@ -516,36 +495,17 @@
       .mn-card button{margin-top:10px;font-size:12.5px;padding:5px 12px}
     </style>
     <h3 style="margin-top:0">Walk through the mine</h3>
-    <p>Step through the solution one stop at a time, or press play to watch Bond walk it. While it plays, the map follows Bond close up and the small map shows where he is. The walk pauses at every place where something has to be done and says what to do there. The walks follow a complete play recorded in 2021, which ends with CONGRATULATIONS 007 and the code ILVCT.<sup class="fn"><a href="about.html#src-8" title="How the mine route was traced">8</a></sup></p>
-    <div class="phs" id="mnp-stg" role="group" aria-label="Jump to a stop"></div>
+    <p>Press Play to watch Bond walk the solution. Whenever something has to be done, the walk pauses and says what to do.<sup class="fn"><a href="about.html#src-8" title="How the mine route was traced">8</a></sup></p>
     <div class="bar">
       <button type="button" id="mnp-play" aria-label="Play or pause the walk">▶ Play</button>
-      <button type="button" id="mnp-back" aria-label="Previous stop">◀ Back</button>
-      <button type="button" id="mnp-fwd" aria-label="Next stop">Next ▶</button>
-      <button type="button" id="mnp-rst">⏮ Restart</button>
-      <label for="mnp-spd" style="font:13px var(--fm)">Speed <select id="mnp-spd"><option value="1">slow</option><option value="2" selected>normal</option><option value="6">fast</option></select></label>
-      <label for="mnp-fol" style="font:13px var(--fm)">While playing <select id="mnp-fol"><option value="1" selected>follow Bond close up</option><option value="0">show the whole walk</option></select></label>
+      <div class="act" id="mnp-act" role="status"><b id="mnp-acth"></b><span id="mnp-actt"></span><button type="button" id="mnp-cont" hidden>Continue ▶</button></div>
     </div>
-    <div class="now"><b id="mnp-title"></b><span id="mnp-detail"></span></div>
-    <div class="act" id="mnp-act" role="status" hidden><b id="mnp-acth"></b><span id="mnp-actt"></span><button type="button" id="mnp-cont">Continue ▶</button></div>
-    <div class="grid">
-      <div>
-        <div class="mapwrap">
+    <div class="mapwrap">
           <svg id="mn-view" viewBox="0 0 2400 1600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The mine map, zoomed to the current stop, with Bond's walk drawn on it">
             <image href="reference/mine-map.png" x="0" y="0" width="2400" height="1680" style="image-rendering:pixelated;filter:grayscale(1) brightness(.5) contrast(1.15)"/>
             <g id="mnp-old"></g><g id="mnp-cur"></g><g id="mnp-pins"></g>
           </svg>
           <div class="mini" id="mnp-mini" aria-hidden="true"><svg viewBox="0 0 2400 1600"><image href="reference/mine-map.png" width="2400" height="1680" style="filter:grayscale(1) brightness(.5) contrast(1.15)"/><rect id="mnp-minir" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="40"/><circle id="mnp-minib" r="45" fill="#fff" stroke="#000" stroke-width="16"/></svg><i>Where this is</i></div>
-        </div>
-        <div class="mn-key" aria-hidden="true">
-          <span><svg width="44" height="14"><line x1="2" y1="7" x2="42" y2="7" stroke="#000" stroke-width="9"/><line x1="2" y1="7" x2="42" y2="7" stroke="#ffd23f" stroke-width="5"/><path d="M18 1 L28 7 L18 13Z" fill="#000"/></svg>this walk, with its direction</span>
-          <span><svg width="44" height="14"><rect width="44" height="14" fill="#444"/><line x1="3" y1="7" x2="41" y2="7" stroke="#fff" stroke-width="3" stroke-dasharray="3 5" stroke-linecap="round"/></svg>earlier walks</span>
-          <span><svg width="18" height="18" viewBox="-9 -9 18 18"><circle r="7" fill="#fff" stroke="#000" stroke-width="2"/></svg>pick up</span>
-          <span><svg width="18" height="18" viewBox="-9 -9 18 18"><path d="M0-8L8 0 0 8-8 0Z" fill="#fff" stroke="#000" stroke-width="2"/></svg>use something</span>
-          <span><svg width="18" height="18" viewBox="-9 -9 18 18"><rect x="-7" y="-7" width="14" height="14" fill="#fff" stroke="#000" stroke-width="2"/></svg>finish</span>
-        </div>
-      </div>
-      <div class="chk" id="mnp-chk" aria-live="polite"></div>
     </div>
   </div>
   <h3 id="mn-route-map">The whole route</h3>
@@ -664,12 +624,6 @@
   var box=document.getElementById('mn-play'); if(!box) return;
   var S=JSON.parse(document.getElementById('mn-route').textContent);
   var NS='http://www.w3.org/2000/svg', $=function(id){return document.getElementById(id);};
-  var PH=[['Top gallery',0,3],['Down the right side',4,7],['Along the bottom',8,9],['Up the left side',10,13],['The winch and the way out',14,16]];
-  /* name, the stop that takes it, the stop that uses it up */
-  var ITEMS=[['Tools','',[['Grapnel gun',0,99],['Dynamite',1,9],['Dynamite (spare)',2,99],['Lighter',3,99]],'used'],
-    ['Winch parts','fit all four at the winch',[['Winch',6,14],['Hook',7,14],['Winch drum',10,14],['Winch rope',13,14]],'fitted'],
-    ['Digits','entered in this order',[['6',12,15],['7',4,15],['1',8,15],['3',11,15],['4',5,15]],'entered'],
-    ['Detonator','',[['Detonator',15,16]],'carried out']];
   /* the line drawn: three passes of a running mean over the walk, pinned points (h) left alone so
      that the curve never cuts a corner of rock; test_mine_route.py does the same sum and checks it */
   S.forEach(function(s){ var p=s.p,n=p.length,pin={},q=p.map(function(a){return [a[0],a[1]];}); s.h.forEach(function(i){pin[i]=1;});
@@ -714,59 +668,43 @@
     gg.appendChild(el('path',{d:'M0 '+(-7*k)+'L'+(7*k)+' '+(6*k)+' '+(-7*k)+' '+(6*k)+'Z',fill:'#000',stroke:'#fff','stroke-width':2*k}));
     tag(gg,c,8*k,k,m[2],c[0]<1200?null:'L'); g.appendChild(gg); }
 
-  var cur=0, t=0, timer=null, held=null, pi=0, btn=[], stg=$('mnp-stg');
-  PH.forEach(function(ph){ var d=document.createElement('div'); d.className='ph'; var h=document.createElement('b'); h.textContent=ph[0]; d.appendChild(h); var r=document.createElement('span');
-    for(var i=ph[1];i<=ph[2];i++)(function(i){ var b=document.createElement('button'); b.type='button'; b.className=S[i].k==='use'?'use':''; b.textContent=(S[i].k==='use'?'◆':'')+(i+1); b.setAttribute('data-n',b.textContent); b.title=S[i].t;
-      b.setAttribute('aria-label','Stop '+(i+1)+': '+S[i].t); b.onclick=function(){stop(); go(i,true);}; r.appendChild(b); btn[i]=b; })(i);
-    d.appendChild(r); stg.appendChild(d); ph.el=d; });
+  var cur=0, t=0, timer=null, held=null, pi=0;
   function clamp(cx,cy,w,h){ return [Math.max(0,Math.min(2400-w,cx-w/2)),Math.max(0,Math.min(1600-h,cy-h/2)),w,h]; }
   function legView(i){ var P=S[i].p.concat([S[i].x]), xs=P.map(function(q){return px(q)[0];}), ys=P.map(function(q){return px(q)[1];});
     var x0=Math.min.apply(0,xs)-170, x1=Math.max.apply(0,xs)+170, y0=Math.min.apply(0,ys)-150, y1=Math.max.apply(0,ys)+150;
     var w=Math.min(2400,Math.max(x1-x0,640,(y1-y0)*1.5)); return clamp((x0+x1)/2,(y0+y1)/2,w,w/1.5); }
   function render(){
     var s=S[cur], L=s.q.length-1, b=px(s.q[Math.min(t,L)]);
-    var vb=((timer||held)&&$('mnp-fol').value==='1')?clamp(b[0],b[1],760,507):legView(cur), k=vb[2]/800;
+    var vb=(timer||held||(t>0&&t<L))?clamp(b[0],b[1],760,507):legView(cur), k=vb[2]/800;
     $('mn-view').setAttribute('viewBox',vb.map(Math.round).join(' '));
     var gO=$('mnp-old'), gC=$('mnp-cur'), gP=$('mnp-pins'); gO.textContent=''; gC.textContent=''; gP.textContent='';
     for(var i=0;i<cur;i++) line(gO,S[i].q,k,true);
     line(gC,s.q.slice(0,Math.max(2,t+1)),k,false); arrows(gC,s.q,k,Math.max(10,Math.round(26*k)),t);
-    if(!held) s.m.forEach(function(m){ mark(gP,m,k); });
-    if(cur>0) pin(gP,cur-1,k*.8,false,null);
-    pin(gP,cur,k,true,s.n);
+    if(!held) pin(gP,cur,k,true,s.n);
     if(held){ var hg=el('g',{transform:'translate('+b[0]+','+b[1]+')'}); hg.appendChild(el('circle',{r:20*k,fill:'none',stroke:'#fff','stroke-width':3*k})); hg.appendChild(el('circle',{r:20*k,fill:'none',stroke:'#000','stroke-width':3*k,'stroke-dasharray':(5*k)+' '+(5*k)})); tag(hg,b,11*k,k,held[2],b[0]>vb[0]+vb[2]*.6?'L':null); gP.appendChild(hg); }
     gP.appendChild(el('circle',{cx:b[0],cy:b[1],r:7*k,fill:'#fff',stroke:'#000','stroke-width':3*k}));
     gP.appendChild(el('circle',{cx:b[0],cy:b[1],r:2.2*k,fill:'#000'}));
     var m=$('mnp-minir'); m.setAttribute('x',vb[0]); m.setAttribute('y',vb[1]); m.setAttribute('width',vb[2]); m.setAttribute('height',vb[3]);
     $('mnp-minib').setAttribute('cx',b[0]); $('mnp-minib').setAttribute('cy',b[1]);
     $('mnp-mini').style.display=vb[2]>2000?'none':'';
-    $('mnp-title').textContent=(cur+1)+'. '+s.t; $('mnp-detail').textContent=s.d;
-    var last=s.a.length?s.a[s.a.length-1]:null, shown=held||(!timer&&t>=L?last:null);
-    $('mnp-act').hidden=!shown; if(shown){ $('mnp-acth').textContent=held?'Paused: do this here':'At this stop'; $('mnp-actt').textContent=shown[1]; }
+    var last=s.a.length?s.a[s.a.length-1]:null, atStop=!timer&&!held&&t>=L&&last;
+    $('mnp-act').classList.toggle('hold',!!held);
+    $('mnp-acth').textContent=held?'Do this here':atStop?'Stop '+(cur+1)+' of '+S.length:'Stop '+(cur+1)+' of '+S.length+', on the way to';
+    $('mnp-actt').textContent=held?held[1]:atStop?last[1]:s.t.charAt(0).toLowerCase()+s.t.slice(1);
     $('mnp-cont').hidden=!held||(cur===S.length-1&&t>=L);
-    btn.forEach(function(x,i){ x.classList.toggle('on',i===cur); x.textContent=(i<cur?'✓':'')+x.getAttribute('data-n'); if(i===cur) x.setAttribute('aria-current','step'); else x.removeAttribute('aria-current'); });
-    PH.forEach(function(ph){ ph.el.classList.toggle('cur',cur>=ph[1]&&cur<=ph[2]); });
-    var done=t>=L?cur:cur-1, h='';
-    ITEMS.forEach(function(G){ var n=0, rows='';
-      G[2].forEach(function(it){ var st=done>=it[2]?'used':done>=it[1]?'have':''; if(st) n++;
-        rows+='<li class="'+st+(done===cur&&(it[1]===cur||it[2]===cur)?' new':'')+'"><span>'+it[0]+'</span><i>'+(st==='used'?'✓ '+G[3]:st==='have'?'carrying':'not yet')+'</i></li>'; });
-      h+='<h4>'+G[0]+' '+n+'/'+G[2].length+(G[1]?' <small>· '+G[1]+'</small>':'')+'</h4><ul>'+rows+'</ul>'; });
-    if($('mnp-chk').innerHTML!==h) $('mnp-chk').innerHTML=h;
   }
   function go(i,whole){ cur=Math.max(0,Math.min(S.length-1,i)); t=whole?S[cur].q.length-1:0; held=null; pi=whole?S[cur].a.length:0; render(); }
   function stop(){ if(timer){clearInterval(timer); timer=null;} held=null; $('mnp-play').textContent='▶ Play'; render(); }
-  function hold(a){ clearInterval(timer); timer=null; held=a; $('mnp-play').textContent='▶ Continue'; render(); }
+  function hold(a){ clearInterval(timer); timer=null; held=a; $('mnp-play').textContent='▶ Play'; render(); }
   function run(){ held=null; var red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; timer=setInterval(tick,red?120:40); $('mnp-play').textContent='❚❚ Pause'; render(); }
-  function tick(){ var n=+$('mnp-spd').value, L=S[cur].q.length-1, a=S[cur].a[pi];
+  function tick(){ var n=2, L=S[cur].q.length-1, a=S[cur].a[pi];
     if(a&&t+n>=a[0]&&t<=a[0]){ t=a[0]; pi++; hold(a); return; }
     if(t<L){ t=Math.min(L,t+n); render(); return; }
     if(cur<S.length-1){ go(cur+1,false); return; }
     stop(); }
   $('mnp-play').onclick=function(){ if(timer){stop();return;} var L=S[cur].q.length-1; if(t>=L) go(cur===S.length-1?0:cur+1,false); run(); };
   $('mnp-cont').onclick=function(){ $('mnp-play').onclick(); };
-  $('mnp-back').onclick=function(){ stop(); go(cur-1,true); };
-  $('mnp-fwd').onclick=function(){ stop(); go(cur+1,true); };
-  $('mnp-rst').onclick=function(){ stop(); go(0,false); };
-  go(0,true);
+  go(0,false);
 
   var wl=$('mnw-line'), wp=$('mnw-pins'), SIDE={"2": "L", "3": "U", "5": "D", "15": "D", "16": "D", "9": "U", "8": "U"};
   S.forEach(function(s){ line(wl,s.q,1.25,false); });
