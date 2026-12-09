@@ -689,7 +689,7 @@
     $('mnp-mini').style.display=vb[2]>2000?'none':'';
     var last=s.a.length?s.a[s.a.length-1]:null, atStop=!timer&&!held&&t>=L&&last;
     $('mnp-act').classList.toggle('hold',!!held);
-    $('mnp-acth').textContent=held?'Do this here':atStop?'Stop '+(cur+1)+' of '+S.length:'Stop '+(cur+1)+' of '+S.length+', on the way to';
+    $('mnp-acth').hidden=!!held; $('mnp-acth').textContent=held?'':atStop?'Stop '+(cur+1)+' of '+S.length:'Stop '+(cur+1)+' of '+S.length+', on the way to';
     $('mnp-actt').textContent=held?held[1]:atStop?last[1]:s.t.charAt(0).toLowerCase()+s.t.slice(1);
     $('mnp-cont').hidden=!held||(cur===S.length-1&&t>=L);
   }
