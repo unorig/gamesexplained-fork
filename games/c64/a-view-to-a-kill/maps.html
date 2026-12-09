@@ -467,21 +467,22 @@
   <h3>Mine map</h3>
   <figure style="margin:18px 0"><a href="reference/mine-map.png"><img src="reference/mine-map.png" width="2400" height="1680" alt="The whole mine drawn from the game's map, with every object marked" style="width:100%;height:auto;image-rendering:pixelated"></a><figcaption class="cap">The whole mine, drawn from the game's own map and tiles, 150 by 100 tiles. The objects are marked where the game places them. Red squares are dynamite; blue outlines are rocks that dynamite and the lighter clear. Open the picture for full size.</figcaption></figure>
   <h3>Mine solution</h3>
-  <p>Seventeen stops, in the order the code needs them. The player draws the walk to each stop, the map after it shows the whole route at once, and the cards under that show what the screen looks like at every stop.</p>
+  <p>Seventeen stops, in the order the code needs them. The player walks Bond through them on the map, and the cards under it show what the screen looks like at every stop.</p>
   <div id="mn-play" class="plate" style="margin:12px 0">
     <style>
-      #mn-play .bar{margin:10px 0}
       #mn-play button{font-size:14px;padding:8px 18px}
-      #mn-play .mapwrap,#mn-whole-wrap{position:relative;background:#000;border-radius:4px;overflow:hidden}
+      #mn-play .mapwrap{position:relative;background:#000;border-radius:4px;overflow:hidden}
       #mn-view{width:100%;aspect-ratio:3/2;display:block}
       #mn-play .say{position:absolute;z-index:2;width:max-content;max-width:min(340px,78%);transform:translateX(-50%);background:#fff;color:#111;border:3px solid #000;border-radius:8px;padding:10px 12px;font-size:15px;line-height:1.4;box-shadow:0 0 0 2px #fff}
       #mn-play .say[hidden]{display:none}
+      #mn-play .pz{position:absolute;left:10px;bottom:10px;z-index:2}
+      #mn-play .pz[hidden]{display:none}
+      #mn-play .pz.r{left:auto;right:10px}
       #mn-play .say span{display:block}
       #mn-play .say button{margin-top:8px}
       #mn-play .say i{position:absolute;width:16px;height:16px;background:#fff;border:3px solid #000;border-top:0;border-left:0;margin-left:-8px}
       #mn-play .say.up i{bottom:-11px;transform:rotate(45deg)}
       #mn-play .say.down i{top:-11px;transform:rotate(225deg)}
-      #mn-whole{width:100%;aspect-ratio:3/2;display:block}
       #mn-play .mini{position:absolute;right:8px;top:8px;width:140px;border:2px solid #fff;background:#000;line-height:0;box-shadow:0 0 0 2px #000}
       #mn-play .mini svg{width:100%;display:block}
       #mn-play .mini i{position:absolute;left:0;bottom:0;font:normal 600 10px/1.5 var(--fb);background:#000;color:#fff;padding:0 4px}
@@ -498,23 +499,19 @@
       .mn-card button{margin-top:10px;font-size:12.5px;padding:5px 12px}
     </style>
     <h3 style="margin-top:0">Walk through the mine</h3>
-    <p>Press Play to watch Bond walk the solution. Whenever something has to be done, the walk pauses and says what to do.<sup class="fn"><a href="about.html#src-8" title="How the mine route was traced">8</a></sup></p>
-    <div class="bar">
-      <button type="button" id="mnp-play" aria-label="Play or pause the walk">▶ Play</button>
-    </div>
+    <p>Press Play on the map to watch Bond walk the solution. Whenever something has to be done, the walk pauses and says what to do. Show the whole map puts all seventeen stops on one picture.<sup class="fn"><a href="about.html#src-8" title="How the mine route was traced">8</a></sup></p>
     <div class="mapwrap" id="mnp-wrap">
       <div class="say" id="mnp-say" role="status" hidden><span id="mnp-sayt"></span><button type="button" id="mnp-cont">Continue ▶</button><i></i></div>
+      <button type="button" id="mnp-all" class="pz r">Show the whole map</button>
+      <button type="button" id="mnp-pause" class="pz" aria-label="Pause the walk" hidden>❚❚ Pause</button>
           <svg id="mn-view" viewBox="0 0 2400 1600" preserveAspectRatio="xMidYMid meet" role="img" aria-label="The mine map, zoomed to the current stop, with Bond's walk drawn on it">
             <image href="reference/mine-map.png" x="0" y="0" width="2400" height="1680" style="image-rendering:pixelated;filter:saturate(.45) brightness(.6)"/>
             <g id="mnp-old"></g><g id="mnp-cur"></g><g id="mnp-pins"></g>
           </svg>
           <div class="mini" id="mnp-mini" aria-hidden="true"><svg viewBox="0 0 2400 1600"><image href="reference/mine-map.png" width="2400" height="1680" style="filter:saturate(.45) brightness(.6)"/><rect id="mnp-minir" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="40"/><circle id="mnp-minib" r="45" fill="#fff" stroke="#000" stroke-width="16"/></svg><i>Where this is</i></div>
     </div>
+    <p class="cap" id="mnp-cap" hidden>All seventeen walks on one map. The numbers are the stops, in order, and the arrows point the way Bond goes. A circle is a pick-up, a diamond is a place where something is used, and the square is the finish.</p>
   </div>
-  <h3 id="mn-route-map">The whole route</h3>
-  <figure style="margin:18px 0"><div id="mn-whole-wrap"><svg id="mn-whole" viewBox="0 0 2400 1600" role="img" aria-label="The whole mine with the seventeen stops numbered in the order of the solution">
-    <image href="reference/mine-map.png" x="0" y="0" width="2400" height="1680" style="image-rendering:pixelated;filter:saturate(.45) brightness(.6)"/><g id="mnw-line"></g><g id="mnw-pins"></g></svg></div>
-    <figcaption class="cap">All seventeen walks on one map. The numbers are the stops, in order, and the arrows point the way Bond goes. A circle is a pick-up, a diamond is a place where something is used, and the square is the finish.</figcaption></figure>
   <h3 id="mn-stops">The seventeen stops</h3>
   <p>Each picture is the screen at that stop in the recorded play. A boxed line names what to USE there.</p>
   <div class="mn-cards">
@@ -671,12 +668,18 @@
     gg.appendChild(el('path',{d:'M0 '+(-7*k)+'L'+(7*k)+' '+(6*k)+' '+(-7*k)+' '+(6*k)+'Z',fill:'#000',stroke:'#fff','stroke-width':2*k}));
     tag(gg,c,8*k,k,m[2],c[0]<1200?null:'L'); g.appendChild(gg); }
 
-  var cur=0, t=0, timer=null, held=null, pi=0;
+  var cur=0, t=0, timer=null, held=null, pi=0, all=false;
   function clamp(cx,cy,w,h){ return [Math.max(0,Math.min(2400-w,cx-w/2)),Math.max(0,Math.min(1600-h,cy-h/2)),w,h]; }
   function legView(i){ var P=S[i].p.concat([S[i].x]), xs=P.map(function(q){return px(q)[0];}), ys=P.map(function(q){return px(q)[1];});
     var x0=Math.min.apply(0,xs)-170, x1=Math.max.apply(0,xs)+170, y0=Math.min.apply(0,ys)-150, y1=Math.max.apply(0,ys)+150;
     var w=Math.min(2400,Math.max(x1-x0,640,(y1-y0)*1.5)); return clamp((x0+x1)/2,(y0+y1)/2,w,w/1.5); }
   function render(){
+    $('mnp-all').textContent=all?'Back to the walk':'Show the whole map'; $('mnp-cap').hidden=!all;
+    if(all){ var g0=$('mnp-old'), g1=$('mnp-cur'), g2=$('mnp-pins'); g0.textContent=''; g1.textContent=''; g2.textContent='';
+      $('mn-view').setAttribute('viewBox','0 0 2400 1600');
+      S.forEach(function(s){ line(g1,s.q,1.25,false); }); S.forEach(function(s){ arrows(g1,s.q,1.7,48,1e9); });
+      S.forEach(function(s,i){ pin(g2,i,2.2,false,s.n,SIDE[i]); });
+      $('mnp-say').hidden=true; $('mnp-pause').hidden=true; $('mnp-mini').style.display='none'; return; }
     var s=S[cur], L=s.q.length-1, b=px(s.q[Math.min(t,L)]);
     var vb=(timer||held||(t>0&&t<L))?clamp(b[0],b[1],760,507):legView(cur), k=vb[2]/800;
     $('mn-view').setAttribute('viewBox',vb.map(Math.round).join(' '));
@@ -690,33 +693,38 @@
     var m=$('mnp-minir'); m.setAttribute('x',vb[0]); m.setAttribute('y',vb[1]); m.setAttribute('width',vb[2]); m.setAttribute('height',vb[3]);
     $('mnp-minib').setAttribute('cx',b[0]); $('mnp-minib').setAttribute('cy',b[1]);
     $('mnp-mini').style.display=vb[2]>2000?'none':'';
-    var last=s.a.length?s.a[s.a.length-1]:null, say=held||(!timer&&t>=L&&cur>0?last:null), sy=$('mnp-say');
-    sy.hidden=!say;
-    if(say){ $('mnp-sayt').textContent=say[1]; $('mnp-cont').hidden=!held||(cur===S.length-1&&t>=L);
+    var last=s.a.length?s.a[s.a.length-1]:null, end=cur===S.length-1&&t>=L, sy=$('mnp-say'), say=null, lab='Continue ▶';
+    if(held) say=held[1];
+    else if(!timer){
+      if(cur===0&&t===0){ say='Bond starts here. Press Play to watch him walk the solution.'; lab='▶ Play'; }
+      else if(t>=L) say=last?last[1]:s.t;
+      else say='Paused on the way to stop '+(cur+1)+': '+s.t.charAt(0).toLowerCase()+s.t.slice(1)+'.';
+    }
+    if(end) lab='▶ Play again';
+    $('mnp-pause').hidden=!timer; sy.hidden=!say;
+    if(say){ $('mnp-sayt').textContent=say; $('mnp-cont').textContent=lab;
       var fx=(b[0]-vb[0])/vb[2], fy=(b[1]-vb[1])/vb[3], cx=Math.max(.24,Math.min(.76,fx)), up=fy>.42;
       sy.className='say '+(up?'up':'down'); sy.style.left=(cx*100)+'%';
       sy.style.top=up?'auto':'calc('+(fy*100)+'% + 38px)'; sy.style.bottom=up?'calc('+((1-fy)*100)+'% + 38px)':'auto';
       sy.lastChild.style.left='calc(50% + '+Math.round((fx-cx)*$('mnp-wrap').clientWidth)+'px)'; }
   }
   function go(i,whole){ cur=Math.max(0,Math.min(S.length-1,i)); t=whole?S[cur].q.length-1:0; held=null; pi=whole?S[cur].a.length:0; render(); }
-  function stop(){ if(timer){clearInterval(timer); timer=null;} held=null; $('mnp-play').textContent='▶ Play'; render(); }
-  function hold(a){ clearInterval(timer); timer=null; held=a; $('mnp-play').textContent='▶ Play'; render(); }
-  function run(){ held=null; var red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; timer=setInterval(tick,red?120:40); $('mnp-play').textContent='❚❚ Pause'; render(); }
+  function stop(){ if(timer){clearInterval(timer); timer=null;} held=null; render(); }
+  function hold(a){ clearInterval(timer); timer=null; held=a; render(); }
+  function run(){ held=null; var red=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches; timer=setInterval(tick,red?120:40); render(); }
   function tick(){ var n=2, L=S[cur].q.length-1, a=S[cur].a[pi];
     if(a&&t+n>=a[0]&&t<=a[0]){ t=a[0]; pi++; hold(a); return; }
     if(t<L){ t=Math.min(L,t+n); render(); return; }
     if(cur<S.length-1){ go(cur+1,false); return; }
     stop(); }
-  $('mnp-play').onclick=function(){ if(timer){stop();return;} var L=S[cur].q.length-1; if(t>=L) go(cur===S.length-1?0:cur+1,false); run(); };
-  $('mnp-cont').onclick=function(){ $('mnp-play').onclick(); };
+  $('mnp-cont').onclick=function(){ var L=S[cur].q.length-1; if(t>=L) go(cur===S.length-1?0:cur+1,false); run(); };
+  $('mnp-pause').onclick=function(){ stop(); };
+  $('mnp-all').onclick=function(){ all=!all; stop(); };
   go(0,false);
 
-  var wl=$('mnw-line'), wp=$('mnw-pins'), SIDE={"2": "L", "3": "U", "5": "D", "15": "D", "16": "D", "9": "U", "8": "U"};
-  S.forEach(function(s){ line(wl,s.q,1.25,false); });
-  S.forEach(function(s){ arrows(wl,s.q,1.7,48,1e9); });
-  S.forEach(function(s,i){ pin(wp,i,2.2,false,s.n,SIDE[i]); });
+  var SIDE={"2": "L", "3": "U", "5": "D", "15": "D", "16": "D", "9": "U", "8": "U"};
   Array.prototype.forEach.call(document.querySelectorAll('.mn-card button[data-stop]'),function(b){
-    b.onclick=function(){ stop(); go(+b.getAttribute('data-stop'),true); box.scrollIntoView({behavior:'smooth',block:'start'}); }; });
+    b.onclick=function(){ all=false; stop(); go(+b.getAttribute('data-stop'),true); box.scrollIntoView({behavior:'smooth',block:'start'}); }; });
 })();
 </script>
 </section>
