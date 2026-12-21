@@ -43,13 +43,16 @@
 <section id="effects">
   <p class="fig">Sound effects</p>
   <h2 class="t">Sound effects get the third voice to themselves</h2>
-  <p>The third voice plays the 24 sound effects, from thirteen tables of settings (<code>$C677</code>). A lower-numbered effect cuts off a higher one (<code>sound_start</code>), and the effects are updated every other frame (<code>sound_update</code>).</p>
+  <p>The third voice plays the 24 sound effects, from thirteen tables of settings (<code>$C677</code>). A lower-numbered effect cuts off a higher one (<code>sound_start</code>), and the effects are updated every other frame (<code>sound_update</code>). An effect ends when its time runs out or its sound has died away. Seven start again at once (the madrag's bite, the rising level, the floor sensor, a controller's shock, the TARDIS arriving, the lift, and the carrier) and go on until the game stops them or a lower-numbered effect takes the voice (<code>sfx_repeat</code>). Twenty of the effects are started somewhere in the code; numbers 6, 10, 13 and 19 never are.</p>
+  <div class="plate"><div id="sfx"></div>
+    <p class="cap">Each button plays one effect from the game's own tables, through a copy of its effect routine checked against the game's code (<code>sound_start_now</code>, <code>sound_update</code>). The number is the effect's own; the effects that repeat stop after five seconds here.</p></div>
 </section>
 </main>
 <script src="../../lib/c64.js"></script>
 <script src="../../lib/sid.js"></script>
 <script src="reference/dw-page.js"></script>
 <script src="reference/dw-music.js"></script>
+<script src="reference/dw-sfx.js"></script>
 <script>
 (async function () {
   const root = document.getElementById('sid');
@@ -60,6 +63,17 @@
     driver: DWMUSIC.createDriver,
     data: Array.from(M.slice(0x1F00, 0x7800)),
     tunes: ['Tune 0: the middle', 'Tune 1: the left', 'Tune 2: the bottom and the TARDIS', 'Tune 3: never chosen', 'Tune 4: the right band'],
+  });
+  // the effects, by number, and where the game starts each (sound_start)
+  const FX = [[0, 'A regeneration lost'], [1, 'The madrag\u2019s bite'], [2, 'The circuits in place'], [3, 'The rising level'], [4, 'The PICK AXE'], [5, 'A fatal fall'],
+    [7, 'The code lock solved'], [8, 'An explosion'], [9, 'CHEMICALS in the pool'], [11, 'A fuse, a thrown object'], [12, 'The first fuse'], [14, 'A baby madrag hatching'],
+    [15, 'The floor sensor'], [16, 'A controller\u2019s shock'], [17, 'A code lock button'], [18, 'The TARDIS arriving'], [20, 'The SPANNER on a bolt'], [21, 'The ACTIVATOR'],
+    [22, 'The lift'], [23, 'The carrier']];
+  C64Sid.mount(document.getElementById('sfx'), {
+    message: 'Choose an effect to start.',
+    driver: DWSFX.createDriver,
+    data: { tables: Array.from(M.slice(0xC677, 0xC7C7)), ids: FX.map(f => f[0]) },
+    tunes: FX.map(([n, t]) => n + ': ' + t),
   });
   // the tune for each place, as music_update ($74F5-$7534) decides: Y high ($1C60), then X high ($1BC0)
   const tune = (xh, yh) => yh < 3 ? 2 : xh < 8 ? 1 : xh < 13 ? 0 : yh >= 4 ? 0 : 4;

@@ -364,6 +364,13 @@ stop. `STA $D400,Y` at `$755D` reaches the SID through an index.
 | Restart beside the madrag | head and body drawn above the legs, as on Gameplay |
 | Title screen, after N | SID voice 2 plays the title tune; stops when space is pressed |
 
+## Traced in the listing
+
+- **The BOX** (`$3B`): no instruction in the listing has the operand `#$3B`, and none addresses an object table entry `$1850` + `$50`*k* + `$3B` (searched 21 December 2026).
+- **The fifth bad-air block.** Block `$3F` sits five times in the map: row 10 column 61 (height `$0140`), rows 20 columns 33 and 70 (`$0280`), row 44 column 55 (`$0580`) and row 46 column 49 (`$05C0`). The air test runs only with the height high byte 2 or more (`$CA90`-`$CA95`), so the block in row 10 never starts the countdown.
+- **The lift's stops and the carrier's ends.** The lift (object `$0E`) stays at x `$07F8` and stops at heights `$0140`, `$01E0`, `$0300`, `$0400`, `$0440`, `$0480`, `$04C0` and `$0640` (`lift_stop_y_lo`). The carrier (object `$0F`) stays at height `$0448` and runs between x `$0228` and `$0708`, or `$0888` and `$0E48`, the track picked by which side of x `$0800` the Doctor is on (`truck_update`).
+- **Death messages.** With a regeneration left the line is message `$00` then the cause's; with none, message `$02` then the cause's (`$9143`-`$915D`). Message `$0E`, EXPOSURE TO RADIATION, is in no entry of `end_message_by_cause`.
+
 ## Checks behind the pages
 
 How the pages' widgets, pictures and sounds were checked against the game, and which emulator showed what the pages describe. The pages themselves say only what the reader is looking at.
@@ -377,3 +384,4 @@ How the pages' widgets, pictures and sounds were checked against the game, and w
 ### music.html
 
 - The port matches the player itself, run in a 6502 simulator on the game's bytes, in all 25 sound registers after each of 30,000 frames of every tune.
+- The sound-effect port (`reference/dw-sfx.js`) matches `sound_start_now` and `sound_update` run in the kit's 6502 on the listing's bytes, in the third voice's registers and the volume after every frame, for 250 frames of each of the 24 effects, with a stand-in envelope that dies away so that the ending and repeating paths both run (`test_sfx.js`).

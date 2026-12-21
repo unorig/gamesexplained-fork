@@ -30,7 +30,7 @@
     <canvas id="map" class="scr" hidden style="display:none" role="img" aria-label="The whole mine, reduced"></canvas>
     <canvas id="zoom" class="scr" style="max-width:100%;cursor:grab;touch-action:none" role="img" aria-label="The mine, at twice the C64's pixels"></canvas>
     <p class="kv" id="rpkv"></p>
-    <p class="cap"><b style="color:#e8c547">● Yellow circles</b>: the objects where a new game puts them, drawn as their own sprites when zoomed in from their starting frames (<code>obj_sprite</code>) and colours (<code>obj_colour</code>) (positions <code>$1B70</code>/<code>$1BC0</code>, <code>$1C10</code>/<code>$1C60</code>; names from <code>$1770</code>). <b style="color:#5fd068">◆ Green diamonds</b>: where an object does something, from the code that checks the Doctor's position. <b style="color:#ff6b5b">✕ Red crosses</b>: blocks that kill or start the air running out. <b style="color:#6fc3ff">▲ Blue triangles</b>: the creatures where a new game puts them, from the same position tables; the controllers then follow their routes. Drag the map to move around it, zoom with the buttons or the mouse wheel, and click a mark to select it.</p>
+    <p class="cap"><b style="color:#e8c547">● Yellow circles</b>: the objects where a new game puts them, drawn as their own sprites when zoomed in from their starting frames (<code>obj_sprite</code>) and colours (<code>obj_colour</code>) (positions <code>$1B70</code>/<code>$1BC0</code>, <code>$1C10</code>/<code>$1C60</code>; names from <code>$1770</code>). <b style="color:#5fd068">◆ Green diamonds</b>: where an object does something, from the code that checks the Doctor's position. <b style="color:#ff6b5b">✕ Red crosses</b>: blocks that kill or start the air running out. <b style="color:#6fc3ff">▲ Blue triangles</b>: the creatures where a new game puts them, from the same position tables; the controllers then follow their routes. <b>■ White squares</b>: the bad-air block that lies too low to count, the five security gates, which open only while the Doctor holds the PASS CARD in his hands (<code>$BB15</code>); the lift's eight stops, where it waits 127 frames (<code>lift_stop_y_lo</code>); and the ends of the carrier's two tracks (<code>truck_stop_x_lo</code>). Drag the map to move around it, zoom with the buttons or the mouse wheel, and click a mark to select it.</p>
     <p class="cap">Every block drawn from the map at <code>map_e000</code>, the block shapes at <code>$3000</code>, the play-area characters at <code>$4000</code>, and each character's colour from <code>$2F00</code>. The orange plus sign (+) is where the Doctor starts. The mine has seven zones, and each zone swaps in one of three sets of shapes and colours for sixteen characters (<code>zone_classify</code>; <code>zone_graphics</code>). This picture draws every zone with its own set.</p>
   </div>
   <p>The map fills <code>$E000</code>-<code>$FBFF</code>, the memory the Commodore's operating system (the <a href="https://www.c64-wiki.com/wiki/Kernal">KERNAL ROM</a>) normally occupies. The game switches the ROMs out as it starts (<code>$01</code> = <code>$35</code>), which leaves the RAM underneath free. The map holds 56 rows of 128 blocks, one byte a block. A block is four by four characters, sixteen bytes at <code>$3000</code> + 16 × its number, so 256 block shapes build the whole mine. Row <i>r</i> starts at <code>$FB80</code> − 128 × <i>r</i>. Row 0 is the bottom: the game measures heights upward from the floor of the mine.</p>
@@ -101,18 +101,24 @@
   // the eight CSCs, where the game saves and the Doctor restarts: restart points 1-8 ($9059)
   for (let i = 1; i < 9; i++) uses.push({ at: pts[i], t: 'CSC ' + i + ': save here, restart point ' + i });
   for (const [a, b, t] of CR) for (let o = a; o <= b; o++) crs.push({ at: P(M[0x1BC0 + o], M[0x1B70 + o], M[0x1C60 + o], M[0x1C10 + o]), t, o });
-  const dangers = [];
+  const dangers = [], stops = [];
   for (let r = 0; r < 56; r++) for (let c = 0; c < 128; c++) {
     const b = M[0xFB80 - 0x80 * r + c], at = [c * 32 + 16, Y(r * 32 + 16)];
     if (b === 0x74 || b === 0x51) dangers.push({ at, t: 'stalagmite: fatal' });
     else if (b === 0x3F && r * 32 >= 0x200) dangers.push({ at, t: 'bad air: hold the AIR MASK' });
+    else if (b === 0x3F) stops.push({ at, t: 'BAD AIR, harmless: too low for the air test' });   // y high byte below 2: $CA93 skips the test
   }
-  for (const [list, kind] of [[objs, 'Objects'], [crs, 'Creatures'], [uses, 'Where they are used'], [dangers, 'Dangers']]) {
+  // places: the security gates (block $20, open only with the PASS CARD in hand, $BB15), the lift's eight
+  // stops (x of object $0E, heights at lift_stop_y_lo/hi) and the carrier's four ends (truck_stop_x_lo/hi, at its own height)
+  for (let r = 0; r < 56; r++) for (let c = 0; c < 128; c++) if (M[0xFB80 - 0x80 * r + c] === 0x20) stops.push({ at: [c * 32 + 16, Y(r * 32 + 16)], t: 'SECURITY GATE: PASS CARD in hand' });
+  for (let i = 0; i < 8; i++) stops.push({ at: P(M[0x1BCE], M[0x1B7E], M[0xA134 + i], M[0xA12C + i]), t: 'LIFT: stop ' + (i + 1) + ' of 8' });
+  for (let i = 0; i < 4; i++) stops.push({ at: P(M[0xA2B4 + i], M[0xA2B0 + i], M[0x1C6F], M[0x1C1F]), t: 'CARRIER: ' + (i < 2 ? 'first' : 'second') + ' track, ' + (i % 2 ? 'right' : 'left') + ' end' });
+  for (const [list, kind] of [[objs, 'Objects'], [crs, 'Creatures'], [uses, 'Where they are used'], [dangers, 'Dangers'], [stops, 'Gates, lift and carrier']]) {
     const seen = {}, total = {};
     for (const k of list) total[k.t] = (total[k.t] || 0) + 1;
     for (const k of list) { k.kind = kind; seen[k.t] = (seen[k.t] || 0) + 1; k.label = total[k.t] > 1 && !/bolt/.test(k.t) ? k.t + ' (' + seen[k.t] + ' of ' + total[k.t] + ')' : k.t; }
   }
-  const all = [...objs, ...crs, ...uses, ...dangers];
+  const all = [...objs, ...crs, ...uses, ...dangers, ...stops];
   // where each object does something: the marks above, by the object's name
   const usedAt = n => n === 'AIR MASK' ? dangers.filter(k => /bad air/.test(k.t))
     : n === 'EXPLOSIVES' ? uses.filter(k => /EXPLOSIVES|blast/.test(k.t))
@@ -127,7 +133,7 @@
   const gk = k => /^CHEMICALS:/.test(k.t) ? 'POOL' : k.t.split(':')[0].replace(/ \d+$/, '');   // 'CSC 3: ...' and 'CODE LOCK: button 1' share one entry
   // one picker, in groups; a walkthrough is a choice too ('walk:' and its name)
   const menu = document.getElementById('pick');
-  const places = uses.filter(k => /^(TARDIS|CODE LOCK|MACHINERY|CHEMICALS|SENSOR|CSC)/.test(k.t));
+  const places = [...uses.filter(k => /^(TARDIS|CODE LOCK|MACHINERY|CHEMICALS|SENSOR|CSC)/.test(k.t)), ...stops];
   for (const [label, list] of [['Objects', objs], ['Creatures', crs], ['Dangers', dangers], ['Places', places]]) {
     const g = document.createElement('optgroup'); g.label = label;
     const shown = new Set();   // one entry per kind of mark; Next steps through the rest
@@ -141,6 +147,7 @@
     ctx.beginPath();
     if (s === 'circle') ctx.arc(x, y, r, 0, 7);
     else if (s === 'diamond') { ctx.moveTo(x, y - r * 1.25); ctx.lineTo(x + r * 1.25, y); ctx.lineTo(x, y + r * 1.25); ctx.lineTo(x - r * 1.25, y); ctx.closePath(); }
+    else if (s === 'square') ctx.rect(x - r, y - r, 2 * r, 2 * r);
     else if (s === 'tri') { ctx.moveTo(x, y - r * 1.3); ctx.lineTo(x + r * 1.2, y + r * 0.9); ctx.lineTo(x - r * 1.2, y + r * 0.9); ctx.closePath(); }
     else { const a = r * 0.4, b = r * 1.1;          // a cross: an X of two bars
       [[0, -a], [b - a, -b], [b, -b + a], [a, 0], [b, b - a], [b - a, b], [0, a], [-b + a, b], [-b, b - a], [-a, 0], [-b, -b + a], [-b + a, -b]].forEach(([dx, dy], i) => ctx[i ? 'lineTo' : 'moveTo'](x + dx, y + dy)); ctx.closePath(); }
@@ -173,6 +180,7 @@
     marks(objs, '#e8c547', 'circle', true);
     marks(uses, '#5fd068', 'diamond');
     marks(crs, '#6fc3ff', 'tri');
+    marks(stops, '#f0f0f0', 'square');
     if (showRp) pts.forEach(([x, y], i) => {
       mctx.fillStyle = '#fff'; mctx.beginPath(); mctx.arc(x / S, y / S, 5, 0, 7); mctx.fill();
       mctx.fillStyle = '#000'; mctx.font = 'bold 9px IBM Plex Mono, monospace'; mctx.fillText(i, x / S - 3, y / S + 3);

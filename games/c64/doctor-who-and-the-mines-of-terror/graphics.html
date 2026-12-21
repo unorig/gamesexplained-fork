@@ -83,12 +83,12 @@
 <section id="loading">
   <p class="fig">The title screen</p>
   <h2 class="t">A TARDIS made of letters</h2>
-  <p class="lede">About ten seconds into the load the disk puts up its title screen, in silence. Every part of it is the C64's own character set in ROM: the police box is built from its line and block pieces, and so are the outlined letters of DOCTOR WHO.</p>
+  <p class="lede">About ten seconds into the load the disk puts up its title screen, at first in silence. Every part of it is the C64's own character set in ROM: the police box is built from its line and block pieces, and so are the outlined letters of DOCTOR WHO.</p>
   <div class="plate">
     <canvas class="dw-l-cv" id="dw-l-cv" width="384" height="272" role="img" aria-label="Doctor Who's title screen: the credits Game design Micro Power and Tony Sothcott, Programming Tony Sothcott, a blue police box on brown ground among stars, the words DOCTOR WHO and the Mines of Terror in outlined letters, and the lines 1986 Micro Power, by arrangement with the BBC, Doctor Who series BBC"></canvas>
     <p class="cap">The disk's own screen, drawn as the video chip draws it. The page carries only the 60 characters the screen shows, 480 bytes of Commodore's character ROM 901225-01.</p>
   </div>
-  <p>Some seconds later the program prints LOAD A SAVED POSITION (Y/N)? across the empty second line, and waits for an answer.</p>
+  <p>Some seconds later the program prints LOAD A SAVED POSITION (Y/N)? across the empty second line, and waits for an answer. Once it has one, the title tune starts over the same screen and plays until the space bar is pressed, and only then does the rest of the game load. The tune is a file of its own, THEME, which is why it is not among the game's tunes on <a href="music.html#music">Music</a>.</p>
 </section>
 </main>
 <script src="../../lib/c64.js"></script>

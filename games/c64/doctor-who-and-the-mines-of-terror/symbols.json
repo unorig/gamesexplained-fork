@@ -998,7 +998,7 @@
   },
   {
    "address": 78,
-   "name": "event_flag_4e",
+   "name": "code_lock_solved",
    "type": "ZeroPageAbsoluteAddress",
    "kind": "user"
   },
@@ -11714,49 +11714,49 @@
   },
   {
    "address": 52246,
-   "name": "doctor_frames_top_a",
+   "name": "doctor_frames_legs_a",
    "type": "Field",
    "kind": "user"
   },
   {
    "address": 52254,
-   "name": "doctor_frames_top_b",
+   "name": "doctor_frames_legs_b",
    "type": "Field",
    "kind": "user"
   },
   {
    "address": 52262,
-   "name": "doctor_frames_climb_top",
+   "name": "doctor_frames_climb_legs",
    "type": "Field",
    "kind": "user"
   },
   {
    "address": 52266,
-   "name": "doctor_frames_low_a",
+   "name": "doctor_frames_body_a",
    "type": "Field",
    "kind": "user"
   },
   {
    "address": 52274,
-   "name": "doctor_frames_low_b",
+   "name": "doctor_frames_body_b",
    "type": "Field",
    "kind": "user"
   },
   {
    "address": 52282,
-   "name": "doctor_frames_climb_low",
+   "name": "doctor_frames_climb_body",
    "type": "Field",
    "kind": "user"
   },
   {
    "address": 52286,
-   "name": "doctor_frame_low_holding_a",
+   "name": "doctor_frame_body_holding_a",
    "type": "AbsoluteAddress",
    "kind": "user"
   },
   {
    "address": 52287,
-   "name": "doctor_frame_low_holding_b",
+   "name": "doctor_frame_body_holding_b",
    "type": "AbsoluteAddress",
    "kind": "user"
   },
@@ -12945,7 +12945,7 @@
   {
    "address": 78,
    "type": "line",
-   "text": "Flag set to $FF at $BF5B (with sound 7); tested at $BB05 (clears or sets $16A0, a terrain class, making a cell passable or not) and at $BE29. Which event sets it was not traced."
+   "text": "Code lock solved: set to $FF by the code lock's success path at $BF59-$BF5B (with sound 7); tested at $BB05 (clears or sets $16A0, a terrain class, making a cell passable or not) and at $BE29, where a solved lock ignores F5."
   },
   {
    "address": 79,
@@ -13670,7 +13670,7 @@
   {
    "address": 2464,
    "type": "line",
-   "text": "A shuffled order of the numbers 0-$43 (68 entries to $09E3), used by $FEA9 (index $FC60, counting down) to clear the sprite image at $7800 byte by byte in a random-looking order: a dissolve effect."
+   "text": "68 byte offsets, each 0-63, in a shuffled order (to $09E3), used by $FEA9 (index $FC60, counting down) to clear the sprite image at $7800 byte by byte in a random-looking order: a dissolve effect."
   },
   {
    "address": 2532,
@@ -17565,42 +17565,42 @@
   {
    "address": 52246,
    "type": "line",
-   "text": "Doctor sprite frames (upper sprite, object 0), direction bit 7 of $1DB0 set, 8 steps from X position bits."
+   "text": "Doctor legs frames (object 0, the lower sprite: coat and legs), direction bit 7 of $1DB0 set, 8 steps from X position bits."
   },
   {
    "address": 52254,
    "type": "line",
-   "text": "Doctor upper sprite frames for the other direction (8 steps)."
+   "text": "Doctor legs frames for the other direction (8 steps)."
   },
   {
    "address": 52262,
    "type": "line",
-   "text": "Doctor upper sprite frames on a ladder (mode $0A path), 4 steps."
+   "text": "Doctor legs frames on a ladder (mode $0A path), 4 steps."
   },
   {
    "address": 52266,
    "type": "line",
-   "text": "Doctor lower sprite frames (object 1, $1D31), first direction, 8 steps."
+   "text": "Doctor head-and-arms frames (object 1, $1D31, the upper sprite, drawn eight pixels above object 0 by $CB48), first direction, 8 steps."
   },
   {
    "address": 52274,
    "type": "line",
-   "text": "Doctor lower sprite frames, other direction, 8 steps."
+   "text": "Doctor head-and-arms frames, other direction, 8 steps."
   },
   {
    "address": 52282,
    "type": "line",
-   "text": "Doctor lower sprite frames on a ladder, 4 steps."
+   "text": "Doctor head-and-arms frames on a ladder, 4 steps."
   },
   {
    "address": 52286,
    "type": "line",
-   "text": "Lower sprite frame ($74) when the Doctor holds an object ($1D80 non-zero), first direction."
+   "text": "Head-and-arms frame ($74) when the Doctor holds an object ($1D80 non-zero), first direction."
   },
   {
    "address": 52287,
    "type": "line",
-   "text": "Lower sprite frame ($75) when holding an object, other direction."
+   "text": "Head-and-arms frame ($75) when holding an object, other direction."
   },
   {
    "address": 52288,

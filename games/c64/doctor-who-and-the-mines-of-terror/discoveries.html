@@ -10,6 +10,7 @@
   <h1>Doctor Who and the Mines of Terror</h1>
   <p class="sub">The time bonus drops only once every 21.8 minutes, and saving drops you back to BASIC: the game is gone from memory the moment the save finishes.</p>
 </header>
+<style>.dw-line{background:#000;color:#ff8f8f;font-family:var(--fm);font-weight:500;letter-spacing:.08em;padding:10px 14px;margin:0 0 6px;overflow-x:auto;white-space:nowrap}</style>
 <main class="wrap">
 <section id="countdown">
   <p class="fig">Bug</p>
@@ -20,6 +21,7 @@
       <button class="b" type="button" data-n="1">+1 frame</button>
       <button class="b" type="button" data-n="64">+64 frames</button>
       <button class="b" type="button" data-n="3000">+1 minute</button>
+      <button class="b" type="button" data-n="90000">+30 minutes</button>
       <button class="b" type="button" data-n="65536">+65,536 frames</button>
       <button class="b" type="button" data-n="0">Reset</button>
     </div>
@@ -46,11 +48,47 @@
   <h2 class="t">The code lock sets a flag the security gate never uses</h2>
   <p>Entering the code opens the wall in front of the PASS CARD, and it also sets the flag at <code>$4E</code> (<code>$BF59</code>). The routine that decides whether character <code>$A0</code>, the security gate, can be walked through tests that flag, but the PASS CARD test straight after it overwrites the result every time (<code>$BB05</code>-<code>$BB25</code>). So the flag never opens a gate. The code opens them only by letting the Doctor reach the PASS CARD (<a href="solution.html#lock">Solution</a>).</p>
 </section>
+<section id="radiation">
+  <p class="fig">Leftovers</p>
+  <h2 class="t">A way to die that the game never uses</h2>
+  <p class="lede">Among the game's messages is EXPOSURE TO RADIATION, ready to finish the line THE DOCTOR REGENERATES AFTER. Every death in the mine sends the game to a different message.</p>
+  <div class="plate">
+    <p class="dw-line" aria-label="The status line as it would read">THE DOCTOR REGENERATES AFTER EXPOSURE TO RADIATION</p>
+    <p class="cap">The two messages the line would join: number <code>$00</code> and number <code>$0E</code> of the table at <code>message_ptr_lo</code>. The game scrolls them along the status bar one letter at a time (<code>print_scrolling_message</code>).</p>
+  </div>
+  <p>When the Doctor dies, the game takes the message for the cause from a table of nine entries (<code>end_message_by_cause</code>): the explosion, the rising level, a controller's shock, a fall, a stalagmite, suffocating, forced regeneration, a madrag bite and a baby madrag. Message <code>$0E</code>, EXPOSURE TO RADIATION, sits between the explosion's and the controller's in the message table, but no entry of the cause table points to it.</p>
+</section>
 <section id="messages">
+  <p class="fig">Bug</p>
+  <h2 class="t">The rising level reads GAME OVER, and the game goes on</h2>
+  <p class="lede">When the rising level reaches the Doctor, the cause table sends the game to the message GAME OVER instead of a cause. A Doctor with regenerations left reads THE DOCTOR REGENERATES AFTER GAME OVER, and carries on playing.</p>
+  <div class="plate">
+    <p class="dw-line" aria-label="The status line with regenerations left">THE DOCTOR REGENERATES AFTER GAME OVER</p>
+    <p class="dw-line" aria-label="The status line with none left">GAME OVER AFTER GAME OVER</p>
+    <p class="cap">The line with regenerations left (messages <code>$00</code> and <code>$2A</code>), and with none left (messages <code>$02</code> and <code>$2A</code>), as <code>game_event_handler</code> puts them together (<code>$9143</code>-<code>$915D</code>).</p>
+  </div>
+  <p>The rising level kills the Doctor with cause 4 (<code>$C0C2</code>), and entry 4 of <code>end_message_by_cause</code> is <code>$2A</code>, the message GAME OVER on its own, which the game also prints when the player forces a regeneration with none left (<code>$9133</code>). So the line says the game is over in both cases, even though a Doctor with regenerations left is put back at his restart point.</p>
+</section>
+<section id="box">
+  <p class="fig">Leftovers</p>
+  <h2 class="t">The BOX is carried but never checked</h2>
+  <p class="lede">The BOX lies in the mine from the start <a href="levels.html?go=3b#mine">map</a>. The Doctor can pick it up, carry it, and put it in his pockets like any other item, yet the game never checks whether he has it.</p>
+  <div class="plate">
+    <canvas id="dw-box" role="img" style="display:block;image-rendering:pixelated" aria-label="The BOX, the game's sprite for object $3B"></canvas>
+    <p class="cap">Object <code>$3B</code>, drawn from its starting frame (<code>obj_sprite</code>) in its own colour (<code>obj_colour</code>), at six times size.</p>
+  </div>
+  <p>Every other item is tested by its number somewhere: the SPANNER at the bolts, the CHEMICALS at the pool, the PASS CARD at the security gates. A search of the whole listing for an instruction that loads or compares the number <code>$3B</code>, or that reads or writes the BOX's own entry in any of the object tables, came back empty. Only the routines shared by every item touch it, through an index. What the BOX was meant for is not known.</p>
+</section>
+<section id="harmless-air">
   <p class="fig">Quirk</p>
-  <h2 class="t">Drowning tells you THE DOCTOR REGENERATES AFTER GAME OVER</h2>
-  <p>The game's messages include EXPOSURE TO RADIATION, but the table of causes of death (<code>end_message_by_cause</code>) does not have an entry that points to it, so the game never shows it.</p>
-  <p>One cause points to the wrong message. When the rising level reaches the Doctor (<code>$C0C2</code>), the table sends the game to GAME OVER instead of a cause. A Doctor with regenerations left reads THE DOCTOR REGENERATES AFTER GAME OVER and carries on.</p>
+  <h2 class="t">One bad-air block is too low to harm anyone</h2>
+  <p class="lede">The mine has five bad-air blocks. Four of them, high in the mine, start the Doctor's air running out. The fifth <a href="levels.html?go=BAD%20AIR%2C%20harmless%3A%20too%20low%20for%20the%20air%20test#mine">map</a> lies lower down, where the game never makes the test, so he can stand in it for as long as he likes.</p>
+  <p>The test for bad air comes after the one for the Doctor's height: below <code>$0200</code>, with a height high byte under 2, the game skips it and leaves his air full (<code>$CA90</code>-<code>$CA95</code>). The bad-air blocks, block <code>$3F</code> in the map, sit at heights <code>$0280</code> (two), <code>$0580</code>, <code>$05C0</code> and <code>$0140</code>. The last is in row 10 of the map, column 61, inside the band where the test never runs (<a href="gameplay.html#dangers">Gameplay</a>).</p>
+</section>
+<section id="once">
+  <p class="fig">Quirk</p>
+  <h2 class="t">The Doctor is taken prisoner only once a game</h2>
+  <p>The first time the controller that guards the high right of the mine catches the Doctor on a floor, it marches him through a doorway and walls him in (<a href="gameplay.html#prisoner">Gameplay</a>). It does that by setting a flag (<code>$50</code>), and the flag's top bit stays set when the Doctor loses a regeneration (<code>$937F</code>). From then on the controller's touch no longer takes him prisoner, and kills him like any other controller's.</p>
 </section>
 <section id="leftovers">
   <p class="fig">Leftovers</p>
@@ -70,13 +108,27 @@
   </ul>
 </section>
 </main>
+<script src="../../lib/c64.js"></script>
+<script src="reference/dw-page.js"></script>
+<script>
+(async function () {                       // the BOX, object $3B, as the Gameplay tab draws the items
+  const cv = document.getElementById('dw-box');
+  let G; try { G = await DW.load(); } catch (e) { cv.insertAdjacentHTML('afterend', '<p class="cap">' + e.message + '</p>'); return; }
+  const M = G.ram, o = 0x3B, S = 6, img = DW.image(M, M[0x1D30 + o]);
+  let x0 = 12, x1 = -1, y0 = 21, y1 = -1;                // crop to the pixels the sprite uses
+  for (let r = 0; r < 21; r++) for (let k = 0; k < 12; k++) if ((img[r * 3 + (k >> 2)] >> (6 - 2 * (k & 3))) & 3) { x0 = Math.min(x0, k); x1 = Math.max(x1, k); y0 = Math.min(y0, r); y1 = Math.max(y1, r); }
+  const ctx = C64.canvas(cv, (x1 - x0 + 3) * 2 * S, (y1 - y0 + 3) * S);
+  ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+  DW.sprite(ctx, img, (1 - x0) * 2 * S, (1 - y0) * S, S, [2, M[0x1850 + o], 8]);
+})();
+</script>
 <script>
 (function () {
   let frames = 0, time = 10800;
   const out = document.getElementById('cd');
   function show() {
     const lo = frames & 0xFF, mid = frames >> 8 & 0xFF, hi = frames >> 16 & 0xFF;
-    out.innerHTML = 'frames <b>' + frames.toLocaleString() + '</b> (' + (frames / 3000).toFixed(1) + ' minutes) · <code>$53</code>=' + lo + ' <code>$54</code>=' + mid + ' <code>$55</code>=' + hi + ' · time counter <b>' + time.toLocaleString() + '</b>';
+    out.innerHTML = 'frames <b>' + frames.toLocaleString() + '</b> (' + (frames / 3000).toFixed(1) + ' minutes) · <code>$53</code>=' + lo + ' <code>$54</code>=' + mid + ' <code>$55</code>=' + hi + ' · time counter <b>' + time.toLocaleString() + '</b><br>Escaping now adds <b>' + time.toLocaleString() + '</b> points to the score' + (time === 10800 ? ', the whole bonus' : ', ' + (10800 - time).toLocaleString() + ' fewer than an escape in the first 21.8 minutes') + '.';
   }
   function step(n) {
     for (let i = 0; i < n; i++) {

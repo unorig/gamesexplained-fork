@@ -11,37 +11,20 @@ For Diamond, a Play tab like Mercenary's that ports the whole game
 
 Worth doing, found in the run and not done:
 
-- The Maps tab could mark the five security gates (block `$20`), the
-  eight save booths (block `$23`), every zone's own glyph set (`$ABCF`,
-  `$2E00`), and the lift and carrier stops.
 - Live tests not run: the madrag; oxygen outside; what happens at `$E8` = 8
   (rising level); a real end of the game and its bonus. Euan has missed the lift and the
   carrier in play and boarded after a jump (2 November 2026). Euan played the Solution route through
   (2 November 2026).
 - The C64 manual was not found online; check the story and controls
   against it when a scan turns up.
-- The sound effects (`$C677`, `$C7C7`) are not playable on the Music tab.
+- Discoveries `#radiation` and `#messages` show the status line in a
+  stand-in typeface. The status bar's own letters are copied from the
+  character ROM at start-up, and the page data holds only those a capture
+  showed (U and V are missing); a capture of the status bar with every
+  letter on it would let the page draw them as the game does.
 - A Play tab, like Mercenary's, is optional.
-- The symbol labels for the Doctor's frame tables at `$CC16`-`$CC3F` call
-  object 0 the upper sprite and object 1 the lower; the code (`$CB48`)
-  puts object 1 eight pixels above object 0 and the images show object 1
-  is the head and arms. Rename them and re-export.
-- The dissolve order comment at `$09A0` says it holds the numbers 0-$43;
-  it holds 68 byte offsets of 0-63.
-- The comment on `$4E` says which event sets it was not traced: the code
-  lock's success path sets it (`$BF59`).
 
 ## Loading picture and tune
 
 - A new section awaits the steward's pass: the disk's title screen, drawn in the C64's own
   characters, on the Graphics tab (the last section).
-
-From the reader review of 21 December 2026 (left for a later pass):
-
-- Discoveries `#messages`: split into two sections (the RADIATION message with no entry pointing at it, and the rising level that reports GAME OVER), and show both in the status bar's font.
-- Solution `#madrag`: open with one sentence on what the detour for the PICK AXE and AIR MASK is for, since the top-score routes need neither.
-- Gameplay `#dangers`, Suffocating: check the "fifth bad-air block where the test is never made" against `$CA90` and the tile `$3F` rule in `facts.md`; if it holds, give it a Discoveries section marked on the map.
-- Discoveries `#countdown`: tie the widget to play: the score the bonus gives against elapsed time.
-- Graphics `#loading` says the title screen is silent; `facts.md` says the title tune plays after N. Say when it starts.
-- Gameplay `#pockets`, the BOX: a Discoveries section with its sprite, its place on the map, and the search that found nothing using it.
-- Discoveries: the one-time shock rule (bit 7 of `$50` survives a regeneration) as a short section linking to Gameplay `#prisoner`.
