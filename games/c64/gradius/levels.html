@@ -74,7 +74,7 @@ sup.fn a{text-decoration:none}
     <p class="cap">From the listing: each stage's map start (<code>map_starts</code>), character set (<code>stage_charset_lo</code>), row colours (<code>stage_colours_lo</code>) and checkpoint (<code>checkpoint_pos</code>). The columns are the stretch between the event that turns the scenery on and the event that stops the scroll. The attack comes once the scroll stops (<code>stage_attack</code>), and the boss after it (<code>boss_phase</code>). Pictures from an NTSC C64.</p>
   </div>
   <p>A stage is a list of events and a map. The events (<code>run_events</code>) fire as the screen scrolls past their positions, one position per column: enemy waves, the music's two starts, and the two that matter for the scenery. Event 16 (<code>start_tune2</code>) points the map at its start and turns the scenery on. Event 12 (<code>event_attack</code>) stops the scroll, hands the background to a star field and starts the stage's attack, which ends in the boss.</p>
-  <p>The map is a stream of bytes, read one column of 19 rows at a time (<code>map_column</code>): a byte of <code>$7F</code> or more is a character, and a smaller byte is a run of that many empty rows. The <a href="index.html#map">How it works</a> page steps through it column by column.</p>
+  <p>The map is a stream of bytes, read one column of 19 rows at a time (<code>map_column</code>): a byte of <code>$7F</code> or more is a character, and a smaller byte is a run of that many empty rows. The <a href="how-it-works.html#map">How it works</a> page steps through it column by column.</p>
 </section>
 <section id="stage-1">
   <p class="fig">02 · Stage 1</p>
@@ -85,7 +85,7 @@ sup.fn a{text-decoration:none}
     <div class="gr-scroll gr-gap"><canvas id="gr-strip-0" class="gr-strip"></canvas></div>
     <p class="cap" id="gr-cap-0">Every column of the stage's scenery, with its checkpoint.<sup class="fn"><a href="about.html#src-4" title="Checked against the game's own column drawers">4</a></sup></p>
   </div>
-  <p>Wave enemies, groups of three <a href="graphics.html#sprites">homing enemies</a>, formations of six fliers, walkers, hoppers and rushers come at the ship, with ring firers in the scenery and enemy hatches on the floor and ceiling. Once the scroll stops, the volcanoes throw rocks for 848 frames, and then the <a href="index.html#bosses">Big Core</a> comes.</p>
+  <p>Wave enemies, groups of three <a href="graphics.html#sprites">homing enemies</a>, formations of six fliers, walkers, hoppers and rushers come at the ship, with ring firers in the scenery and enemy hatches on the floor and ceiling. Once the scroll stops, the volcanoes throw rocks for 848 frames, and then the <a href="how-it-works.html#bosses">Big Core</a> comes.</p>
 </section>
 <section id="stage-2">
   <p class="fig">03 · Stage 2</p>
@@ -96,7 +96,7 @@ sup.fn a{text-decoration:none}
     <div class="gr-scroll gr-gap"><canvas id="gr-strip-1" class="gr-strip"></canvas></div>
     <p class="cap" id="gr-cap-1">Every column of the stage's scenery, with its checkpoint.<sup class="fn"><a href="about.html#src-4" title="Checked against the game's own column drawers">4</a></sup></p>
   </div>
-  <p>Wave and homing enemies, formations of fliers and ring firers again, and <a href="graphics.html#sprites">aimed balls</a> that come in from the right. Once the scroll stops, aimed balls are launched from random points on the screen, and then the <a href="index.html#bosses">Big Core</a> comes.</p>
+  <p>Wave and homing enemies, formations of fliers and ring firers again, and <a href="graphics.html#sprites">aimed balls</a> that come in from the right. Once the scroll stops, aimed balls are launched from random points on the screen, and then the <a href="how-it-works.html#bosses">Big Core</a> comes.</p>
 </section>
 <section id="stage-3">
   <p class="fig">04 · Stage 3</p>
@@ -107,7 +107,7 @@ sup.fn a{text-decoration:none}
     <div class="gr-scroll gr-gap"><canvas id="gr-strip-2" class="gr-strip"></canvas></div>
     <p class="cap" id="gr-cap-2">Every column of the stage's scenery, with its checkpoint.<sup class="fn"><a href="about.html#src-4" title="Checked against the game's own column drawers">4</a></sup></p>
   </div>
-  <p>Swooping fliers, aimed balls, ring firers and homing enemies, while the Moai fire rings from their mouths. Once the scroll stops, big <a href="graphics.html#sprites">carriers</a> come from the right edge at random heights, and then the <a href="index.html#bosses">Big Core</a> comes.</p>
+  <p>Swooping fliers, aimed balls, ring firers and homing enemies, while the Moai fire rings from their mouths. Once the scroll stops, big <a href="graphics.html#sprites">carriers</a> come from the right edge at random heights, and then the <a href="how-it-works.html#bosses">Big Core</a> comes.</p>
 </section>
 <section id="stage-4">
   <p class="fig">05 · Stage 4</p>
@@ -118,7 +118,7 @@ sup.fn a{text-decoration:none}
     <div class="gr-scroll gr-gap"><canvas id="gr-strip-3" class="gr-strip"></canvas></div>
     <p class="cap" id="gr-cap-3">Every column of the stage's scenery, with its checkpoint.<sup class="fn"><a href="about.html#src-4" title="Checked against the game's own column drawers">4</a></sup> Drawn with <code>map_column_up</code>'s order: the first byte of each column goes to row 21 and the rest fill upwards.</p>
   </div>
-  <p>Stage 4 runs the same list of events as stage 1, so the same enemies come at the same places, against the upside-down scenery. Once the scroll stops, six <a href="graphics.html#sprites">darts</a> patrol the screen, and then the <a href="index.html#bosses">Big Core</a> comes.</p>
+  <p>Stage 4 runs the same list of events as stage 1, so the same enemies come at the same places, against the upside-down scenery. Once the scroll stops, six <a href="graphics.html#sprites">darts</a> patrol the screen, and then the <a href="how-it-works.html#bosses">Big Core</a> comes.</p>
 </section>
 <section id="stage-5">
   <p class="fig">06 · Stage 5</p>
@@ -129,7 +129,7 @@ sup.fn a{text-decoration:none}
     <div class="gr-scroll gr-gap"><canvas id="gr-strip-4" class="gr-strip"></canvas></div>
     <p class="cap" id="gr-cap-4">Every column of the stage's scenery, with its checkpoint.<sup class="fn"><a href="about.html#src-4" title="Checked against the game's own column drawers">4</a></sup></p>
   </div>
-  <p>Heads rise from the floor and come down from the ceiling, among wave enemies and aimed balls. Once the scroll stops, <a href="graphics.html#sprites">blocks</a> appear at random and burst, throwing fragments, and then the <a href="index.html#bosses">Big Core</a> comes.</p>
+  <p>Heads rise from the floor and come down from the ceiling, among wave enemies and aimed balls. Once the scroll stops, <a href="graphics.html#sprites">blocks</a> appear at random and burst, throwing fragments, and then the <a href="how-it-works.html#bosses">Big Core</a> comes.</p>
 </section>
 <section id="stage-6">
   <p class="fig">07 · Stage 6</p>
@@ -139,7 +139,7 @@ sup.fn a{text-decoration:none}
     <div class="gr-two"><img src="reference/stage6.png" alt="Stage 6: the Vic Viper among pink spheres and a tentacle of grey segments"><img src="reference/big-core.png" alt="The Big Core at the end of stage 6"></div>
     <p class="cap">Stage 6. Its event list has no event 16, so the scenery never comes on, although <code>map_starts</code> points it at stage 2's map at <code>$AD00</code>. Its event 12 comes at position 312, earlier than on any other stage.</p>
   </div>
-  <p>Pink <a href="graphics.html#sprites">spheres</a> and tentacles, aimed balls and ring firers. The stage has no attack of its own: its attack routine ends the attack at once, so the <a href="index.html#bosses">Big Core</a> comes as soon as the scroll stops.</p>
+  <p>Pink <a href="graphics.html#sprites">spheres</a> and tentacles, aimed balls and ring firers. The stage has no attack of its own: its attack routine ends the attack at once, so the <a href="how-it-works.html#bosses">Big Core</a> comes as soon as the scroll stops.</p>
 </section>
 <section id="stage-7">
   <p class="fig">08 · Stage 7</p>
@@ -150,7 +150,7 @@ sup.fn a{text-decoration:none}
     <div class="gr-scroll gr-gap"><canvas id="gr-strip-6" class="gr-strip"></canvas></div>
     <p class="cap" id="gr-cap-6">Every column of the stage's scenery, with its checkpoint.<sup class="fn"><a href="about.html#src-4" title="Checked against the game's own column drawers">4</a></sup> Stage 7's character set starts at <code>$FADC</code> and runs over code and tables, so some of its glyphs are those bytes; the map uses only characters it draws.</p>
   </div>
-  <p>Twenty-three <a href="graphics.html#sprites">crawlers</a> along the walls, with aimed balls and ring firers. Once the scroll stops, a block fires at the ship and takes 40 hits to break, and then the <a href="index.html#bosses">Big Core</a> comes.</p>
+  <p>Twenty-three <a href="graphics.html#sprites">crawlers</a> along the walls, with aimed balls and ring firers. Once the scroll stops, a block fires at the ship and takes 40 hits to break, and then the <a href="how-it-works.html#bosses">Big Core</a> comes.</p>
 </section>
 <section id="stage-8">
   <p class="fig">09 · Stage 8</p>

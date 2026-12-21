@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Hold the page's map reader (the gr-map block of levels.html and index.html) against the game's
+// Hold the page's map reader (the gr-map block of levels.html and how-it-works.html) against the game's
 // own column drawers. For every stage that turns its scenery on, and every column of map it
 // scrolls through (grScenery), the game's map_column ($4EA9), or map_column_up ($54DF) on stage
 // 4, runs on the kit's 6502 over the listing's memory with map_ptr ($4E7F/$4E80) at the column;
