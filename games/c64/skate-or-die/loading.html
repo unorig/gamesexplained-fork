@@ -44,7 +44,7 @@
     <canvas id="pic" class="scr" style="max-width:640px"></canvas>
     <p class="cap">The title picture drawn from the title's memory: the bitmap at <code>$A000</code>, the screen colours at <code>$8800</code>, and the colour-RAM copy at <code>$8400</code>, as <code>show_title_picture</code> shows them.</p>
   </div>
-  <p>Nothing on the screen moves; only colours change. Each frame the raster interrupt (<code>title_frame</code>) plays <a href="music.html#title">Rob Hubbard's music</a>, with its sampled guitars, then uses a frame counter to step four colour effects: ELECTRONIC ARTS flips between white and yellow every 32 frames, white and greys roll down the three credit lines, a highlight sweeps across the EA logo, and the words SKATE, OR, and DIE! swap their colour with their shadow one after another (<code>$423E</code>, <code>$42BC</code>), 16 frames apart.</p>
+  <p>The picture itself stays still; only its colours change. Each frame the raster interrupt (<code>title_frame</code>) plays <a href="music.html#title">Rob Hubbard's music</a>, with its sampled guitars, then uses a frame counter to step four colour effects: ELECTRONIC ARTS flips between white and yellow every 32 frames, white and greys roll down the three credit lines, a highlight sweeps across the EA logo, and the words SKATE, OR, and DIE! swap their colour with their shadow one after another (<code>$423E</code>, <code>$42BC</code>), 16 frames apart.</p>
 </section>
 <section id="exit" data-part="title">
   <p class="fig">06 · Leaving the title</p>

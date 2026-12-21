@@ -198,7 +198,7 @@
   <h2 class="t">A second saved is worth a trick</h2>
   <p>Tricks earn points (<code>add_points</code>): 2 for the skull ramp, 4 for a roof or for passing a hurdle, 3 for riding into the pipe, 10 for coming out of its mouth, 20 for two half turns in one jump, and 5, 20, 40, and 40 for the jumps over the water in turn (<code>score_landing</code>). Finishing without a fall is worth 5 more (<code>check_finish</code>). Points count only while the clock is under 1:30, and points earned during a fall are lost.</p>
   <p>The score the event hands back is built from the time (<code>race_results</code>). Each whole second under 1:30 is worth 100, the tenths add 4 each, and every trick point is worth another 100, so a second saved is worth as much as a trick point. From 1:30 on the time is worth nothing.</p>
-  <p>Two slips hide in the sum. The tenths go the wrong way: a time of 45.9 seconds is worth 36 more than 45.0, where it should be worth less. And an addition at <code>$0B9A</code> has no CLC before it, so a run under a minute with no trick points loses another 100. A 45.5-second run with no tricks scores 4,421.</p>
+  <p>Two slips hide in the sum. The tenths go the wrong way: a time of 45.9 seconds is worth 36 more than 45.0, where it should be worth less. And an addition at <code>$0B9A</code> is missing its CLC, so a run under a minute without any trick points loses another 100. A 45.5-second run with no tricks scores 4,421.</p>
 </section>
 <section id="race-falls">
   <p class="fig">05 · Falls and the finish</p>
@@ -242,7 +242,7 @@
   <p class="fig">04 · The time bonus</p>
   <h2 class="t">Slow skaters score nothing</h2>
   <p>Each skater starts with a bonus of 9,996 (<code>$20CB</code>). Every six frames it loses 6 and the race clock gains a tenth of a second (<code>update_race_clocks</code>), so the bonus is gone at 2:46.6 on the clock. From then on, points are thrown away as they are earned (<code>add_points</code>). Whatever is left at the finish is added to the score, which makes the bonus most of a good score. The clock, as in the race, is set for 60 frames a second, so on a European machine its seconds are 1.2 real ones.</p>
-  <p>A skater left 120 pixels behind is dragged back into view (<code>camera_follow</code>) and pays for it: five seconds on the clock and 300 off the bonus (<code>add_penalty</code>). At the end both scores go to the <a href="#town-loading">event manager</a>, six digits each, the second skater's in its own slot (<code>end_event</code>).</p>
+  <p>A skater left 120 pixels behind is dragged back into view (<code>camera_follow</code>) and is penalised for it: five seconds on the clock and 300 off the bonus (<code>add_penalty</code>). At the end both scores go to the <a href="#town-loading">event manager</a>, six digits each, the second skater's in its own slot (<code>end_event</code>).</p>
 </section>
 <section id="jam-lester">
   <p class="fig">05 · Lester</p>
