@@ -291,8 +291,11 @@ kit's 6502 machine (`kit/c64/machine.js`). The scripts are in
   (traced) (simulated: X = `$FF`, a write to `$3E53`)
 - **Attack `$0C`** (fire+up-left while facing right) never lands: its
   hitting frame is `$63` (`$3953`). (traced)
-- **The police-car bonus** adds `$0D` in decimal mode (`$1B3A`). It is 13
-  only when the pending points end in 0. (traced)
+- **The police-car bonus** adds `$0D` in decimal mode (`$1B3A`,
+  `add_points` `$0AD2`). It adds 13 when the pending points end in 0-6
+  (`$05` + `$0D` = `$18`); ending in 7-9 it leaves a units digit above 9
+  (`$07` + `$0D` = `$1A`). (traced; the ADC run on the kit's 6502,
+  kit/cpu/cpu6502.js, for pending `$00`-`$20` and `$99`)
 - **The siren's stop flag** `$E9A6` is set to `$FE` and tested for 1, and
   nothing ever writes 1. The siren's early endings `$E986`-`$E9A5` are
   dead. (traced)

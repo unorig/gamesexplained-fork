@@ -103,6 +103,32 @@ const SOD = (function () {
         else for (let q = 0; q < 8; q++) { ctx.fillStyle = PAL()[(b >> (7 - q)) & 1 ? col : o.bg]; ctx.fillRect((c * 8 + q) * s, y, s, s); } }
     }
   }
+
+  // A moving thing drawn from sprite parts: each part {b: bytes in rows of three, top-aligned as the copy routines
+  // build a sprite, x, y: offsets in C64 pixels, mc: multicolour, c: the sprite's colour, mc1/mc2: $D025/$D026,
+  // xe/ye: expanded, flip: mirrored left-right, z: sprite number}. Lower sprite numbers are drawn in front, as the
+  // VIC does. Multicolour pairs: 01 $D025, 10 the sprite's colour, 11 $D026.
+  function partBounds(list) {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const p of list) { if (!p.b.length) continue;
+      x0 = Math.min(x0, p.x); y0 = Math.min(y0, p.y);
+      x1 = Math.max(x1, p.x + 24 * (p.xe ? 2 : 1)); y1 = Math.max(y1, p.y + Math.ceil(p.b.length / 3) * (p.ye ? 2 : 1)); }
+    return x0 > x1 ? [0, 0, 24, 21] : [x0, y0, x1, y1];
+  }
+  function sprites(ctx, list, ox, oy, s) {
+    for (const p of list.slice().sort((a, b) => b.z - a.z)) {
+      const xs = p.xe ? 2 : 1, ys = p.ye ? 2 : 1;
+      for (let i = 0; i < p.b.length; i++) {
+        const v = p.b[i], row = Math.floor(i / 3), col = i % 3, y = oy + p.y + row * ys;
+        const px = q => { const u = col * 8 + q; return ox + p.x + (p.flip ? 23 - u : u) * xs; };
+        if (p.mc) for (let q = 0; q < 4; q++) { const k = (v >> (6 - 2 * q)) & 3; if (!k) continue;
+          ctx.fillStyle = PAL()[[0, p.mc1, p.c, p.mc2][k] & 15];
+          ctx.fillRect(Math.min(px(2 * q), px(2 * q + 1)) * s, y * s, 2 * xs * s, ys * s); }
+        else for (let q = 0; q < 8; q++) if ((v >> (7 - q)) & 1) {
+          ctx.fillStyle = PAL()[p.c & 15]; ctx.fillRect(px(q) * s, y * s, xs * s, ys * s); }
+      }
+    }
+  }
   function fail(e) { document.querySelectorAll('canvas').forEach(c => c.insertAdjacentHTML('afterend', '<p class="cap">' + e.message + '</p>')); }
-  return { load, mcBitmap, charMap, picture, cellRects, parts, bounds, pose, fail };
+  return { load, partBounds, sprites, mcBitmap, charMap, picture, cellRects, parts, bounds, pose, fail };
 })();

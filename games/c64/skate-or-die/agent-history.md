@@ -143,3 +143,4 @@ take only the new ones; the unpatched snapshots are `work/play-raw.vsf`.
 ## Reader review, 21 December 2026
 
 A reader that wrote none of the pages (kit step 75-review, Opus 5.5) reported 12 points. Fixed: Discoveries no longer says a spot in the shop gives the secret-path tip (it is one of Rodney's eight random lines, parts/shop/facts.md); test notes cut from Discoveries, Levels and Music; Music's effects text points to the buttons where they are; the Overview names the Music and sound tab once. The missing Graphics figures for four events (a Silver requirement), unused content and other events' bugs are in TODO.md.
+- Jam police-car bonus: the decimal-mode note said 13 only for pending points ending in 0; the ADC run shows 13 for 0-6 and a units digit above 9 for 7-9 (2026-12-21).

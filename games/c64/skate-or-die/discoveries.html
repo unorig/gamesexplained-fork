@@ -38,8 +38,7 @@
     <li><b>Zoom by joystick.</b> A routine moves the scale the game uses to place the ramp on screen up and down with the joystick (<code>unused_scale_joystick</code>). The game never calls it.</li>
     <li><b>A height counter in a sprite.</b> Another draws the height into the ruler's sprite (<code>unused_draw_height_in_sprite</code>); the event shows the height in the status line instead.</li>
     <li><b>A pause that cannot resume.</b> The <a href="music.html#driver">sound driver</a> has routines to stop, pause, and resume a sound (<code>$2303</code>, <code>$2319</code>, <code>$2321</code>). The pause overwrites all of a voice's flags, so the resume finds nothing to restart. High Jump uses none of them. The same driver, moved, plays the sound in the Freestyle ramp, both downhill events, and the <a href="levels.html#joust">Pool Joust</a>, and none of those uses them either.</li>
-    <li><b>Sounds High Jump never plays.</b> Of the 26 sound numbers loaded with the event, High Jump's code asks for eight and the music asks for one more, its second voice. Of the other 17, three point at a script that ends at once; the rest are full sounds that this event never asks for.</li>
-    <li><b>A lucky read.</b> One table lookup (<code>$1166</code>) is indexed by a value that is <code>$FF</code> just after the skater crosses the middle, which reads a byte of the ramp table instead. The lookup works because that byte is not zero.</li>
+    <li><b>A lucky read.</b> One table lookup (<code>$1166</code>) decides, by the way the skater will next take off, whether the skater's height is held at the coping (<code>clamp_23_by_37</code>). Just after the skater crosses the middle, the index is <code>$FF</code>, so the lookup reads a byte of the ramp's profile instead. That byte is not zero, so the height is held, which is what the code needs there.</li>
   </ul>
 </section>
 <section id="leftovers">
@@ -56,6 +55,10 @@
   <p class="fig">07 · Rodney's tip</p>
   <h2 class="t">The secret path is real</h2>
   <p>Among the eight lines Rodney picks at random when the pointer reaches the spot below his face is SECRET PATH IN DOWNHILL JAM! (<code>$23BE</code>). The Jam's map backs him up. On the left of the course, below the fence, a building's roof covers seven columns, yet the game marks that ground as shadow, not wall, so a skater can ride under it. While a skater is under the roof, the game puts a block over them, and they vanish until they come out of the open garage door further down. The <a href="levels.html#jam-course">course map on the Levels page</a> shows where it is.</p>
+  <div class="plate">
+    <canvas id="secretmap" class="scr" style="max-width:640px"></canvas>
+    <p class="cap">Rows 150 to 175 of the Jam's course, drawn in the page from its memory as the <a href="levels.html#jam-course">Levels</a> map draws it. The dashed outline is the covered passage: in from the open cells of row 156, under the roof of rows 157 to 171, where the ground is shadow (type 13) and column 7 is a wall, and out through the garage door at row 172 (<code>behaviour_type13</code>). Read from the maps and the handler; not ridden in the game.</p>
+  </div>
 </section>
 <section id="others">
   <p class="fig">08 · Around the rest of the game</p>
@@ -64,8 +67,102 @@
     <li data-part="title"><b>A flashing border the game never calls.</b> The title has a spare interrupt routine that sets A to 0, steps the border colour, and returns (<code>unused_nmi_stub</code>). The game never points at it.</li>
     <li data-part="ramp"><b>A debugging border.</b> Each time the Freestyle ramp clamps the skater or the board at either end of the ramp's path, it steps the border colour (<code>integrate_object_motion</code>), an aid left in from development.</li>
     <li data-part="shop"><b>Strings the shop never prints.</b> WHO NEEDS A BOARD (<code>unused_str_who_needs_a_board</code>) and SKATE AGAIN (<code>unused_str_skate_again</code>) are in the shop's text with nothing to show them, beside the DOS command that names the high-score file, @0:HSCOREINTER (<code>unused_dos_string</code>), which the game never reads either.</li>
-    <li data-part="downhill"><b>Water jumps past the table.</b> The Downhill Race scores 5, 20, 40, and 40 for successive jumps over water. The count is reset only by a fall, so a fifth jump without falling reads the bytes after the table (<code>after_water_points</code>), the first of which is not a valid decimal score.</li>
-    <li data-part="joust"><b>A computer winner goes unrecorded.</b> When the Pool Joust's computer skater wins, the <a href="levels.html#town-loading">event manager</a> does not store the result (<span data-part="resident"><code>$FF0D</code></span>).</li>
+    <li data-part="joust"><b>A computer winner goes unrecorded.</b> When the Pool Joust's computer skater wins, the <a href="levels.html#town-loading">event manager</a> does not store the result (<span data-part="resident"><code>$FF0D</code></span>). In a competition with an odd number of skaters, the manager makes the second slot the computer, named LESTER, and the joust then shows the opponent choice anyway, so the player picks which personality the computer plays.</li>
+    <li data-part="title"><b>A stop the samples never reach.</b> Each of the title's samples carries a loop flag, and every one is set to 1, so the interrupt's own stop at a sample's end mark (<code>$512A</code>) never runs.</li>
+    <li data-part="shop"><b>Two cursors on CANCEL.</b> With eight skaters signed in, two cursor positions on the sign-in list both show on its CANCEL row.</li>
   </ul>
 </section>
+<section id="broken">
+  <p class="fig">09 · Code that does not do what it says</p>
+  <h2 class="t">Scores, sounds, and moves that go wrong</h2>
+  <ul class="odd">
+    <li data-part="downhill"><b>Water jumps past the table.</b> The <a href="levels.html#race-score">Downhill Race</a> scores 5, 20, 40, and 40 for successive jumps over water. Only a fall resets the count, so a fifth jump without falling reads the bytes after the table (<code>after_water_points</code>), and the first of those is not a valid decimal score. Whether the course allows five water jumps without a fall was not tested.</li>
+    <li data-part="downhill"><b>A sound tuned by the joystick.</b> The race's sound 15, the landing, takes its first pitch from an address it finds in memory instead of from the number after it, and that address is <code>$DC01</code>, the port the keyboard and the second joystick are read through. Its pitch depends on what is held when it starts. The other sounds give the number itself, so the address form was probably a slip. The <a href="music.html#effects-downhill">Music and sound</a> tab plays it.</li>
+    <li data-part="jam"><b>An attack that never lands.</b> In the <a href="levels.html#jam-fight">Downhill Jam</a>, fire with the stick up and to the left, while facing right, starts attack 12. Its hitting frame is set to 99 (<code>$3953</code>), and the attack has five frames, so the moment it would hit never comes.</li>
+    <li data-part="jam"><b>The police car's 13 points.</b> Landing on the police car adds <code>$0D</code> to the points waiting to be counted, in the processor's decimal mode, where <code>$0D</code> is not a decimal number (<code>add_points</code>). It works out as 13 when the waiting points end in 0 to 6, and as a broken digit when they end in 7, 8, or 9. The <a href="levels.html#jam-course">Levels tab</a> works two cases.</li>
+    <li data-part="jam"><b>A siren that cannot be cut short.</b> The siren's stop flag is set to <code>$FE</code> and tested for 1, a value the code never writes, so the siren's early endings (<code>$E986</code>-<code>$E9A5</code>) never run.</li>
+    <li data-part="jam"><b>A bump that lands on the wrong skater.</b> The Jam's check for two skaters brushing past each other (<code>bump_check</code>) uses the X register to say which skater it means, without setting it. Its 30-frame timer goes to whichever skater the routines before it left in X.</li>
+    <li data-part="jam"><b>Two directions at once.</b> A joystick cannot press up and down together, so the Jam sends those pairs to a short table of handlers (<code>null_row</code>), only 16 bytes long; two of its entries read on into the next table and jump into the middle of other code. A keyboard can press them: the Jam's key check leaves the keyboard's row 7 selected (<code>check_keys</code>), and the first joystick port shares those wires, so keys 1 and the left arrow together, or CTRL and 2, read as up and down, or left and right, on that stick. Held up and down at PRESS YOUR BUTTON, the program ran into a <code>BRK</code> at <code>$82A9</code> in a simulation of the game's code.</li>
+    <li data-part="ramp"><b>A grab that starts too fast.</b> In the Freestyle ramp, the start of a grab compares the height, still in the A register, where it means to compare the frame counter (<code>$12D3</code>), so the grab's first poses step every frame instead of every fourth.</li>
+    <li data-part="ramp"><b>A thrown body mirrored with the wrong table.</b> When the Freestyle skater falls on the left half, the body's sprites 2 and 4 are mirrored with the wrong one of the two tables, the multicolour one against the single-colour one (<code>build_skater_graphics</code>), so their pixels come out in the wrong order.</li>
+    <li><b>What RESTORE does.</b> The RESTORE key fires the processor's non-maskable interrupt. The shop points it at <code>$0A3A</code>, where its own code has an <code>RTI</code> that returns at once, and nothing changes it afterwards, so every event inherits an address that falls in the middle of its own instructions. In the Jam, pressing RESTORE during play would crash the game; in the Freestyle ramp it would overwrite the vector of the raster interrupt. Neither was pressed on a running game.</li>
+    <li data-part="joust"><b>Lester's missing move.</b> In the <a href="levels.html#joust-cpu">Pool Joust</a>, Lester's own routine begins with a call to a lone RTS (<code>cpu_range_disabled</code>). The code after it, which would set how far along the pool he keeps away from the player, never runs, so the limit keeps the value set when the opponent is chosen (<code>setup_opponent</code>).</li>
+  </ul>
+</section>
+<section id="unused-art">
+  <p class="fig">10 · Drawn, written, and never used</p>
+  <h2 class="t">Poses, phrases, and sounds the game never asks for</h2>
+  <ul class="odd">
+    <li data-part="downhill" id="unused-race-pose"><b>A race pose that never appears.</b> The race's final pose for an ordinary finish has a third pose in its directory, at <code>$D478</code>, which the action's frames never name. Its first shape (<code>$EF45</code>-<code>$EF71</code>) appears in no other pose; the other three are shared with poses that are shown.</li>
+    <li data-part="ramp"><b>Eighteen poses Freestyle never names.</b> The Freestyle ramp loads the same 158 poses as High Jump, byte for byte, and its code never names poses 140 to 157 (<code>$7E68</code>-<code>$8083</code>).</li>
+    <li data-part="ramp"><b>Four phrases of music never played.</b> The Freestyle music's phrase table has 16 rows (<code>music_phrase_table</code>), and the order the music follows never reaches phrases 12 to 15: the table of which phrase may follow which has rows for phrases 0 to 11 only (<code>music_successors</code>). Had they played, they would have sounded like phrase 11: all four point at phrase 11's notes for the second voice (<code>music_phrase_11_b</code>), over a drum part (<code>music_drums_3</code>) that is a byte-for-byte copy of the one phrases 8 to 11 use (<code>music_drums_2</code>).</li>
+    <li data-part="title"><b>A pattern the title tune never reaches.</b> The title music has a pattern <code>$11</code> (<code>$4F03</code>) that the tune's tracks never play, beside track fragments (<code>$4D88</code>-<code>$4DD0</code>) that the tune never reaches either.</li>
+    <li id="unused-sounds"><b>Eleven sounds High Jump never plays.</b> Of High Jump's 26 sound numbers, its code asks for eight, the music and seven effects, and the music asks for one more, its second voice. Three more point at a script that ends at once. Of the other fourteen, three only stop another sound: 0 ends the repeating noise of 6, 7, and 8, 11 ends the held noise of 12 and 23, and 17 ends 18. The last eleven are full sounds that this event never asks for; the player below starts each through High Jump's own <code>queue_sound_id</code>.</li>
+  </ul>
+  <div class="plate" data-part="downhill">
+    <canvas id="unusedpose" style="border-radius:4px;image-rendering:pixelated"></canvas>
+    <p class="cap">The pose at <code>$D478</code>, drawn in the page from the race's memory the way <code>build_pose_sprites</code> would draw it, beside pose 1 of the same action, which the game shows. The <a href="graphics.html#race">Graphics tab</a> plays the whole action.</p>
+  </div>
+  <div class="plate">
+    <canvas id="unusedposes" style="max-width:100%;border-radius:4px;image-rendering:pixelated"></canvas>
+    <p class="cap">Poses 140 to 157, drawn in the page from High Jump's copy of the pose file (records at <code>$7000</code>, the same bytes as Freestyle's at <code>$6E00</code>) in High Jump's first colour set. By their look they are a crash: the skater scattered across the floor of the ramp and the board high above.</p>
+  </div>
+  <div class="plate">
+    <div id="sid-unused"></div>
+    <p class="cap">High Jump's sounds 5, 7, 8, 10, 12, 13, 14, 18, 19, 21, and 23, each started on its own. Sounds 12 and 23 wait for sound 11 to end their noise. </p>
+  </div>
+</section>
 </main>
+<script src="../../lib/c64.js"></script>
+<script src="../../lib/sid.js"></script>
+<script src="../../lib/cpu6502.js"></script>
+<script src="reference/sod-page.js"></script>
+<script src="reference/sod-music.js"></script>
+<script src="reference/sod-figures.js"></script>
+<script>
+(async function () {
+  const draw = (cv, figs, cols, s, bg) => {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const f of figs) { const b = SOD.partBounds(f); x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
+    const w = x1 - x0 + 8, h = y1 - y0 + 8, ctx = C64.canvas(cv, cols * w * s, Math.ceil(figs.length / cols) * h * s);
+    ctx.fillStyle = C64.PAL[bg]; ctx.fillRect(0, 0, cv.width, cv.height);
+    figs.forEach((f, i) => SOD.sprites(ctx, f, (i % cols) * w + 4 - x0, Math.floor(i / cols) * h + 4 - y0, s));
+  };
+  try {
+    const M = (await SOD.load('jam')).ram, cv = document.getElementById('secretmap'), s = 2;
+    const ctx = C64.canvas(cv, 320 * s, 26 * 8 * s);
+    SOD.charMap(ctx, M, { map: 0x8200, attr: 0x5A00, charset: 0x4800, from: 150, rows: 26, s, bg: 0x0B, mc1: 0x0C, mc2: 0x00 });
+    const y0 = (156 - 150) * 8 * s; ctx.lineWidth = 3;
+    ctx.strokeStyle = '#000'; ctx.strokeRect(2, y0 + 2, 7 * 8 * s - 4, 17 * 8 * s - 4);
+    ctx.setLineDash([8, 5]); ctx.strokeStyle = '#ffd400'; ctx.strokeRect(2, y0 + 2, 7 * 8 * s - 4, 17 * 8 * s - 4); ctx.setLineDash([]);
+    ctx.font = 'bold 18px sans-serif'; ctx.fillStyle = '#000'; ctx.fillRect(7 * 8 * s + 6, y0 + 2, 132, 24);
+    ctx.fillStyle = '#fff'; ctx.fillText('SECRET PATH', 7 * 8 * s + 12, y0 + 20);
+  } catch (e) { SOD.fail(e); }
+  try {
+    const M = (await SOD.load('downhill')).ram, R = (await SOD.load('resident')).ram;
+    draw(document.getElementById('unusedpose'), [SODFIG.racePose(M, 13, 2, 0, R[0xFE02]), SODFIG.racePose(M, 13, 1, 0, R[0xFE02])], 2, 4, 0x0C);
+  } catch (e) { SOD.fail(e); }
+  try {
+    const M = (await SOD.load('highjump')).ram, cv = document.getElementById('unusedposes'), s = 2;
+    const bs = []; for (let n = 140; n < 158; n++) bs.push(SOD.bounds(M, n));
+    const w = Math.max(...bs.map(b => b[2] - b[0])) + 6, h = Math.max(...bs.map(b => b[3] - b[1])) + 14, ctx = C64.canvas(cv, 6 * w * s, 3 * h * s);
+    ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.font = "bold " + (7 * s) + "px sans-serif"; ctx.textAlign = 'center';
+    for (let n = 140; n < 158; n++) { const i = n - 140, cx = (i % 6) * w, cy = Math.floor(i / 6) * h, b = bs[i];
+      SOD.pose(ctx, M, n, Math.round(cx + w / 2 - (b[0] + b[2]) / 2), Math.round(cy + (h - 11) / 2 - (b[1] + b[3]) / 2), s, 0);
+      ctx.fillStyle = '#fff'; ctx.fillText('Pose ' + n, (cx + w / 2) * s, (cy + h - 2) * s); }
+  } catch (e) { SOD.fail(e); }
+  const root = document.getElementById('sid-unused');
+  if (!window.C64Sid || !window.C64Cpu) { root.textContent = 'This player needs the site’s shared scripts, lib/sid.js and lib/cpu6502.js.'; return; }
+  try {
+    const G = await SOD.load(), ids = [5, 7, 8, 10, 12, 13, 14, 18, 19, 21, 23];
+    C64Sid.mount(root, {
+      driver: SODMUSIC.createDriver,
+      data: { base: 0, bytes: Array.from(G.ram.slice(0, 0x3D00)), ids },
+      tunes: ids.map(n => 'Sound ' + n),
+      filter: '6581',
+      rows: [{ k: 'Sound', f: (v) => v.id || '-' }],
+    });
+  } catch (e) { root.textContent = e.message; }
+})();
+</script>

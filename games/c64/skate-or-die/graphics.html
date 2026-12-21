@@ -72,6 +72,10 @@
   <p>The VIC, the graphics chip, can see only 16 KB of memory at a time, one of four banks. The shop picture sits in VIC bank 2, with its bitmap at <code>$A000</code> and its screen matrix at <code>$8000</code> (<code>video_shop_bitmap</code>). The town sits in bank 1, with its bitmap at <code>$4000</code> and its screen matrix at <code>$6000</code> (<code>band1_irq</code>). In both, the screen byte gives two of each cell's colours and colour RAM the third. The town's pictures arrive packed in file <span data-part=""><code>$04</code></span> and the shop's bitmap in file <span data-part=""><code>$09</code></span>, both with the same run-length code as the half-pipe (<code>unpack_pictures</code>). The shop's screen matrix, file <span data-part=""><code>$0A</code></span>, is loaded as it is.</p>
   <p>The program has one raster interrupt with two bands, at lines <span data-part=""><code>$FA</code></span> and <span data-part=""><code>$2F</code></span> (<code>irq_band_lines</code>). A mode byte at <code>$26A4</code> says which screen is up, and the two bands set the VIC from it (<code>$11EA</code>, <code>$12EC</code>). The sign-in, records, and board-colour screens are not bitmaps: they are text, built in a buffer at <span data-part=""><code>$7000</code></span> from templates, in a font at <code>$7800</code>.</p>
   <p>In the shop, the pointer is a sprite holding the words SKATE, OR, and DIE! in a tiny font, copied from <code>$2641</code> to <span data-part=""><code>$8400</code></span>. The balloon is part of the bitmap, and Rodney's words are drawn into six more sprites placed over it (<code>draw_speech</code>). In the town, the skater seen from above is five sprites, 0 to 4 (<code>build_town_skater</code>). The legs and board turn with the heading, and the body is picked a few steps ahead of them, so it leads into a turn.</p>
+  <div class="plate">
+    <canvas id="townride" style="max-width:100%;border-radius:4px;image-rendering:pixelated"></canvas>
+    <p class="cap">The town skater in each of the 16 direction indexes <var>d</var>, drawn in the page from the shop's memory: five records of six bytes at <code>$8C00</code>, frames <var>d</var>, <code>$10</code> + <var>d</var>, <code>$20</code> + <var>d</var>, <code>$30</code> + <var>d</var>, and <code>$40</code> + <var>d</var>, each naming a trimmed shape from <code>$8DE0</code> and where it sits (<code>build_sprite_parts</code>, <code>copy_shape</code>). Sprites 1 and 2 are multicolour, with light grey and black as their shared colours; the board takes the skater's colour, the byte the event manager keeps at <code>$FE02</code>. Drawn on grey <code>$0C</code> so the black shadow shows. In the game the body turns a step ahead of the legs in a turn; here both face the same way.</p>
+  </div>
 </section>
 <section id="race" data-part="downhill">
   <p class="fig">The Downhill Race</p>
@@ -87,6 +91,19 @@
   <p>Band 1 holds the best trick on the page. It turns on two display modes the VIC cannot combine, multicolour and extended colour, so for those lines the chip draws nothing but black. That black strip hides the lines where the scrolling jumps.</p>
   <p>The scroll position is a count of pixel lines. Divided by eight it gives the course row at the top of the screen, and the rest sets the VIC's fine scroll (<code>update_coarse_scroll</code>). When the row changes, <code>redraw_course</code> copies 22 rows of characters to the screen and 22 rows of colours to colour RAM. There is one screen, so the copy is done in one go, two rows at a time, by an unrolled loop. The flags, the skull, and the things in the lake move by rewriting their characters in the character set, so every copy of them on the course changes at once (<code>animate_course_chars</code>).</p>
   <p>The riding skater is five sprites, each picked by the direction faced, one of 16, from banks at <code>$393F</code>: arms, head and torso, legs, board, and a wedge of shadow. The head and torso are multicolour. Falls and the other scripted actions are drawn from shapes kept under the I/O area and copied into four sprites at <span data-part=""><code>$7400</code></span> (<code>read_pose_entry</code>). Eleven more sprites show parts of the course: the ends of the pipe, the flags, the hurdle bars, the arch, and the building.</p>
+  <div class="plate">
+    <div class="row" id="racerow2"><span class="note">Riding</span>
+      <button class="b" data-c="0" aria-pressed="true">Upright</button>
+      <button class="b" data-c="1" aria-pressed="false">Crouched</button>
+    </div>
+    <canvas id="raceride" style="max-width:100%;border-radius:4px;image-rendering:pixelated"></canvas>
+    <p class="cap">The riding skater in each of the 16 direction indexes <var>d</var>, drawn in the page from the race's memory: the sprite banks at <code>$393F</code> (arms <code>$50</code>, head and torso <code>$60</code>, legs <code>$70</code>, board <code>$80</code>, shadow <code>$90</code>; crouched, arms <code>$A0</code>, legs <code>$B0</code>, and shadow <code>$C0</code>) plus <var>d</var>, placed by the offsets at <code>$382B</code>-<code>$38DB</code> (<code>place_skater_sprites</code>). Arms orange; head and torso white and legs blue, both multicolour, with light grey and black as the shared colours; the board in the skater's colour from <code>$FE02</code>; the shadow black. On the course's grey.</p>
+  </div>
+  <div class="plate">
+    <div class="row" id="raceacts"><span class="note">Play</span></div>
+    <canvas id="raceact" style="max-width:100%;border-radius:4px;image-rendering:pixelated"></canvas>
+    <p class="cap"><span id="raceactnote"></span>. The falls and the scripted actions, at the game's pace (<code>action_frame_times</code> frames a pose), from the pose directories listed at <code>$3E57</code>: four entries a pose, each a trimmed shape from <code>$D568</code>, under the I/O chips (<code>build_pose_sprites</code>, <code>read_pose_entry</code>). Action 3 is action 2's poses mirrored. The falls are drawn in place: in the game the pose also slides and drops a few pixels a frame (<code>fall_slide</code>). The last button draws the pose at <code>$D478</code> that the frames of action <code>$0D</code> never name (<a href="discoveries.html#unused-race-pose">Discoveries</a>).</p>
+  </div>
 </section>
 <section id="jam" data-part="jam">
   <p class="fig">The Downhill Jam</p>
@@ -101,6 +118,19 @@
   <p>The camera's row is its height divided by eight, and the rest is the fine scroll (<code>camera_scroll</code>). While the fine scroll is below 4, <code>copy_map_chars</code> fills the hidden screen with the rows below. When the camera reaches a new row, <code>copy_map_colours</code> writes the colours into colour RAM and flips the screens. Colour RAM has only one copy, so the colours change at the same moment as the screen.</p>
   <p>Every eight frames, characters <span data-part=""><code>$40</code></span>-<span data-part=""><code>$42</code></span> swap with <span data-part=""><code>$80</code></span>-<span data-part=""><code>$82</code></span> and <span data-part=""><code>$60</code></span>-<span data-part=""><code>$62</code></span> with <span data-part=""><code>$A0</code></span>-<span data-part=""><code>$A2</code></span> (<code>animate_charset</code>). The police car's lights flash in colour RAM instead, at <code>$DA9D</code> and <code>$DAED</code>, while the camera is at the bottom (<code>camera_at_bottom</code>).</p>
   <p>Each skater is three sprites: body, legs, and board. Player 0 takes sprites 5 to 7 and player 1 sprites 2 to 4, swapped each frame so the skater further down is drawn in front (<code>set_sprite_order</code>). The shapes are trimmed multicolour sprites under the I/O area, copied each frame into blocks at <span data-part=""><code>$5400</code></span> (<code>unpack_shape</code>). Sprites 0 and 1 are shadows (<code>update_shadow_sprites</code>). Other sprites are the clothesline's shadow, a solid block that hides a skater on the secret path, the sparkle over a smashed can or bottle, and the tumbling bins.</p>
+  <div class="plate">
+    <div class="row" id="jamrow2"><span class="note">Riding</span>
+      <button class="b" data-c="0" aria-pressed="true">Upright</button>
+      <button class="b" data-c="1" aria-pressed="false">Ducking</button>
+    </div>
+    <canvas id="jamride" style="max-width:100%;border-radius:4px;image-rendering:pixelated"></canvas>
+    <p class="cap">The first player's skater in each of the 16 direction indexes <var>d</var>, drawn in the page from the Jam's memory: pose records of six bytes at <code>$D940</code> under the I/O chips, body <var>d</var>, legs <code>$10</code> + <var>d</var> (<code>$30</code> + <var>d</var> ducking), and board <code>$20</code> + <var>d</var> (<code>$40</code> + <var>d</var>), each a trimmed shape from <code>$BA1A</code> and its offsets (<code>player_pose</code>, <code>unpack_shape</code>). Ducking also lowers the body and legs four lines. All three sprites are multicolour, with orange and black as the shared colours: body yellow, legs red, board from <code>$38C7</code>. The second player is light green and light red.</p>
+  </div>
+  <div class="plate">
+    <div class="row" id="jamanims"><span class="note">Play</span></div>
+    <canvas id="jamanim" style="max-width:100%;border-radius:4px;image-rendering:pixelated"></canvas>
+    <p class="cap"><span id="jamanimnote"></span>. The 22 animations of <code>animate_sequence</code>, at the game's pace (the delay at <code>$3930</code> plus one frame a step), with the frames of body, legs, and board from <code>$395D</code>, <code>$3A23</code>, and <code>$3AE9</code>. The twelve attacks use the riding records at <code>$D940</code>; the falls, the start, and the wall falls the standing records at <code>$DC40</code>. Drawn in place: the skater's movement down the course is left out.</p>
+  </div>
 </section>
 <section id="joust" data-part="joust">
   <p class="fig">The Pool Joust</p>
@@ -117,6 +147,15 @@
   <p>Both pictures arrive packed with the half-pipe's run-length code (<code>unpack_rle</code>). Each unpacks to 10,001 bytes at <code>$8000</code>: the bitmap, the colour-RAM nibbles, the screen matrix, and one spare byte. The pool is then copied to bank 1, with its bitmap at <code>$4000</code> and its screen matrix at <code>$6400</code>. The choice picture is copied under the I/O chips, to <code>$C000</code>, with the chips switched out while the copy runs (<code>$08CB</code>). The processor cannot read RAM there while the chips are in, but the VIC always sees RAM, so the picture is shown from bank 3 (<code>show_choice_screen</code>). The colours go into colour RAM each time a picture is shown (<code>show_pool_picture</code>).</p>
   <p>Two raster bands split the pool screen. Band 0, at line <span data-part=""><code>$FB</code></span>, turns multicolour off so row 0 is drawn hires (<code>band0_status_irq</code>). Band 1, at line <span data-part=""><code>$38</code></span>, waits for line <span data-part=""><code>$3A</code></span> and turns it back on (<code>band1_play_irq</code>). The names, PRESS YOUR BUTTON, VS, and the scores are drawn by copying font glyphs into the bitmap cells of that row (<code>print_string</code>).</p>
   <p>Each pose of a skater is four sprites: the pole, two for the body, and the board (<code>place_sprite_part</code>). The pole, body, and board shapes come from 198 trimmed shapes, copied into buffers at <code>$6C00</code> as stored for a skater facing right, or mirrored for one facing left (<code data-address>$15C9</code>). The boards are 22 ready-made sprites, pre-mirrored, and are not copied. All sprites are multicolour, with light red and black as the shared colours (<code>$0975</code>). The pole's colour cycles through yellow, orange, and white while it swings, and the skater nearer the front gets the lower sprite numbers so it is drawn over the other (<code>setup_sprites</code>).</p>
+  <div class="plate">
+    <canvas id="joustall" style="max-width:100%;border-radius:4px;image-rendering:pixelated"></canvas>
+    <p class="cap">All 124 frame descriptors at <code>$8000</code>, 24 bytes each, drawn in the page from the joust's memory as stored (<code>sprite_part_plain</code>): four multicolour sprites, the pole, two for the body, and the board, each a trimmed shape from <code>$8BA0</code> or one of the ready-made sprites from <code>$7000</code>, some stretched to double width or height. The first skater's colours from <code>$2EB3</code>, light red and black as the shared colours, on grey <code>$0C</code> so the black shows. Descriptors <code>$41</code> on are the same moves holding the pole.</p>
+  </div>
+  <div class="plate">
+    <div class="row" id="joustseqs"><span class="note">Play</span></div>
+    <canvas id="joustseq" style="max-width:100%;border-radius:4px;image-rendering:pixelated"></canvas>
+    <p class="cap"><span id="joustseqnote"></span>. The pose tables at <code>$2A53</code>-<code>$2ADC</code>, at the step times their handlers use; the flight after a knock-off steps every four to eight frames at random, six here.</p>
+  </div>
 </section>
 </main>
 <script src="../../lib/c64.js"></script>
@@ -220,6 +259,80 @@
       for (const [p, q] of [[0x40, 0x80], [0x60, 0xA0]]) for (let i = 0; i < 24; i++) { b[p * 8 + i] = a[q * 8 + i]; b[q * 8 + i] = a[p * 8 + i]; }
       return [a, b];
     });
+  } catch (e) { SOD.fail(e); }
+})();
+</script>
+<script src="reference/sod-figures.js"></script>
+<script>
+(async function () {
+  // Figures for the moving things of the race, the Jam, the joust and the town (reference/sod-figures.js).
+  function union(lists) {
+    let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const l of lists) { const b = SOD.partBounds(l); x0 = Math.min(x0, b[0]); y0 = Math.min(y0, b[1]); x1 = Math.max(x1, b[2]); y1 = Math.max(y1, b[3]); }
+    return [x0, y0, x1, y1];
+  }
+  // A grid of figures drawn to one origin, each numbered underneath.
+  // centre: each figure centred in its cell, for a gallery whose poses share no origin.
+  function grid(cv, figs, cols, s, bg, label, centre) {
+    const bs = figs.map(f => SOD.partBounds(f)), [x0, y0, x1, y1] = union(figs);
+    const w = (centre ? Math.max(...bs.map(b => b[2] - b[0])) : x1 - x0) + 6, h = (centre ? Math.max(...bs.map(b => b[3] - b[1])) : y1 - y0) + 14;
+    const rows = Math.ceil(figs.length / cols);
+    const ctx = C64.canvas(cv, cols * w * s, rows * h * s);
+    ctx.fillStyle = C64.PAL[bg]; ctx.fillRect(0, 0, cv.width, cv.height);
+    ctx.font = "bold " + (7 * s) + "px sans-serif"; ctx.textAlign = 'center';
+    figs.forEach((f, i) => { const cx = (i % cols) * w, cy = Math.floor(i / cols) * h, b = bs[i];
+      if (centre) SOD.sprites(ctx, f, Math.round(cx + w / 2 - (b[0] + b[2]) / 2), Math.round(cy + (h - 11) / 2 - (b[1] + b[3]) / 2), s);
+      else SOD.sprites(ctx, f, cx + 3 - x0, cy + 3 - y0, s);
+      ctx.fillStyle = '#fff'; ctx.fillText(label(i), (cx + w / 2) * s, (cy + h - 2) * s); });
+  }
+  // Buttons that play a sequence of figures at the game's own pace (ms per step), drawn to the sequence's origin.
+  function player(cv, row, seqs, s, bg, note) {
+    let cur = 0, step = 0, timer = 0;
+    function draw() {
+      const q = seqs[cur], figs = Array.from({ length: q.n }, (_, i) => q.fig(i)), [x0, y0, x1, y1] = union(figs);
+      const w = x1 - x0 + 8, h = y1 - y0 + 8, ctx = C64.canvas(cv, w * s, h * s);
+      ctx.fillStyle = C64.PAL[bg]; ctx.fillRect(0, 0, cv.width, cv.height);
+      SOD.sprites(ctx, figs[step % q.n], 4 - x0, 4 - y0, s);
+      if (note) note.textContent = q.note ? q.note(step % q.n) : 'Frame ' + (step % q.n + 1) + ' of ' + q.n;
+    }
+    function run() { clearTimeout(timer); draw(); timer = setTimeout(() => { step++; run(); }, Math.max(60, seqs[cur].ms)); }
+    seqs.forEach((q, i) => { const b = document.createElement('button'); b.className = 'b'; b.textContent = q.name;
+      b.setAttribute('aria-pressed', i === 0); b.onclick = () => { cur = i; step = 0;
+        row.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); run(); }; row.appendChild(b); });
+    run();
+  }
+  const $ = id => document.getElementById(id), F = SODFIG;
+  let BOARD = 7;
+  try { BOARD = (await SOD.load('resident')).ram[0xFE02]; } catch (e) { SOD.fail(e); }
+  try {
+    const M = (await SOD.load('downhill')).ram;
+    const ride = c => grid($('raceride'), Array.from({ length: 16 }, (_, d) => F.raceRide(M, d, c, BOARD)), 8, 3, 0x0C, i => 'd ' + i);
+    document.querySelectorAll('#racerow2 button').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#racerow2 button').forEach(x => x.setAttribute('aria-pressed', x === b)); ride(+b.dataset.c); });
+    ride(0);
+    const seqs = F.RACE_ACTIONS.map(([a, name]) => ({ name, n: F.raceFrames(M, a), ms: 20 * M[0x3E48 + a], fig: f => F.raceAction(M, a, f, BOARD),
+      note: f => 'Action $' + a.toString(16).toUpperCase().padStart(2, '0') + ', frame ' + (f + 1) + ' of ' + F.raceFrames(M, a) + ', pose ' + M[0x3CC6 + M[0x3D57 + a] + f] }));
+    seqs.push({ name: 'Never shown: action $0D pose 2', n: 1, ms: 1000, fig: () => F.racePose(M, 13, 2, 0, BOARD), note: () => 'Pose entries at $D478, named by no frame' });
+    player($('raceact'), $('raceacts'), seqs, 3, 0x0C, $('raceactnote'));
+  } catch (e) { SOD.fail(e); }
+  try {
+    const M = (await SOD.load('jam')).ram;
+    const ride = c => grid($('jamride'), Array.from({ length: 16 }, (_, d) => F.jamRide(M, d, c)), 8, 3, 0x0B, i => 'd ' + i);
+    document.querySelectorAll('#jamrow2 button').forEach(b => b.onclick = () => {
+      document.querySelectorAll('#jamrow2 button').forEach(x => x.setAttribute('aria-pressed', x === b)); ride(+b.dataset.c); });
+    ride(0);
+    player($('jamanim'), $('jamanims'), F.JAM_ANIMS.map(([n, name]) => ({ name, n: F.jamFrames(M, n), ms: 20 * (M[0x3930 + n] + 1),
+      fig: i => F.jamAnim(M, n, i) })), 3, 0x0B, $('jamanimnote'));
+  } catch (e) { SOD.fail(e); }
+  try {
+    const M = (await SOD.load('joust')).ram;
+    grid($('joustall'), Array.from({ length: 124 }, (_, n) => F.joustPose(M, n)), 8, 2, 0x0C, i => '$' + i.toString(16).toUpperCase().padStart(2, '0'), true);
+    player($('joustseq'), $('joustseqs'), F.JOUST_SEQS.map(([name, a, n, t]) => ({ name, n, ms: 20 * t, fig: i => F.joustPose(M, M[a + i]),
+      note: i => 'Pose $' + M[a + i].toString(16).toUpperCase().padStart(2, '0') + ', step ' + (i + 1) + ' of ' + n })), 3, 0x0C, $('joustseqnote'));
+  } catch (e) { SOD.fail(e); }
+  try {
+    const M = (await SOD.load('shop')).ram;
+    grid($('townride'), Array.from({ length: 16 }, (_, d) => F.townSkater(M, d, BOARD)), 8, 3, 0x0C, i => 'd ' + i);
   } catch (e) { SOD.fail(e); }
 })();
 </script>

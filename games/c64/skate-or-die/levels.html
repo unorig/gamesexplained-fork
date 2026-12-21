@@ -30,7 +30,7 @@
   <div class="plate">
     <canvas id="town-shoppic" class="scr" style="max-width:640px;cursor:crosshair"></canvas>
     <div class="out" id="town-say" style="font-family:var(--fm);white-space:pre;margin-top:12px;min-height:5.2em"></div>
-    <p class="cap">Rodney's shop drawn from the shop's memory; how the picture is stored and shown is on the <a href="graphics.html#shop">Graphics</a> page. Move over the picture to see what Rodney says there. The spots are the thirteen rectangles at <code>$2113</code>, tried in order, as <code>find_hotspot</code> tries them for the pointer.</p>
+    <p class="cap">Rodney's shop drawn from the shop's memory; how the picture is stored and shown is on the <a href="graphics.html#shop">Graphics</a> page. Move over the picture to see what Rodney says there; it opens on his face. The dashed outlines are the spots, rectangles at <code>$2113</code> tried in order, as <code>find_hotspot</code> tries them for the pointer; a thirteenth covers the whole screen and catches the rest. The line is lettered into the balloon as <code>draw_speech</code> does it, in the game's own font at <code>$7800</code>, on six sprites over the balloon.</p>
   </div>
   <p>Below his face, Rodney picks one of eight lines at random each time the pointer arrives (<code>random_step</code>). The last line is kept for a winner: after a full competition the shop opens with CONGRATS, the top skater's name, and YER TOP SKATER!!! (<code>congrats_pending</code>).</p>
   <div class="tablewrap"><table class="t" id="town-lines"><tr><th>Where</th><th>Rodney says</th></tr></table></div>
@@ -82,11 +82,11 @@
   <p>The player does not pick a trick in the air. At the top of each wall the game picks a kind of trick from two things done on the way up: how many <a href="controls.html#ramp">pumps</a> counted, none, one or two, and whether the stick was last pushed left or right low in the ramp, with or against the direction of travel (<code>$1C56</code>, <code>$1C81</code>).</p>
   <div class="tablewrap"><table class="t">
     <tr><th>Lean</th><th>No pumps</th><th>One pump</th><th>Two pumps</th></tr>
-    <tr><td>None</td><td>air</td><td>air</td><td>air</td></tr>
-    <tr><td>Against travel</td><td>spin (class 5)</td><td>turn (class 4)</td><td>held trick (class 3)</td></tr>
-    <tr><td>With travel</td><td>plant (class 2)</td><td>plant (class 2)</td><td>air for turns (class 1)</td></tr>
+    <tr><td>None</td><td><canvas class="clspose" data-pose="59" width="10" height="10" style="display:block;background:#000;border-radius:4px;image-rendering:pixelated"></canvas>air (class 0)</td><td><canvas class="clspose" data-pose="59" width="10" height="10" style="display:block;background:#000;border-radius:4px;image-rendering:pixelated"></canvas>air (class 0)</td><td><canvas class="clspose" data-pose="59" width="10" height="10" style="display:block;background:#000;border-radius:4px;image-rendering:pixelated"></canvas>air (class 0)</td></tr>
+    <tr><td>Against travel</td><td><canvas class="clspose" data-pose="35" width="10" height="10" style="display:block;background:#000;border-radius:4px;image-rendering:pixelated"></canvas>spin (class 5)</td><td><canvas class="clspose" data-pose="81" width="10" height="10" style="display:block;background:#000;border-radius:4px;image-rendering:pixelated"></canvas>turn (class 4)</td><td><canvas class="clspose" data-pose="73" width="10" height="10" style="display:block;background:#000;border-radius:4px;image-rendering:pixelated"></canvas>held trick (class 3)</td></tr>
+    <tr><td>With travel</td><td><canvas class="clspose" data-pose="52" width="10" height="10" style="display:block;background:#000;border-radius:4px;image-rendering:pixelated"></canvas>plant (class 2)</td><td><canvas class="clspose" data-pose="52" width="10" height="10" style="display:block;background:#000;border-radius:4px;image-rendering:pixelated"></canvas>plant (class 2)</td><td><canvas class="clspose" data-pose="24" width="10" height="10" style="display:block;background:#000;border-radius:4px;image-rendering:pixelated"></canvas>air for turns (class 1)</td></tr>
   </table></div>
-  <p class="cap">The trick class chosen at the coping, as <code>choose_trick_class</code> picks it, and the phase each class starts from the table at <code>$2E7E</code>. The names describe what each class does on screen; the game names none of them.</p>
+  <p class="cap">The trick class chosen at the coping, as <code>choose_trick_class</code> picks it, and the phase each class starts from the table at <code>$2E7E</code>. Each cell shows a pose the class's phase steps through, drawn from the poses at <code>$6E00</code>: class 0 a grab (<code>$3B</code>, <code>grab_pose_pairs</code>), class 1 a pose of the spin ring (<code>$18</code>), class 2 the held plant (<code>$34</code>, <code>plant_poses</code>), class 3 the middle of the handplant (<code>$49</code>, <code>hold_poses_a</code>), class 4 the middle of the turn (<code>$51</code>, <code>turn_poses_a</code>), and class 5 the middle of the spin (<code>$23</code>, <code>spin_poses</code>). The names describe what each class does on screen; the game names none of them.</p>
 </section>
 <section id="freestyle-air">
   <p class="fig">03 · Air</p>
@@ -228,14 +228,14 @@
 <section id="jam-course">
   <p class="fig">03 · The course</p>
   <h2 class="t">Rubbish worth points, and a police car at the bottom</h2>
-  <p>Like the race, the Jam's course is 255 rows of 40 characters, with a second map giving each cell a colour and a kind of ground (<code>$5A00</code>). Cans are worth 2 points, bottles 1, and bins 3, whether the skater hits them or, for cans and bottles, rides over them (<code>smash_object_cell</code>). At the bottom of the hill is a police car. Hitting it low is a crash; jumping onto its roof (<code>behaviour_rough</code>) sets off the siren and adds <code>$0D</code> to the points waiting to be counted. The game adds in decimal there, so that is 13 points only when the waiting points end in 0.</p>
+  <p>Like the race, the Jam's course is 255 rows of 40 characters, with a second map giving each cell a colour and a kind of ground (<code>$5A00</code>). Cans are worth 2 points, bottles 1, and bins 3, whether the skater hits them or, for cans and bottles, rides over them (<code>smash_object_cell</code>). At the bottom of the hill is a police car. Hitting it low is a crash; jumping onto its roof (<code>behaviour_rough</code>) sets off the siren and adds <code>$0D</code> to the points waiting to be counted. The game keeps points as decimal digits, two to a byte, and adds them in the processor's decimal mode (<code>add_points</code>), where <code>$0D</code> is not a decimal number. The processor's carry fix still makes it add 13 when the waiting points end in 0 to 6: 05 becomes 18. When they end in 7, 8, or 9 it does not: 07 becomes <code>$1A</code>, a byte with a units digit above 9.</p>
   <p>Rodney's tip in the shop, SECRET PATH IN DOWNHILL JAM! (<code>$23BE</code>), points at the left edge of the map. Past the fence, at rows 157 to 171, the seven left-hand columns are drawn as the roof of a building, yet their kind of ground is a shadow (type 13), not a wall. A wall in column 7 keeps them apart from the open lane on the right, so they form a covered passage, entered from row 156 and left through the open garage door at row 172. While the skater is under the roof, the shadow handler (<code>behaviour_type13</code>) puts a block sprite over them, expanded and drawn behind the background, so they disappear behind the roof until they come out. LESTER's waypoints (<code>lester_waypoints</code>) keep to the right-hand lane.</p>
   <div class="plate">
     <div class="row" id="jam-view"><span class="note">View</span><button class="b" data-v="drawn" aria-pressed="true">As drawn</button><button class="b" data-v="ground" aria-pressed="false">Kind of ground</button></div>
     <canvas id="jam-drawn" class="scr" style="width:100%;max-width:640px;image-rendering:pixelated"></canvas>
     <canvas id="jam-map" class="scr" style="max-width:240px;display:none"></canvas>
     <div id="jam-legend" class="note" style="display:none"></div>
-    <p class="cap">The whole course, row 0 at the top, two ways. As drawn: the character map at <code>$8200</code>, each cell's colour from the low four bits of <code>$5A00</code>, and the characters at <code>$4800</code>, as the player sees it; the secret path is the roof on the left, about three-fifths of the way down, below the fence. Kind of ground: what the game sees, the high four bits of each cell of <code>$5A00</code>, by the handlers of the table at <code>$3873</code>; there the roof is a shadow, open to ride.</p>
+    <p class="cap">The whole course, row 0 at the top, two ways. As drawn: the character map at <code>$8200</code>, each cell's colour from the low four bits of <code>$5A00</code>, and the characters at <code>$4800</code>, as the player sees it; the secret path is the roof on the left, about three-fifths of the way down, below the fence, outlined and labelled SECRET PATH (rows 156 to 172, columns 0 to 6). Kind of ground: what the game sees, the high four bits of each cell of <code>$5A00</code>, by the handlers of the table at <code>$3873</code>; there the roof is a shadow, open to ride.</p>
   </div>
 </section>
 <section id="jam-bonus">
@@ -354,15 +354,40 @@ function groundMap(cv, legend, M, base, T, s) {
     const one = n => line(n).split('\n').map(r => r.trim()).filter(r => r).join(' ');
     const spots = []; for (let k = 0; k < 13; k++) spots.push(Array.from(Sm.slice(0x2113 + 5 * k, 0x2118 + 5 * k)));
     const shop = document.getElementById('town-shoppic'), say = document.getElementById('town-say');
-    SOD.mcBitmap(shop, Sm, { bitmap: 0xA000, screen: 0x8000, colour: 0x9C00, bg: 0, s: 2 });
     const random = [11, 12, 13, 14, 15, 16, 17, 18];
+    // The picture once, off screen; then each change redraws it with the 12 spots outlined (the 13th covers the
+    // whole screen and catches the rest), the current one solid, and the line lettered into the balloon the way
+    // draw_speech does: glyphs from $7800, four lines of nine in six white sprites at x $43, $5B, $73 and y $5C,
+    // $6C (shop_input), so at picture pixel (43 + 8 * column, 42 + 8 * line).
+    const base = document.createElement('canvas');
+    SOD.mcBitmap(base, Sm, { bitmap: 0xA000, screen: 0x8000, colour: 0x9C00, bg: 0, s: 2 });
+    const ctx = C64.canvas(shop, 640, 400);
+    let cur = -1, shown = 19;
+    function draw() {
+      ctx.drawImage(base, 0, 0);
+      const a = Sm[0x2154 + shown] | Sm[0x2169 + shown] << 8;
+      ctx.fillStyle = C64.PAL[1];
+      for (let i = 0; i < 36; i++) { const g = 0x7800 + 8 * (Sm[a + i] & 0x3F), x = 43 + 8 * (i % 9), y = 42 + 8 * Math.floor(i / 9);
+        for (let r = 0; r < 8; r++) for (let b = 0; b < 8; b++) if (Sm[g + r] & (0x80 >> b)) ctx.fillRect((x + b) * 2, (y + r) * 2, 2, 2); }
+      spots.slice(0, 12).forEach(([x0, x1, y0, y1], k) => {
+        ctx.setLineDash(k === cur ? [] : [6, 4]); ctx.lineWidth = k === cur ? 4 : 2; ctx.strokeStyle = k === cur ? '#ffd400' : '#fff';
+        ctx.strokeRect(x0 * 4 + 1, y0 * 2 + 1, (x1 - x0) * 4 - 2, (y1 - y0) * 2 - 2); });
+      ctx.setLineDash([]);
+    }
+    function pick(k) {
+      if (k === cur) return;
+      cur = k; const it = k < 0 ? 0x7F : spots[k][4] & 0x7F;
+      shown = it === 0x7F ? 19 : it === 11 ? random[Math.floor(Math.random() * 8)] : it;
+      say.textContent = it === 0x7F ? '' : it === 11 ? 'One of these, at random:\n' + random.map(one).join('\n') : line(it);
+      draw();
+    }
     function at(e) {
       const r = shop.getBoundingClientRect(), x = (e.clientX - r.left) * 320 / r.width, y = (e.clientY - r.top) * 200 / r.height;
-      const X = Math.floor(x / 2), Y = Math.floor(y), h = spots.find(([x0, x1, y0, y1]) => X >= x0 && X < x1 && Y >= y0 && Y < y1);
-      const it = h ? h[4] & 0x7F : 0x7F;
-      say.textContent = it === 0x7F ? '' : it === 11 ? 'One of these, at random:\n' + random.map(one).join('\n') : line(it);
+      const X = Math.floor(x / 2), Y = Math.floor(y);
+      pick(spots.findIndex(([x0, x1, y0, y1]) => X >= x0 && X < x1 && Y >= y0 && Y < y1));
     }
     shop.addEventListener('mousemove', at); shop.addEventListener('click', at);
+    pick(spots.findIndex(h => (h[4] & 0x7F) === 9));
     const where = [[0, 'the sign-in sheet; fire signs in'], [1, 'the top left corner'], [2, 'the right wall; fire chooses a board colour'],
       [3, 'the trophy; fire shows the records'], [4, 'GO PRACTICE'], [5, 'GO COMPETE'], [6, 'the top edge, left'], [7, 'his hair'],
       [8, 'the top edge, right'], [9, 'his face'], [10, 'his tattoo']];
@@ -433,6 +458,13 @@ function groundMap(cv, legend, M, base, T, s) {
     groundMap(cv, document.getElementById('jam-legend'), M, 0x5A00, T, s);
     const dv = document.getElementById('jam-drawn');
     SOD.charMap(C64.canvas(dv, 320, 255 * 8), M, { map: 0x8200, attr: 0x5A00, charset: 0x4800, from: 0, rows: 255, bg: 0x0B, mc1: 0x0C, mc2: 0x00 });
+    // the secret path (parts/jam/facts.md): columns 0-6 of rows 157-171 are shadow under the roof, open from row 156
+    // (columns 4-6) and out through the garage door at row 172; outlined and labelled, not shown by colour alone
+    { const c = dv.getContext('2d'); c.lineWidth = 2;
+      c.strokeStyle = '#000'; c.strokeRect(1, 156 * 8 + 1, 7 * 8 - 2, 17 * 8 - 2);
+      c.setLineDash([4, 3]); c.strokeStyle = '#ffd400'; c.strokeRect(1, 156 * 8 + 1, 7 * 8 - 2, 17 * 8 - 2); c.setLineDash([]);
+      c.font = 'bold 9px sans-serif'; c.fillStyle = '#000'; c.fillRect(58, 156 * 8 + 1, 66, 12);
+      c.fillStyle = '#fff'; c.fillText('SECRET PATH', 61, 156 * 8 + 10); }
     document.querySelectorAll('#jam-view button').forEach(b => b.onclick = () => {
       const g = b.dataset.v === 'ground';
       document.querySelectorAll('#jam-view button').forEach(x => x.setAttribute('aria-pressed', x === b));
@@ -458,5 +490,19 @@ function groundMap(cv, legend, M, base, T, s) {
   const from = (document.referrer.match(/\/(\w+)\.html/) || [])[1];
   const el = (from && document.getElementById(from + '-' + h)) || [...document.querySelectorAll('[id]')].find(e => e.id.endsWith('-' + h));
   if (el) { history.replaceState(null, '', '#' + el.id); el.scrollIntoView(); }
+})();
+</script>
+<script>
+(async function () {
+  // A pose for each trick class: the Freestyle ramp's poses at $6E00 are High Jump's at $7000, byte for byte,
+  // so SOD.pose draws them from High Jump's memory in its first colour set.
+  try {
+    const M = (await SOD.load('highjump')).ram;
+    document.querySelectorAll('canvas.clspose').forEach(cv => {
+      const n = +cv.dataset.pose, [x0, y0, x1, y1] = SOD.bounds(M, n), s = 2, w = x1 - x0 + 4, h = y1 - y0 + 4;
+      const ctx = C64.canvas(cv, w * s, h * s); ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+      SOD.pose(ctx, M, n, 2 - x0, 2 - y0, s, 0);
+    });
+  } catch (e) { SOD.fail(e); }
 })();
 </script>

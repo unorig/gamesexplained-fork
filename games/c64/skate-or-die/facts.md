@@ -65,3 +65,30 @@ five were a poll count off by one (title `$F598`), a "no caller" claim
 that missed the save path (resident `$F43A`, called from `$F27F`), a table
 position (ramp `$7580`), a label's address (jam `$0BCF`) and which copy of
 a value loses bit 0 (joust `$226B`).
+
+## Figures on the Graphics and Discoveries tabs
+
+- The skaters are drawn by `reference/sod-figures.js` from each part's
+  listing memory, the way each part's code reads them. Checked by eye on
+  21 December 2026 against `reference/race-play.png`, `jam-play.png` and
+  `joust-play.png`: every pose of every table drawn holds together, with
+  parts meeting at the joints. (observed)
+- Board colour: the race and the town read the event manager's `$FE02`,
+  which is 7 in the resident part's snapshot; the race and shop listings
+  hold 0 there. (read)
+- Joust descriptors: `sprite_part_plain` (shapes as stored) is chosen when
+  the facing byte has bit 7 set (`$1704`), and `place_sprite_part` then
+  sets X = base + byte 3 (`$0D1C`); drawn that way, all 124 descriptors
+  hold together, and drawn at base - byte 3 they come apart. The listing's
+  comments disagree on which side that is: `place_sprite_part` calls bit 7
+  facing left, `sprite_part_plain` says facing right. (traced; observed)
+- Jam animations 1-`$0C` run with the riding records `$D940`, the others
+  in states 4, 5 and 9 with the standing records `$DC40` (`player_pose`
+  `$1068`). The offset `$3919` goes into `$45`/`$47`, which `$11FA` and
+  `$1205` add to the body's and legs' Y. (traced)
+- Freestyle's poses (`$6E00`, shapes `$8084`) are High Jump's (`$7000`,
+  `$8284`) byte for byte, all 158 records and 16,428 bytes of shapes.
+  (compared in the two listings)
+- High Jump's sounds 0, 11 and 17 only poke a byte that ends another
+  sound; the Joust's sound 15 only sets `$32EB` to 1, which ends sound 14. (read from the
+  scripts)

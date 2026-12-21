@@ -34,14 +34,9 @@ loader and event manager, the shop and town and the five events, are at
   does. Worth checking that the tape plays the disk's title music and nothing of its own;
   if it has a tune of its own, it belongs on the Music tab.
 
-From the reader review of 21 December 2026 (left for a later pass):
+From the reader review of 21 December 2026, still open:
 
-- Graphics: the race, Jam, Joust and town skaters are prose only; a Silver needs every moving thing's shapes drawn (race banks `$393F`, Jam `unpack_shape`, Joust `$15C9`). Only High Jump's skater is drawn.
-- Discoveries #secret: a crop of Jam rows 150-175 with the covered passage outlined (entry row 156, garage door row 172); outline the same on the Levels map.
-- Discoveries and Graphics: draw the unused race pose (`$D478`) and Freestyle poses 140-157; give the unplayed title pattern `$11`, ramp phrases 12-15 and High Jump's 14 unused sounds buttons.
-- Discoveries: short sections for the race score bugs, the Jam attack that never lands, and Lester's disabled routine, linking to Levels.
-- Missing from pages: the Jam BRK at `$82A9` (up and down on port 1 at PRESS YOUR BUTTON); `bump_check`'s unset X; the Joust odd-skater personality pick; Freestyle grab poses every frame (`$12D3`) and mirrored sprites 2 and 4 (`$1865`); race sound `$0F` reading `$DC01`; title sample loop flags; shop CANCEL row with 8 skaters; what RESTORE does in play.
-- Levels #town-rodney: start with a spot chosen, outline the 13 spots, draw the line in Rodney's balloon in the game's font.
-- Levels #freestyle-class: a pose in each class cell instead of made-up names.
-- Music #effects: a play button per row and a table for each event's effects.
-- Levels #jam-course: explain "$0D" and decimal adding with two worked cases. Discoveries "A lucky read": say what the lookup at `$1166` is for.
+- Discoveries: a button for the title tune's unreached pattern `$11` (needs the title driver steered to it). Freestyle's phrases 12-15 need none: they are phrase 11's notes over a copy of phrases 8-11's drums.
+- Graphics: the race's falls and the Jam's animations are drawn in place; the movement across the course (`fall_slide`, the Jam's camera) is left out.
+- Joust listing: the comments of `place_sprite_part` and `sprite_part_plain`/`sprite_part_mirrored` disagree on which facing bit 7 means (facts.md, "Figures").
+- Race action 7 has three frames (`$3D66`) but its board offsets (`$3E75`/`$3E77`) are two bytes each; frame 2 reads `$3E77`/`$3E79`. Whether that frame shows in play is untested.

@@ -69,18 +69,94 @@
 </section>
 <section id="effects">
   <p class="fig">Sound effects</p>
-  <h2 class="t">Seven sounds for High Jump</h2>
-  <p>Besides the music, High Jump's code asks for seven sounds. Seventeen of the 26 numbers are never asked for in this event, and three of those (3, 24, and 25) point at a script that ends at once. Each button in the player above starts one through <code>queue_sound_id</code>, as the game does.</p>
+  <h2 class="t">Every event's sound effects</h2>
+  <p>Besides the music, each event asks for its own sounds, by number, from its own copy of the driver. Each <b>Play</b> button starts one through that event's <code>queue_sound_id</code>, as the game does, in the event's player.</p>
+  <h3 id="effects-highjump"><a href="levels.html#highjump">High Jump</a></h3>
+  <p>High Jump's code asks for seven sounds. Seventeen of the 26 numbers are never asked for in this event, and three of those (3, 24, and 25) point at a script that ends at once. Its buttons are in the <a href="#music">player above</a>; the <a href="discoveries.html#unused-sounds">others</a> are on the Discoveries tab.</p>
   <table class="t">
-    <tr><th>Sound</th><th>When</th><th>Where</th></tr>
-    <tr><td>4</td><td>three short blips when the skater crosses to the right half</td><td><code>$0CE0</code></td></tr>
-    <tr><td>15</td><td>a falling hiss as the skater drops into the bottom of the ramp</td><td><code>$172E</code></td></tr>
-    <tr><td>16</td><td>a rising hiss as the skater climbs out after the middle</td><td><code>$1739</code></td></tr>
-    <tr><td>20</td><td>a pulse sweep each time the skater changes direction</td><td><code>$1ADC</code></td></tr>
-    <tr><td>22</td><td>a fall at low speed</td><td><code>$16A0</code></td></tr>
-    <tr><td>9</td><td>a fall at high speed, a speed of 840 or more in the game's units</td><td><code>$16A0</code></td></tr>
-    <tr><td>6</td><td>bursts of noise at the end of the run</td><td><code>$10D5</code></td></tr>
+    <tr><th>Sound</th><th>When</th><th>Where</th><th></th></tr>
+    <tr><td>4</td><td>three short blips when the skater crosses to the right half</td><td><code>$0CE0</code></td><td><button class="b" type="button" data-play="sid:1">Play</button></td></tr>
+    <tr><td>15</td><td>a falling hiss as the skater drops into the bottom of the ramp</td><td><code>$172E</code></td><td><button class="b" type="button" data-play="sid:2">Play</button></td></tr>
+    <tr><td>16</td><td>a rising hiss as the skater climbs out after the middle</td><td><code>$1739</code></td><td><button class="b" type="button" data-play="sid:3">Play</button></td></tr>
+    <tr><td>20</td><td>a pulse sweep each time the skater changes direction</td><td><code>$1ADC</code></td><td><button class="b" type="button" data-play="sid:4">Play</button></td></tr>
+    <tr><td>22</td><td>a fall at low speed</td><td><code>$16A0</code></td><td><button class="b" type="button" data-play="sid:5">Play</button></td></tr>
+    <tr><td>9</td><td>a fall at high speed, a speed of 840 or more in the game's units</td><td><code>$16A0</code></td><td><button class="b" type="button" data-play="sid:6">Play</button></td></tr>
+    <tr><td>6</td><td>bursts of noise at the end of the run</td><td><code>$10D5</code></td><td><button class="b" type="button" data-play="sid:7">Play</button></td></tr>
   </table>
+  <h3 id="effects-ramp"><a href="levels.html#freestyle">Freestyle ramp</a></h3>
+  <div class="plate" data-part="ramp">
+    <div id="sid-fx-ramp"></div>
+    <table class="t">
+      <tr><th>Sound</th><th>When</th><th></th></tr>
+      <tr><td>6</td><td>the end of the run</td><td><button class="b" type="button" data-play="sid-fx-ramp:0">Play</button></td></tr>
+      <tr><td>9</td><td>a fall</td><td><button class="b" type="button" data-play="sid-fx-ramp:1">Play</button></td></tr>
+      <tr><td>21 (<code>$15</code>)</td><td>a fall</td><td><button class="b" type="button" data-play="sid-fx-ramp:2">Play</button></td></tr>
+      <tr><td>22 (<code>$16</code>)</td><td>a fall</td><td><button class="b" type="button" data-play="sid-fx-ramp:3">Play</button></td></tr>
+      <tr><td>15 (<code>$0F</code>)</td><td>a swoosh at the bottom of the ramp</td><td><button class="b" type="button" data-play="sid-fx-ramp:4">Play</button></td></tr>
+      <tr><td>16 (<code>$10</code>)</td><td>a swoosh at the bottom of the ramp</td><td><button class="b" type="button" data-play="sid-fx-ramp:5">Play</button></td></tr>
+      <tr><td>20 (<code>$14</code>)</td><td>points added</td><td><button class="b" type="button" data-play="sid-fx-ramp:6">Play</button></td></tr>
+      <tr><td>23 (<code>$17</code>)</td><td>a held noise during the plant</td><td><button class="b" type="button" data-play="sid-fx-ramp:7">Play</button></td></tr>
+    </table>
+    <p class="cap">Sound 19 plays as part of 9. Sounds 0, 4, 5, 7, 8, 10 to 14, 17, and 18 are never asked for in this event, and 3, 24, and 25 are empty.</p>
+  </div>
+  <h3 id="effects-downhill"><a href="levels.html#race">Downhill Race</a></h3>
+  <div class="plate" data-part="downhill">
+    <div id="sid-fx-downhill"></div>
+    <table class="t">
+      <tr><th>Sound</th><th>When</th><th></th></tr>
+      <tr><td>3</td><td>a fall starts</td><td><button class="b" type="button" data-play="sid-fx-downhill:0">Play</button></td></tr>
+      <tr><td>5</td><td>a splash in water</td><td><button class="b" type="button" data-play="sid-fx-downhill:1">Play</button></td></tr>
+      <tr><td>7</td><td>a fall lands on the road</td><td><button class="b" type="button" data-play="sid-fx-downhill:2">Play</button></td></tr>
+      <tr><td>8</td><td>a fall lands on rough ground</td><td><button class="b" type="button" data-play="sid-fx-downhill:3">Play</button></td></tr>
+      <tr><td>6</td><td>a fall lands anywhere else</td><td><button class="b" type="button" data-play="sid-fx-downhill:4">Play</button></td></tr>
+      <tr><td>10 (<code>$0A</code>)</td><td>a fall in the pipe</td><td><button class="b" type="button" data-play="sid-fx-downhill:5">Play</button></td></tr>
+      <tr><td>12 (<code>$0C</code>)</td><td>hitting a wall</td><td><button class="b" type="button" data-play="sid-fx-downhill:6">Play</button></td></tr>
+      <tr><td>14 (<code>$0E</code>)</td><td>landing on grass</td><td><button class="b" type="button" data-play="sid-fx-downhill:7">Play</button></td></tr>
+      <tr><td>15 (<code>$0F</code>)</td><td>landing</td><td><button class="b" type="button" data-play="sid-fx-downhill:8">Play</button></td></tr>
+      <tr><td>17 (<code>$11</code>)</td><td>points</td><td><button class="b" type="button" data-play="sid-fx-downhill:9">Play</button></td></tr>
+    </table>
+    <p class="cap">The race has 19 sound numbers. Six are silent, and <code>$0B</code> has a script that the code never asks for. Sound 15 reads its first pitch through an address that lands on <code>$DC01</code>, the keyboard and joystick port, so its pitch depends on what is held at that moment; the player reads that address as the page's memory holds it.</p>
+  </div>
+  <h3 id="effects-jam"><a href="levels.html#jam">Downhill Jam</a></h3>
+  <div class="plate" data-part="jam">
+    <div id="sid-fx-jam"></div>
+    <table class="t">
+      <tr><th>Sound</th><th>When</th><th></th></tr>
+      <tr><td>0</td><td>a bottle</td><td><button class="b" type="button" data-play="sid-fx-jam:0">Play</button></td></tr>
+      <tr><td>1</td><td>a can</td><td><button class="b" type="button" data-play="sid-fx-jam:1">Play</button></td></tr>
+      <tr><td>3</td><td>a thrown hazard</td><td><button class="b" type="button" data-play="sid-fx-jam:2">Play</button></td></tr>
+      <tr><td>4</td><td>a fall on ground that throws the skater down</td><td><button class="b" type="button" data-play="sid-fx-jam:3">Play</button></td></tr>
+      <tr><td>5</td><td>rough ground</td><td><button class="b" type="button" data-play="sid-fx-jam:4">Play</button></td></tr>
+      <tr><td>6</td><td>the moving object</td><td><button class="b" type="button" data-play="sid-fx-jam:5">Play</button></td></tr>
+      <tr><td>9</td><td>the police siren</td><td><button class="b" type="button" data-play="sid-fx-jam:6">Play</button></td></tr>
+      <tr><td>10 (<code>$0A</code>)</td><td>bouncing off a wall</td><td><button class="b" type="button" data-play="sid-fx-jam:7">Play</button></td></tr>
+      <tr><td>11 (<code>$0B</code>)</td><td>brushing past</td><td><button class="b" type="button" data-play="sid-fx-jam:8">Play</button></td></tr>
+      <tr><td>12 (<code>$0C</code>)</td><td>a hard crash</td><td><button class="b" type="button" data-play="sid-fx-jam:9">Play</button></td></tr>
+      <tr><td>13 (<code>$0D</code>)</td><td>crashing into an object</td><td><button class="b" type="button" data-play="sid-fx-jam:10">Play</button></td></tr>
+      <tr><td>14 (<code>$0E</code>)</td><td>a shove</td><td><button class="b" type="button" data-play="sid-fx-jam:11">Play</button></td></tr>
+      <tr><td>15 (<code>$0F</code>)</td><td>being knocked down</td><td><button class="b" type="button" data-play="sid-fx-jam:12">Play</button></td></tr>
+      <tr><td>16 (<code>$10</code>)</td><td>the two-character object worth 7 points</td><td><button class="b" type="button" data-play="sid-fx-jam:13">Play</button></td></tr>
+      <tr><td>17 (<code>$11</code>)</td><td>a crash in the air or into a clothesline</td><td><button class="b" type="button" data-play="sid-fx-jam:14">Play</button></td></tr>
+      <tr><td>19 (<code>$13</code>)</td><td>a crash into a wall</td><td><button class="b" type="button" data-play="sid-fx-jam:15">Play</button></td></tr>
+      <tr><td>20 (<code>$14</code>)</td><td>landing</td><td><button class="b" type="button" data-play="sid-fx-jam:16">Play</button></td></tr>
+      <tr><td>22 (<code>$16</code>)</td><td>the bins</td><td><button class="b" type="button" data-play="sid-fx-jam:17">Play</button></td></tr>
+    </table>
+    <p class="cap">Sounds 7, 8, and <code>$12</code> are a lone end byte that the code never asks for.</p>
+  </div>
+  <h3 id="effects-joust"><a href="levels.html#joust">Pool Joust</a></h3>
+  <div class="plate" data-part="joust">
+    <div id="sid-fx-joust"></div>
+    <table class="t">
+      <tr><th>Sound</th><th>When</th><th></th></tr>
+      <tr><td>12 (<code>$0C</code>)</td><td>a hit with the pole</td><td><button class="b" type="button" data-play="sid-fx-joust:0">Play</button></td></tr>
+      <tr><td>13 (<code>$0D</code>)</td><td>the climb out finishes</td><td><button class="b" type="button" data-play="sid-fx-joust:1">Play</button></td></tr>
+      <tr><td>14 (<code>$0E</code>)</td><td>knocked off</td><td><button class="b" type="button" data-play="sid-fx-joust:2">Play</button></td></tr>
+      <tr><td>22 (<code>$16</code>)</td><td>the body lands</td><td><button class="b" type="button" data-play="sid-fx-joust:3">Play</button></td></tr>
+      <tr><td>16 (<code>$10</code>)</td><td>the pole changes hands</td><td><button class="b" type="button" data-play="sid-fx-joust:4">Play</button></td></tr>
+      <tr><td>20 (<code>$14</code>)</td><td>a pass used</td><td><button class="b" type="button" data-play="sid-fx-joust:5">Play</button></td></tr>
+    </table>
+    <p class="cap">Sound 15, asked for as the body lands, makes no sound itself: it writes 1 to the flag that sound 14, the knock-off, waits on (<code>wobble_stop_flag</code>), which ends sound 14. Sixteen of the 26 numbers point at a lone end command. Sound 25 calls code at <code>$CD00</code>, which in this program is inside the opponent-choice picture; the code never asks for it.</p>
+  </div>
 </section>
 </main>
 <script src="../../lib/c64.js"></script>
@@ -159,5 +235,28 @@
       rows: [{ k: 'Sound', f: (v) => v.id || '-' }],
     });
   }
+})();
+</script>
+<script>
+(async function () {
+  // Each event's sound effects, started through that event's queue_sound_id (reference/sod-music.js).
+  const FX = {"ramp": [[6, "the end of the run"], [9, "a fall"], [21, "a fall"], [22, "a fall"], [15, "a swoosh at the bottom of the ramp"], [16, "a swoosh at the bottom of the ramp"], [20, "points added"], [23, "a held noise during the plant"]], "downhill": [[3, "a fall starts"], [5, "a splash in water"], [7, "a fall lands on the road"], [8, "a fall lands on rough ground"], [6, "a fall lands anywhere else"], [10, "a fall in the pipe"], [12, "hitting a wall"], [14, "landing on grass"], [15, "landing"], [17, "points"]], "jam": [[0, "a bottle"], [1, "a can"], [3, "a thrown hazard"], [4, "a fall on ground that throws the skater down"], [5, "rough ground"], [6, "the moving object"], [9, "the police siren"], [10, "bouncing off a wall"], [11, "brushing past"], [12, "a hard crash"], [13, "crashing into an object"], [14, "a shove"], [15, "being knocked down"], [16, "the two-character object worth 7 points"], [17, "a crash in the air or into a clothesline"], [19, "a crash into a wall"], [20, "landing"], [22, "the bins"]], "joust": [[12, "a hit with the pole"], [13, "the climb out finishes"], [14, "knocked off"], [22, "the body lands"], [16, "the pole changes hands"], [20, "a pass used"]]};
+  for (const ev in FX) {
+    const root = document.getElementById('sid-fx-' + ev);
+    if (!window.C64Sid || !window.C64Cpu) { root.textContent = 'This player needs the site’s shared scripts, lib/sid.js and lib/cpu6502.js.'; continue; }
+    let P; try { P = await SOD.load(ev); } catch (e) { root.textContent = e.message; continue; }
+    C64Sid.mount(root, {
+      driver: SODMUSIC.createDriver,
+      data: { base: 0, bytes: Array.from(P.ram), ids: FX[ev].map(r => r[0]), at: SODMUSIC.at[ev] },
+      tunes: FX[ev].map(r => 'Sound ' + r[0] + ': ' + r[1]),
+      filter: '6581',
+      rows: [{ k: 'Sound', f: (v) => v.id || '-' }],
+    });
+  }
+  // a Play button in a table starts that row's sound in its player
+  document.querySelectorAll('button[data-play]').forEach(b => b.onclick = () => {
+    const [id, t] = b.dataset.play.split(':'), btn = document.querySelector('#' + id + ' [data-tune="' + t + '"]');
+    if (btn) btn.click();
+  });
 })();
 </script>
