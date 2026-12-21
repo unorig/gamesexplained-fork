@@ -139,3 +139,7 @@ only in variables, sprite buffers and the crowd's animation, and those
 were written back from the earlier listings into each part's
 `work/play.vsf`, so the rebuilt listings keep every byte they had and
 take only the new ones; the unpatched snapshots are `work/play-raw.vsf`.
+
+## Reader review, 21 December 2026
+
+A reader that wrote none of the pages (kit step 75-review, Opus 5.5) reported 12 points. Fixed: Discoveries no longer says a spot in the shop gives the secret-path tip (it is one of Rodney's eight random lines, parts/shop/facts.md); test notes cut from Discoveries, Levels and Music; Music's effects text points to the buttons where they are; the Overview names the Music and sound tab once. The missing Graphics figures for four events (a Silver requirement), unused content and other events' bugs are in TODO.md.

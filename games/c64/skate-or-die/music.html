@@ -42,7 +42,7 @@
   <p class="fig">The driver</p>
   <h2 class="t">Sounds as little programs</h2>
   <p>Every sound in the event, the music included, is a script for the sound driver (<code>$22B7</code>-<code>$29DB</code>). There are 26 of them, found through a table of addresses at <code>$307B</code> (<code>$3095</code> for the high bytes) with a priority for each at <code>$30AF</code>. A script command's low four bits pick the operation and its high bits the variant: set or add to a SID register, compare and branch, count a loop, call a subroutine in the script, wait some frames, poke a byte into memory or wait until a byte holds a value, ask for another sound, or call machine code (<code>dispatch_sound_opcode</code>). Sounds use the memory commands to stop each other: the ticking noise of sounds 7 and 8 runs until a byte at <code>$30CA</code> changes, and sound 0 does nothing but change it.</p>
-  <p>The music's notes are in a denser form, a note stream: one byte per note, its low four bits the note, two bits the octave, and two bits one of four lengths set by the script (<code>$2752</code>). The notes come from a table of the top octave, A to G sharp (<code>$29E1</code>), halved for each octave down. That table is tuned for an American C64: on the European machine, whose clock is slower, the music plays about two thirds of a semitone flat (worked out from the clock rates, not measured).</p>
+  <p>The music's notes are in a denser form, a note stream: one byte per note, its low four bits the note, two bits the octave, and two bits one of four lengths set by the script (<code>$2752</code>). The notes come from a table of the top octave, A to G sharp (<code>$29E1</code>), halved for each octave down. That table is tuned for an American C64: on the European machine, whose clock is slower, the music plays about two thirds of a semitone flat.</p>
   <p>The driver plays three sounds at once, one on each SID voice. A sound asked for takes the voice whose current sound has the lowest priority, if its own priority is at least as high (<code>start_sound_on_weakest_slot</code>). The driver runs once a frame, counted by the interrupt at the bottom of the screen (<code>$0B31</code>), so a busy frame never slows the music down: the main loop catches up.</p>
 </section>
 <section id="events" data-part="">
@@ -70,7 +70,7 @@
 <section id="effects">
   <p class="fig">Sound effects</p>
   <h2 class="t">Seven sounds for High Jump</h2>
-  <p>Besides the music, High Jump's code asks for seven sounds. Seventeen of the 26 numbers are never asked for in this event, and three of those (3, 24, and 25) point at a script that ends at once. Each button below starts one through <code>queue_sound_id</code>, as the game does.</p>
+  <p>Besides the music, High Jump's code asks for seven sounds. Seventeen of the 26 numbers are never asked for in this event, and three of those (3, 24, and 25) point at a script that ends at once. Each button in the player above starts one through <code>queue_sound_id</code>, as the game does.</p>
   <table class="t">
     <tr><th>Sound</th><th>When</th><th>Where</th></tr>
     <tr><td>4</td><td>three short blips when the skater crosses to the right half</td><td><code>$0CE0</code></td></tr>
