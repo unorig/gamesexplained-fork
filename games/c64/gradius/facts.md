@@ -216,7 +216,7 @@ How the pages' widgets, pictures and sounds were checked against the game, and w
 
 - Each group is drawn from the listing's bytes in the colour, mode and size the game gives it, recorded from the sprite table while every stage was played through in VICE.6 All of them are multicolour, with the two shared colours grey (`$D025` = 12) and white (`$D026` = 1).
 
-### index.html
+### index.html and how-it-works.html
 
 - The loading screen, the title and stage 1, in VICE.
 - The Big Core at the end of stage 6, in VICE.
