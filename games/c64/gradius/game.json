@@ -122,5 +122,13 @@
       "url": "https://en.wikipedia.org/wiki/Gradius_(video_game)"
     }
   },
-  "levels_tab": "Levels"
+  "levels_tab": "Levels",
+  "redirects": {
+    "index.html#powerups": "how-it-works.html#powerups",
+    "index.html#map": "how-it-works.html#map",
+    "index.html#bosses": "how-it-works.html#bosses",
+    "index.html#splits": "how-it-works.html#splits",
+    "index.html#music": "how-it-works.html#music",
+    "index.html#effects": "how-it-works.html#effects"
+  }
 }

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Hold the power-up pictures (the gr-powerups block of index.html) against the game's own routines,
+// Hold the power-up pictures (the gr-powerups block of how-it-works.html) against the game's own routines,
 // run on the kit's 6502 over the listing's memory.
 // - The ship: ship_control ($4E4F), draw_options ($6F7E) and shield_shape ($7809), one call each a
 //   frame in play_frame_common's order, with the joystick read from a script of moves; after every
@@ -18,8 +18,8 @@ const path = require('path'), ROOT = path.resolve(__dirname, '../../..');
 const { game } = require(path.join(ROOT, 'kit/scripts/port_check.js'));
 const { CPU } = require(path.join(ROOT, 'kit/cpu/cpu6502.js'));
 const g = game(__dirname);
-const P = g.run('index.html', 'gr-powerups', 'puShip', 'puShipFrame', 'puSlot7', 'puPlace', 'puShot', 'puMissile', 'puLaser');
-const M = g.run('index.html', 'gr-map', 'grStage', 'grScenery', 'grColumn');
+const P = g.run('how-it-works.html', 'gr-powerups', 'puShip', 'puShipFrame', 'puSlot7', 'puPlace', 'puShot', 'puMissile', 'puLaser');
+const M = g.run('how-it-works.html', 'gr-map', 'grStage', 'grScenery', 'grColumn');
 const L = g.listing();
 let bad = 0;
 const fail = (...w) => { if (bad++ < 12) console.log('DIFFERS', ...w); };
