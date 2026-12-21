@@ -169,6 +169,12 @@ $BBF0  43 4C 45 41 52 4D 4F 55 54 48 00 05 09 0D 12 AD  CLEARMOUTH······</
   <p>The loading screen credits the programming to Simon Pick, and C64-Wiki credits him with the programming and graphics, so "SIM. P." in the BASIC line is most likely him.<sup class="fn"><a href="about.html#src-7" title="C64-Wiki, Nemesis (Konami)">7</a></sup> The 87 beside it fits the European release's year.</p>
 </section>
 
+<section id="option-shots">
+  <p class="fig">09 · Quirk</p>
+  <h2 class="t">The Options shoot from one step ahead of where they are drawn</h2>
+  <p>The ship keeps a trail of the places it has been, and each <a href="how-it-works.html#powerups">Option</a> follows it. <code>draw_options</code> (<code>$6F7E</code>) draws the two Options 8 and 15 places back along the trail, but <code>fire_shot</code> (<code>$5407</code>) fires their shots from 7 and 14 places back. So each Option's shots leave from the place it will be drawn at one move later.</p>
+</section>
+
 </main>
 
 <footer style="margin:16px 0 0;padding:22px var(--gx) 0;border-top:1px solid #e0ded8;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:12px;color:#80838a"><a href="https://github.com/gamesexplained/gamesexplained" style="color:#1f5fa8;text-decoration:none">GitHub</a> · <a href="https://discord.gg/3V9GWyRDWV" style="color:#1f5fa8;text-decoration:none">Discord</a><br>© Games Explained contributors. Write-ups, facts and symbol maps are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#1f5fa8;text-decoration:none">CC BY-SA 4.0</a>; code under <a href="https://opensource.org/licenses/MIT" style="color:#1f5fa8;text-decoration:none">MIT</a></footer>
