@@ -25,11 +25,39 @@
     "browser": "Chromium via Playwright 1.56.1, headless"
   },
   "model": "claude-opus-5-5 (Claude Code, lead and seven annotation subagents)",
-  "step_models": {"50-coverage": ["claude-opus-5-5"], "60-verify": ["claude-opus-5-5"]},
+  "step_models": {
+    "50-coverage": [
+      "claude-opus-5-5"
+    ],
+    "60-verify": [
+      "claude-opus-5-5"
+    ],
+    "75-review": [
+      "claude-opus-5-5"
+    ]
+  },
   "accuracy": [
-    {"step": "research", "web": true, "models": ["claude-opus-5-5"]},
-    {"step": "annotate", "models": ["claude-opus-5-5"], "note": "lead and seven annotation agents on disjoint ranges"},
-    {"step": "annotate", "models": ["claude-opus-5-5[1m]"], "note": "the status rows at $4B28, the panel glyphs, the save file's name and the RAM under the KERNAL described, and the listing rebuilt"}
+    {
+      "step": "research",
+      "web": true,
+      "models": [
+        "claude-opus-5-5"
+      ]
+    },
+    {
+      "step": "annotate",
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "note": "lead and seven annotation agents on disjoint ranges"
+    },
+    {
+      "step": "annotate",
+      "models": [
+        "claude-opus-5-5[1m]"
+      ],
+      "note": "the status rows at $4B28, the panel glyphs, the save file's name and the RAM under the KERNAL described, and the listing rebuilt"
+    }
   ],
   "kit_version": "0.0.44",
   "created": "2026-09-30",
@@ -261,11 +289,23 @@
     ]
   ],
   "links": {
-    "wiki": {"title": "Doctor Who and the Mines of Terror – Wikipedia", "url": "https://en.wikipedia.org/wiki/Doctor_Who_and_the_Mines_of_Terror"},
-    "review": {"title": "Game of the Week: Doctor Who and the Mines of Terror – GameBase64", "url": "https://gb64.com/oldsite/gameofweek/13/gotw_doctorwhomines.htm"},
+    "wiki": {
+      "title": "Doctor Who and the Mines of Terror – Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Doctor_Who_and_the_Mines_of_Terror"
+    },
+    "review": {
+      "title": "Game of the Week: Doctor Who and the Mines of Terror – GameBase64",
+      "url": "https://gb64.com/oldsite/gameofweek/13/gotw_doctorwhomines.htm"
+    },
     "manual": "",
-    "tardis wiki": {"title": "Doctor Who and the Mines of Terror (video game) – Tardis Data Core", "url": "https://tardis.fandom.com/wiki/Doctor_Who_and_the_Mines_of_Terror_(video_game)"},
-    "videos": {"title": "Doctor Who and the Mines of Terror playlist – YouTube", "url": "https://www.youtube.com/playlist?list=PLUPUQvIDCPDDdrC4Njt5DZ68zOARSJGPJ"}
+    "tardis wiki": {
+      "title": "Doctor Who and the Mines of Terror (video game) – Tardis Data Core",
+      "url": "https://tardis.fandom.com/wiki/Doctor_Who_and_the_Mines_of_Terror_(video_game)"
+    },
+    "videos": {
+      "title": "Doctor Who and the Mines of Terror playlist – YouTube",
+      "url": "https://www.youtube.com/playlist?list=PLUPUQvIDCPDDdrC4Njt5DZ68zOARSJGPJ"
+    }
   },
   "tabs": [
     [

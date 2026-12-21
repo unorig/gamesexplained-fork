@@ -92,3 +92,6 @@ boot leaves). Those were written back from the earlier listing into
 `work/dw-disk-entry.vsf` before the rebuild; the unpatched snapshot is
 `work/dw-disk-entry-raw.vsf`.
 
+## Reader review, 21 December 2026
+
+The kit's reader review (`75-review`) was run for the first time, on claude-opus-5-5, by an agent that wrote none of the pages. It found 12 weaknesses and passed the rest. Fixed: Solution and Discoveries disagreed about the rising level (it costs a regeneration under the GAME OVER message), the Discoveries subtitle's ambiguous "it", the Maps link for CSC saving (Gameplay, not Discoveries), the code-lock heading (the game holds a copy of the card), a guessed cause for the sensor, a guess at the programmer's intent for the lift and carrier, and the time counter's lede. The rest is in `TODO.md`.
