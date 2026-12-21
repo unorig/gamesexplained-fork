@@ -72,6 +72,15 @@ glyphs of its characters there are those bytes.
   screen. *Live*: frame captures on VICE's PAL C64 showed the split writes
   at lines 82 and 242 in one frame and at other lines in the next ones.
 - Held fire shoots every 17 frames (`fire_button` $4DAC).
+- The raster interrupt chain makes the same split (21 December 2026, read from the code):
+  `irq_top` ($6C71, line 40) clears extended colour; `irq_phase1` ($6BE5, line 71) sets
+  multicolour and the fine scroll; `irq_bar` ($6C48, line 224) sets extended colour
+  ($D011 = $5B) and clears multicolour. Each writes after a short delay loop, about a line
+  after its raster line. The NMIs at lines 82 and 242 write the same modes, so on NTSC they
+  land after the raster writes and change nothing; on PAL a drifted NMI holds its mode until
+  the next raster write. `test_splits.js` models both: NTSC keeps rows 3-20 in the
+  playfield's mode and row 23 in the bar's in every frame (row 21's last line or two come
+  after `irq_bar`'s write); PAL frames go wrong in 28 of 50. `$D024` is 7 (`$6097`).
 
 ## Controls
 
@@ -147,6 +156,19 @@ glyphs of its characters there are those bytes.
   `checkpoint_pos`; stages 6 and 8 have none, and stage 4 uses stage 1's.
 - The hatch (`move_hatch` $64FD) takes eight hits; one that reaches the
   left edge scores 1000 points.
+- The hatch's shapes: `spawn_hatch_sprite` sets `hatch_base` to $B3 and `hatch_opening` to
+  40 ($65E3-$65E8); `move_hatch` counts it down and, once under 6, shows $B3 + 3 - n/2, so
+  $B3 for the first 34 moves, then $B4, $B5 and $B6, which stays. A ceiling hatch adds 4
+  ($659B): $B7-$BA.
+- The Big Core's time-out: `boss_phase` sets `core_time` to 25 ($77AD); `core_clock`
+  ($79BA), called each frame of the boss, takes one off every 50 frames: 1,250 frames.
+- The Big Core's parts (`core_setup` $44C0): shapes $A7-$AC in slots 1-6, X 120, 168, 216
+  (ninth bit set) and Y 110 and 152 (`core_part_x`, `core_part_y`), double size, colour 6.
+- Three lives: a new game stores 3 in every player's lives (`$16EB`, `f_0258`).
+- Capsules come from a red sprite enemy (colour 2, `shots_vs_sprites` $7242, also
+  `blue_capsule` $5D66), the sixth kill of a flier group (`kill_fan` $5BD8), a hatch or
+  ring firer of colour 10 ($667E, $5DAA), a Moai head's tenth hit (`head_struck` $5F45) and
+  the code at $7E5F; `leave_capsule` ($415B) carries the choice to `drop_capsule`.
 - After stage 8 the ending prints "YOU HAVE SAVED THE PEOPLE OF NEMESIS"
   over rolling colour bands for 250 frames (`ending` $CE66), then play
   goes back to stage 1.

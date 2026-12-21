@@ -52,6 +52,7 @@ code{font-family:var(--fm);font-size:.82em;background:var(--chip);color:var(--ch
 .gr-three img{width:100%;image-rendering:pixelated;border-radius:6px;display:block}
 .gr-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 @media (max-width:720px){.gr-three,.gr-split{grid-template-columns:1fr}}
+.gr-core-walls{display:flex;flex-wrap:wrap;gap:12px}.gr-core-walls figure{margin:0}.gr-core-walls canvas{display:block;image-rendering:pixelated;max-width:100%}.gr-core-walls figcaption{font-family:var(--fm,monospace);font-size:13px}
 .gr-shot{width:100%;max-width:640px;image-rendering:pixelated;border-radius:6px;display:block}
 sup.fn{font-size:.7em;line-height:0}
 sup.fn a{text-decoration:none}
@@ -115,21 +116,26 @@ sup.fn a{text-decoration:none}
     <img class="gr-shot" src="reference/big-core.png" alt="The Big Core, six double-size sprites, facing the Vic Viper">
     <p class="cap">The Big Core at the end of stage 6.</p>
   </div>
-  <p>The Big Core is six double-size sprites (shapes <code>$A7</code>-<code>$AC</code>) with five walls across its middle (<code>boss_phase</code>). A shot that strikes the two middle rows counts toward a wall, and every sixth such hit takes one away (<code>core_shots</code>); a laser takes one every eighth touch. As each wall goes, <code>core_walls_draw</code> rewrites the rows of two sprite shapes so the gap shows. With all five gone the stage is cleared for 500 points. If the Core's timer runs out first, the stage is cleared without them.</p>
+  <div class="plate">
+    <div id="gr-core-walls" class="gr-core-walls"></div>
+    <p class="cap">The Big Core after 0 to 4 walls are shot away, drawn from shapes <code>$A7</code>-<code>$AC</code> as <code>core_setup</code> places them, with <code>core_walls_draw</code>'s bytes for each stage of damage (<code>core_wall_shapes</code>) written into rows 19 and 20 of shape <code>$A7</code> and rows 0 and 1 of shape <code>$AA</code>, as the game writes them. The fifth wall destroys the core (<code>core_hit</code>), so it is never drawn.</p>
+  </div>
+  <p>The Big Core is six double-size sprites (shapes <code>$A7</code>-<code>$AC</code>) with five walls across its middle (<code>boss_phase</code>). A shot that strikes the two middle rows counts toward a wall, and every sixth such hit takes one away (<code>core_shots</code>); a laser takes one every eighth touch. As each wall goes, <code>core_walls_draw</code> rewrites the rows of two sprite shapes so the gap shows. With all five gone the stage is cleared for 500 points. If the Core's timer runs out first, the stage is cleared without them: <code>boss_phase</code> sets <code>core_time</code> to 25 and <code>core_clock</code> takes one off every 50 frames, so the Core stays 1,250 frames, about 21 seconds on the NTSC machine the game was timed for.</p>
   <p>Stage 7's block takes 40 hits (<code>target_struck</code>). The last boss is four double-size sprites whose shapes are cleared and then drawn in from a picture at <code>$9C49</code>, 25 dots a frame, until all 2,048 are in (<code>grow_brain</code>). It has six layers of 20 hits each (<code>brain_struck</code>). After it, the ending prints YOU HAVE SAVED THE PEOPLE OF NEMESIS over rolling bands of colour for 250 frames (<code>ending</code>, <code>$CE66</code>), and play goes back to stage 1.</p>
 </section>
 <section id="splits">
   <p class="fig">04 · The screen splits</p>
   <h2 class="t">Screen splits timed for an American machine</h2>
-  <p class="lede">Two timer interrupts a frame switch the screen between the playfield and the power-up bar. Their timing fits an NTSC frame exactly and a PAL frame not at all.</p>
+  <p class="lede">Each frame the game switches the screen between the playfield and the power-up bar twice over: once from interrupts tied to the raster line, and again from two timer interrupts whose timing fits an NTSC frame exactly and a PAL frame not at all.</p>
   <div class="plate">
     <div class="gr-bar"><button class="gr-btn" id="gr-ntsc" aria-pressed="true">NTSC</button><button class="gr-btn" id="gr-pal" aria-pressed="false">PAL</button><input type="range" class="gr-range" id="gr-frame" min="0" max="49" value="0" aria-label="Frame"><span id="gr-frame-n"></span></div>
     <canvas id="gr-split" class="gr-cv"></canvas>
     <div class="gr-out" id="gr-split-out"></div>
-    <p class="cap">The screen's 25 rows of characters, with the lines where each interrupt arrives, worked out from the timer's period (<code data-nolink>$42C6</code>, 17,095 cycles) and the frame's length. Rows drawn in the playfield's mode are plain; rows drawn in the bar's mode are hatched, labelled B.<sup class="fn"><a href="about.html#src-3" title="Checked against frames recorded in VICE">3</a></sup></p>
+    <p class="cap">The screen's 25 rows of characters and the mode each is drawn in: plain blue for the playfield (A), hatched brown for the bar (B), grey for the plain text of the score rows (S). A row outlined in red, marked ✗, is in the wrong mode. Dashed blue lines are the raster interrupts' writes, at about lines 41, 72 and 225; solid yellow lines are the timer interrupts', worked out from the timer's period (<code data-nolink>$42C6</code>, 17,095 cycles) and the frame's length.<sup class="fn"><a href="about.html#src-3" title="Checked against frames recorded in VICE">3</a></sup></p>
   </div>
-  <p>The playfield is drawn in multicolour character mode, where a character has four colours. The power-up bar is drawn in extended colour mode, where a character has a background colour of its own but only 64 shapes. The game switches between the two with two timers on the second CIA chip, which fire non-maskable interrupts (NMIs), handled at <code>nmi_split</code>. <code>start_split_timers</code> starts timer A at raster line 70 and timer B at line 230, and gives both the same period: 17,095 cycles. The handlers' writes land about twelve lines later, at lines 82 and 242.</p>
-  <p>An NTSC C64 draws a frame in 263 lines of 65 cycles, 17,095 cycles: the timers come round at the same lines every frame. A PAL C64 draws a frame in 312 lines of 63 cycles, 19,656 cycles, so each timer comes 2,561 cycles, about 41 lines, earlier in each frame than in the last, and sometimes twice in one frame. The bar's mode creeps up over the playfield, where its 64 shapes turn the scenery into letters and digits. Press PAL and move through the frames.</p>
+  <p>The playfield is drawn in multicolour character mode, where a character has four colours. The power-up bar is drawn in extended colour mode, where a character has a background colour of its own but only 64 shapes. The raster interrupt chain sets both: <code>irq_top</code> at line 40 turns extended colour off, <code>irq_phase1</code> at line 71 turns multicolour on for the playfield, and <code>irq_bar</code> at line 224 turns extended colour on and multicolour off for the bar. Each waits a moment before writing, so the writes land about a line later. These follow the raster, so they come at the same lines on any C64.</p>
+  <p>Two timers on the second CIA chip write the same modes again. They fire non-maskable interrupts (NMIs), handled at <code>nmi_split</code>. <code>start_split_timers</code> starts timer A at raster line 70 and timer B at line 230, and gives both the same period: 17,095 cycles. Their writes land about twelve lines later, at lines 82 and 242, just after the raster interrupts have set the same modes, so on the machine they were timed for they change nothing that shows.</p>
+  <p>An NTSC C64 draws a frame in 263 lines of 65 cycles, 17,095 cycles: the timers come round at the same lines every frame. A PAL C64 draws a frame in 312 lines of 63 cycles, 19,656 cycles, so each timer comes 2,561 cycles, about 41 lines, earlier in each frame than in the last, and sometimes twice in one frame. A timer B write that lands in the playfield puts it in the bar's mode until the next raster interrupt sets it back, and its 64 shapes turn the scenery into letters and digits; a timer A write that lands on the bar does the opposite to the bar. Press PAL and move through the frames.</p>
 </section>
 <section id="music">
   <p class="fig">05 · Music</p>
@@ -278,26 +284,39 @@ function grColumn(ram, p, up) {
 </script>
 <script>
 /* gr-splits */
-// Where the two split interrupts land in each frame. start_split_timers ($FD50) starts CIA 2's
-// timer A at raster line 70 and timer B at line 230 with the same latch, $42C6, and a CIA timer
-// whose latch holds n runs out every n + 1 cycles: every 17,095 cycles. The handlers' writes were
-// recorded about 12 lines after the start (lines 82 and 242), so A switches to the playfield's mode
-// at line 82 + k * 17095 / 65 or 63 cycles and B to the bar's mode at line 242 + k * 17095 / ...
-// grSplits(lines, perLine, frame) gives that frame's firings, [line, 'A' or 'B'], in order, and the
-// mode in force at the frame's start.
+// Which mode the video chip is in on each raster line of a frame. Two things set it.
+// The raster interrupt chain (irq_chain): irq_top at line 40 turns extended colour off, phase 1
+// (irq_phase1, line 71) turns multicolour on for the playfield, and irq_bar (line 224) turns
+// extended colour on and multicolour off for the power-up bar. Each handler waits a few dozen
+// cycles before its write, so the writes land about a line later: 41, 72 and 225. These follow
+// the raster, so they land at the same lines on any machine.
+// The two NMIs (nmi_split): start_split_timers ($FD50) starts CIA 2's timer A at raster line 70
+// and timer B at line 230 with the same latch, $42C6, and a CIA timer whose latch holds n runs out
+// every n + 1 cycles: every 17,095 cycles. Their writes were recorded about 12 lines after the
+// start (lines 82 and 242): A writes the playfield's mode, B the bar's. On NTSC (263 lines of 65
+// cycles, 17,095 cycles) they land at 82 and 242 every frame, after the raster writes have already
+// set the same modes, so they change nothing. On PAL they drift.
+// grSplits(lines, perLine, frame) gives that frame's writes, [line, mode, source] in order, with mode
+// 'S' (standard text: extended colour and multicolour both off), 'A' (playfield) or 'B' (bar), and
+// the mode in force at the frame's start.
 const GR_PERIOD = 0x42C6 + 1;
 function grSplits(lines, perLine, frame) {
   const len = lines * perLine, start = frame * len, end = start + len;
-  const fire = [];
-  let last = null;
-  for (const [l0, kind] of [[82, 'A'], [242, 'B']]) {
-    for (let t = l0 * perLine; t < end; t += GR_PERIOD) {
-      if (t >= start) fire.push([Math.floor((t - start) / perLine), kind, t]);
-      else if (!last || t > last[2]) last = [0, kind, t];
-    }
+  const ev = [];
+  for (const [l0, kind] of [[82, 'A'], [242, 'B']])                     // the NMIs, from the first frame
+    for (let t = l0 * perLine; t < end; t += GR_PERIOD) if (t >= start - len) ev.push([t, kind, 'NMI']);
+  for (let f = Math.max(0, frame - 1); f <= frame; f++)                   // the raster interrupts
+    for (const [l, k] of [[41, 'top'], [72, 'A'], [225, 'B']]) ev.push([f * len + l * perLine, k, 'IRQ']);
+  ev.sort((a, b) => a[0] - b[0]);
+  let ecm = true, mc = false;                                             // after irq_bar
+  const mode = () => (ecm ? 'B' : mc ? 'A' : 'S'), fire = [];
+  let first = null;
+  for (const [t, k, src] of ev) {
+    if (t >= start && first === null) first = mode();
+    if (k === 'top') ecm = false; else if (k === 'A') { ecm = false; mc = true; } else { ecm = true; mc = false; }
+    if (t >= start && t < end) fire.push([Math.floor((t - start) / perLine), mode(), src]);
   }
-  fire.sort((a, b) => a[2] - b[2]);
-  return { fire: fire.map(([l, k]) => [l, k]), first: last ? last[1] : 'B' };
+  return { fire, first: first === null ? mode() : first };
 }
 // end of gr-splits
 </script>
@@ -443,31 +462,39 @@ function puLaser(scr, colour, t, length, limit) {
         while (i < sp.fire.length && sp.fire[i][0] <= line) { mode = sp.fire[i][1]; i++; }
         modeAt[line] = mode;
       }
+      const NAME = { A: 'playfield mode', B: 'bar mode', S: 'text mode' };
+      const narrow = cv.clientWidth > 0 && cv.clientWidth < 520;
       for (let r = 0; r < 25; r++) {
-        const y = 51 + r * 8, m = modeAt[y];
+        // a row whose eight lines are not all in one mode shows the mode most of them are in
+        const y0 = 51 + r * 8, n = { A: 0, B: 0, S: 0 };
+        for (let y = y0; y < y0 + 8; y++) n[modeAt[y]]++;
+        const m = Object.keys(n).sort((a, b) => n[b] - n[a])[0];
         const want = r === 23 ? 'B' : (r >= 3 && r <= 21 ? 'A' : null);
         const bar = m === 'B';
-        ctx.fillStyle = bar ? '#5a4a2a' : '#203a5a';
+        ctx.fillStyle = bar ? '#5a4a2a' : m === 'S' ? '#2a2a2a' : '#203a5a';
         ctx.fillRect(0, r * 8 * S, W * S, 8 * S - 1);
         if (bar) {
           ctx.strokeStyle = 'rgba(255,255,255,.35)'; ctx.lineWidth = 1;
           for (let x = -16; x < W * S; x += 12) { ctx.beginPath(); ctx.moveTo(x, r * 8 * S + 8 * S - 1); ctx.lineTo(x + 15, r * 8 * S); ctx.stroke(); }
         }
-        ctx.fillStyle = '#fff'; ctx.font = '600 12px "IBM Plex Mono", monospace'; ctx.textBaseline = 'middle';
-        const label = 'row ' + String(r).padStart(2, ' ') + '  ' + (bar ? 'B bar mode' : 'A playfield mode') +
-          (want && want !== m ? '   wrong for this row' : '') + (r === 23 ? '   (the power-up bar)' : '');
+        const wrong = want && want !== m;
+        if (wrong) { ctx.strokeStyle = '#ff5a4d'; ctx.lineWidth = 3; ctx.strokeRect(2, r * 8 * S + 2, W * S - 4, 8 * S - 5); }
+        ctx.fillStyle = '#fff'; ctx.font = (narrow ? '700 15px' : '600 12px') + ' "IBM Plex Mono", monospace'; ctx.textBaseline = 'middle';
+        const label = narrow
+          ? String(r).padStart(2, ' ') + ' ' + m + (wrong ? ' ✗ wrong' : '') + (r === 23 ? ' bar' : '')
+          : 'row ' + String(r).padStart(2, ' ') + '  ' + m + ' ' + NAME[m] + (wrong ? '   ✗ wrong for this row' : '') + (r === 23 ? '   (the power-up bar)' : '');
         ctx.fillText(label, 8, r * 8 * S + 4 * S);
       }
-      ctx.strokeStyle = '#ffd34d'; ctx.lineWidth = 2;
-      for (const [line, k] of sp.fire) {
+      for (const [line, k, src] of sp.fire) {
         if (line < 51 || line >= 251) continue;
         const y = (line - 51) * S;
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W * S, y); ctx.stroke();
-        ctx.fillStyle = '#ffd34d'; ctx.fillText('NMI ' + k + ' at line ' + line, W * S - 170, y + 9);
+        ctx.strokeStyle = src === 'NMI' ? '#ffd34d' : '#9ad0ff'; ctx.lineWidth = 2; ctx.setLineDash(src === 'NMI' ? [] : [6, 4]);
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W * S, y); ctx.stroke(); ctx.setLineDash([]);
+        if (!narrow) { ctx.fillStyle = src === 'NMI' ? '#ffd34d' : '#9ad0ff'; ctx.fillText(src + ' ' + k + ' at line ' + line, W * S - 190, y + 9); }
       }
       $('gr-frame-n').textContent = 'frame ' + frame;
       $('gr-split-out').textContent = (pal ? 'PAL, 312 lines of 63 cycles: ' : 'NTSC, 263 lines of 65 cycles: ') +
-        (sp.fire.length ? sp.fire.map(([l, k]) => k + ' at line ' + l).join(', ') : 'no interrupt this frame') + '.';
+        sp.fire.map(([l, k, src]) => src + ' ' + k + ' at line ' + l).join(', ') + '.';
       $('gr-ntsc').setAttribute('aria-pressed', pal ? 'false' : 'true'); $('gr-pal').setAttribute('aria-pressed', pal ? 'true' : 'false');
     };
     $('gr-ntsc').onclick = () => { pal = false; draw(); };
@@ -617,5 +644,31 @@ function puLaser(scr, colour, t, length, limit) {
       scenes.forEach((sc, i) => { if (tick % sc.rate === 0) { sc.step(sc); draw(sc, i); } });
     }, 1000 / 30);
   }).catch((e) => { const f = document.querySelector('.pu-figs'); if (f) f.insertAdjacentText('beforeend', 'Could not load the listing: ' + e.message); });
+})();
+</script>
+<script>
+// The Big Core with its walls shot away, from the listing: core_walls_draw ($4671) writes eight bytes
+// a stage of damage from core_wall_shapes ($463F): bytes 0-2 into $29F9 and $2A83, bytes 4-6 into
+// $29FC and $2A80 (rows 19 and 20 of shape $A7, rows 0 and 1 of shape $AA).
+(function () {
+  const box = document.getElementById('gr-core-walls'); if (!box || !window.C64) return;
+  C64.load('listing.json').then(({ ram }) => {
+    const P = C64.PAL, s = 2;
+    for (let hits = 0; hits < 5; hits++) {
+      const m = ram.slice(0x2000, 0x3800), w = (a, v) => { m[a - 0x2000] = v; };
+      for (let y = 0; y < 3; y++) {
+        const a = ram[0x463F + hits * 8 + y], b = ram[0x4643 + hits * 8 + y];
+        w(0x29F9 + y, a); w(0x2A83 + y, a); w(0x29FC + y, b); w(0x2A80 + y, b);
+      }
+      const f = document.createElement('figure'), cv = document.createElement('canvas'), ctx = C64.canvas(cv, 144 * s, 84 * s);
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+      for (let k = 0; k < 6; k++) {
+        const n = 0xA7 + k, d = m.subarray(n * 64 - 0x2000, n * 64 - 0x2000 + 63);
+        C64.drawSpriteMC(ctx, d, (k % 3) * 48 * s, Math.floor(k / 3) * 42 * s, s, P[6], P[12], P[1], 2, 2);
+      }
+      cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'The Big Core with ' + hits + ' walls shot away');
+      f.append(cv); f.insertAdjacentHTML('beforeend', '<figcaption>' + hits + (hits === 1 ? ' wall' : ' walls') + ' gone</figcaption>'); box.append(f);
+    }
+  }).catch((e) => { box.textContent = 'Could not load the listing: ' + e.message; });
 })();
 </script>

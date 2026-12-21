@@ -56,6 +56,9 @@ code{font-family:var(--fm);font-size:.82em;background:var(--chip);color:var(--ch
 .plate pre.gr-hex{font-family:var(--fm);font-size:12.5px;line-height:1.5;margin:0;white-space:pre;color:var(--ink);background:var(--surface-2);border-radius:6px;padding:14px}
 sup.fn{font-size:.7em;line-height:0}
 sup.fn a{text-decoration:none}
+.gr-split{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}.gr-split figure{margin:0}.gr-split figcaption{font-family:var(--fm,monospace);font-size:13px}.gr-cv{display:block;width:100%;height:auto;image-rendering:pixelated}
+@media (max-width:720px){.gr-split{grid-template-columns:1fr}}
+.gr-hatch{display:flex;flex-wrap:wrap;gap:8px}.gr-hatch figure{margin:0;text-align:center}.gr-hatch canvas{display:block;image-rendering:pixelated}.gr-hatch figcaption{font-family:var(--fm,monospace);font-size:12px}
 </style>
 <!-- tabs -->
 <header class="hero">
@@ -71,12 +74,7 @@ sup.fn a{text-decoration:none}
   <p>The routine that reads the keys on the title screen (<code>title_keys</code>) ends in an RTS at <code>$18D0</code> (<code>cheat_switch</code>). The code after it, <code>cheat_key</code>, is never reached. It begins with the second byte of an LDA #$FF, so the RTS sits exactly where the instruction's first byte, $A9, belongs.</p>
   <p>Put $A9 back and the cheat works. With four players chosen, holding left SHIFT on the title sets <code>cheat_mode</code> and puts a "C" at the top left of the screen. While the flag is set, the play loop skips its checks for a hit ship and a finished turn, so the Vic Viper flies through enemies unharmed. Q still gives up the game, and clears the flag as it does (<code>quit_key</code>).</p>
   <p>In the European release, Nemesis, the cheat works as it stands: SPACE pressed twice on the title, then a third time with left SHIFT held, puts up the "C".<sup class="fn"><a href="about.html#src-7" title="C64-Wiki, Nemesis (Konami)">7</a></sup> Three presses of SPACE step the title from one player to four, which is why this copy's dormant code wants four players. C64-Wiki also says that in Gradius the most important part of the routine was overwritten; the one byte at <code>$18D0</code> is that part.</p>
-  <div class="plate">
-    <table class="gr-tbl"><thead><tr><th>Evidence</th><th>What was seen</th></tr></thead><tbody>
-      <tr><td>Tried in VICE</td><td>With $A9 written at <code>$18D0</code>, four players chosen and left SHIFT held on the title, a "C" appeared, and in play the ship flew through enemies without losing a life.</td></tr>
-      <tr><td>As shipped</td><td>The RTS at <code>$18D0</code> returns before the key is read, and there is no other jump into <code>cheat_key</code>.</td></tr>
-    </tbody></table>
-  </div>
+  <p>Both halves were checked. As shipped, the RTS at <code>$18D0</code> returns before the key is read, and <code>cheat_key</code> has no other way in. With <code>$A9</code> written there in VICE, four players chosen and left SHIFT held on the title, the "C" appeared, and in play the ship flew through enemies without losing a life.</p>
 </section>
 
 <section id="music">
@@ -87,19 +85,20 @@ sup.fn a{text-decoration:none}
   <p>Patching the RTS into a JMP makes M switch <code>music_on</code>, and the only effect is that the sound effects go quiet, as the effects player gives way to the music (<code>play_effect</code>). The tune still has nothing to step it.</p>
   <p>A test loop at <code>$1BEC</code> shows how the tunes were tried out: it starts tune 1 and plays it for ever, one tick a frame, flashing the border black and white to show how long each tick takes.</p>
   <p id="sharp">Had the music played, it would have been slightly out of tune. When <code>tune_tick</code> sets a note's frequency, it adds the voice's register offset to the low byte at <code>$1B4D</code>. The offset is 0 for the first voice and 7 for the second, so every note of the second voice is 7 units too high: barely out of tune on high notes, where the frequency numbers are large, and clearly out on low ones.</p>
-  <div class="plate">
-    <table class="gr-tbl"><thead><tr><th>Evidence</th><th>What was seen</th></tr></thead><tbody>
-      <tr><td>Tried in VICE</td><td>With <code>$4C</code> (JMP) written at <code>$6AA6</code> in a saved moment of play, pressing M set <code>music_on</code> to 1, and the sound effects went quiet.</td></tr>
-      <tr><td>Still missing</td><td>There is no instruction anywhere in memory that calls <code>music_tick</code>, so even with the patch neither tune plays a note.</td></tr>
-      <tr><td>On this site</td><td>The player on <a href="how-it-works.html#music">How it works</a> runs the game's own <code>tune_tick</code>, so both tunes, and the sharp second voice, can be heard there.</td></tr>
-    </tbody></table>
-  </div>
+  <p>That was tried in VICE: with <code>$4C</code> (JMP) written at <code>$6AA6</code> in a saved moment of play, pressing M set <code>music_on</code> to 1 and the sound effects went quiet. The tunes stayed silent all the same, because <code>music_tick</code> has no caller anywhere in memory.</p>
+  <div class="plate"><div id="gr-sid"></div>
+    <p class="cap">The two tunes, played by the game's own <code>tune_tick</code> running on the page over the listing's bytes, as on <a href="how-it-works.html#music">How it works</a>, the sharp second voice included.</p></div>
 </section>
 
 <section id="splits">
   <p class="fig">03 · Bug</p>
   <h2 class="t">Bug: on a European machine the screen splits wander</h2>
   <p>The game splits the screen with two interrupts a frame from CIA 2's timers (<code>start_split_timers</code> and <code>nmi_split</code>). Both timers count 17,095 cycles, one frame of an American (NTSC) C64. A European (PAL) frame is 19,656 cycles, so on a PAL machine each split comes 2,561 cycles earlier every frame and creeps up the screen. Where it lands in the playfield, the playfield is drawn in the power-up bar's mode and its characters turn to garbage. <a href="how-it-works.html#splits">The stepper on How it works</a> follows the splits frame by frame on both machines.</p>
+  <div class="plate">
+    <div class="gr-bar"><label>Frame <input type="range" class="gr-range" id="gr-pal-f" min="0" max="49" value="3" aria-label="PAL frame"></label><span id="gr-pal-n"></span></div>
+    <div class="gr-split"><figure><canvas id="gr-pal-ntsc" class="gr-cv"></canvas><figcaption>NTSC, as the game was timed</figcaption></figure><figure><canvas id="gr-pal-pal" class="gr-cv"></canvas><figcaption>PAL, the same frame</figcaption></figure></div>
+    <p class="cap">The first screenful of stage 1's scenery, rows 3 to 21, drawn line by line in the mode the video chip is in on each line, from the same timing as <a href="how-it-works.html#splits">How it works</a>. Lines in the bar's mode use extended colour: each character's top two bits pick its background from <code>$D021</code>-<code>$D024</code> and only its low six bits pick its shape, so the scenery turns into the wrong shapes on coloured blocks. The score rows and the bar itself are left out.</p>
+  </div>
 </section>
 
 
@@ -107,12 +106,16 @@ sup.fn a{text-decoration:none}
   <p class="fig">04 · Oddity</p>
   <h2 class="t">Oddity: a hatch scores only when it gets away</h2>
   <p>The enemy hatches on the floor and ceiling take eight hits (<code>hatch_hits</code>). The eighth starts the explosion and plays the explosion sound, but calls nothing that adds points. The 1000 points are in <code>move_hatch</code> instead, at <code>$6560</code>: they are given when a hatch scrolls off the left edge of the screen. So the player scores for letting a hatch go, and nothing for destroying it.</p>
+  <div class="plate"><div id="gr-hatch" class="gr-hatch"></div>
+    <p class="cap">The hatch on the floor as <code>move_hatch</code> draws it, shut (<code>$B3</code>) and opening (<code>$B4</code>-<code>$B6</code>), then its explosion after the eighth hit (<code>$B0</code>-<code>$B2</code>, red), each a double-size sprite. More on <a href="graphics.html#assembled">Graphics</a>.</p></div>
 </section>
 
 <section id="stage6">
   <p class="fig">05 · Oddity</p>
   <h2 class="t">Oddity: stage 6 points at a map it never draws</h2>
   <p>Every stage has an entry in the table of map starts (<code>map_starts</code>), and stage 6's points at stage 2's map at <code>$AD00</code>. But a stage's scenery comes on only when its event list runs event 16 (<code>start_tune2</code>), which calls <code>event_scenery</code>. Stage 6's list never runs it, so the map is never read and the stage is open space: spheres and tentacles over the stars, and then the Big Core. Its event 12, which ends the scroll, comes at position 312, earlier than on any other stage. <a href="levels.html#stage-6">Stage 6 on the Levels tab</a> shows it.</p>
+  <div class="plate"><img src="reference/stage6.png" alt="Stage 6: the Vic Viper among pink spheres and a tentacle of grey segments, with no scenery above or below" style="display:block;width:100%;max-width:576px;image-rendering:pixelated">
+    <p class="cap">Stage 6 in play: no ceiling and no floor, only the stars.</p></div>
 </section>
 
 <section id="pause">
@@ -169,8 +172,26 @@ $BBF0  43 4C 45 41 52 4D 4F 55 54 48 00 05 09 0D 12 AD  CLEARMOUTH······</
   <p>The loading screen credits the programming to Simon Pick, and C64-Wiki credits him with the programming and graphics, so "SIM. P." in the BASIC line is most likely him.<sup class="fn"><a href="about.html#src-7" title="C64-Wiki, Nemesis (Konami)">7</a></sup> The 87 beside it fits the European release's year.</p>
 </section>
 
+<section id="shield-tilt">
+  <p class="fig">10 · Quirk</p>
+  <h2 class="t">The shield vanishes when the ship tilts</h2>
+  <p>The ? box gives the Vic Viper a <a href="how-it-works.html#powerups">shield</a>, two pods at its nose, drawn as shape <code>$82</code>. <code>shield_shape</code> swaps that shape in only when the ship is drawn level, shape <code>$80</code>. While the ship climbs or dives it is drawn tilted, shapes <code>$84</code>-<code>$87</code> (<code>ship_shape</code>), and the pods disappear. The shield still holds: only the picture of it goes. Shape <code>$83</code> holds the same bytes as <code>$82</code>.</p>
+</section>
+
+<section id="no-flame">
+  <p class="fig">11 · Quirk</p>
+  <h2 class="t">With two Options the flame goes out</h2>
+  <p>The Options and the exhaust flame share one sprite, slot 7 (<code>draw_options</code>). On even frames it shows the first Option. On odd frames it shows the second Option, or, when there is no second, the flame behind the ship. So once MULTI has given two Options, the flame never shows again. Even without them it is shy: it shows only on a frame the ship moved right, and never at the lowest speed.</p>
+</section>
+
+<section id="shift">
+  <p class="fig">12 · Quirk</p>
+  <h2 class="t">The power-up button is on the keyboard</h2>
+  <p>The arcade game has a button of its own for taking the lit power-up. The C64 has one fire button on its joystick, so the game takes power-ups with right SHIFT (<code>take_powerup</code>), whose only caller is the keyboard reader, <code>read_keys</code>. A player on the joystick has to keep a hand near the keyboard to power up at all.</p>
+</section>
+
 <section id="option-shots">
-  <p class="fig">09 · Quirk</p>
+  <p class="fig">13 · Quirk</p>
   <h2 class="t">The Options shoot from one step ahead of where they are drawn</h2>
   <p>The ship keeps a trail of the places it has been, and each <a href="how-it-works.html#powerups">Option</a> follows it. <code>draw_options</code> draws the two Options 8 and 15 places back along the trail, but <code>fire_shot</code> fires their shots from 7 and 14 places back. So each Option's shots leave from the place it will be drawn at one move later.</p>
 </section>
@@ -178,3 +199,225 @@ $BBF0  43 4C 45 41 52 4D 4F 55 54 48 00 05 09 0D 12 AD  CLEARMOUTH······</
 </main>
 
 <footer style="margin:16px 0 0;padding:22px var(--gx) 0;border-top:1px solid #e0ded8;font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace;font-size:12px;color:#80838a"><a href="https://github.com/gamesexplained/gamesexplained" style="color:#1f5fa8;text-decoration:none">GitHub</a> · <a href="https://discord.gg/3V9GWyRDWV" style="color:#1f5fa8;text-decoration:none">Discord</a><br>© Games Explained contributors. Write-ups, facts and symbol maps are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/" style="color:#1f5fa8;text-decoration:none">CC BY-SA 4.0</a>; code under <a href="https://opensource.org/licenses/MIT" style="color:#1f5fa8;text-decoration:none">MIT</a></footer>
+<script src="../../lib/c64.js"></script>
+<script src="../../lib/sid.js"></script>
+<script src="../../lib/cpu6502.js"></script>
+<script>
+/* gr-music */
+// createDriver for C64Sid: runs the game's own tune player and effects player, their code and
+// tables taken from the listing over GR_DRIVER_RANGES, on the kit's 6502 (C64Cpu, from
+// ../../lib/cpu6502.js, which sid.js passes to createDriver).
+// A tune button starts as the game's events start a tune: set_tune ($1C5B) with A = 1 or 2, which
+// clears the SID, sets the volume to 15 and points both voices at the tune. Each frame then runs
+// tune_tick ($1AB5), the routine music_tick ($6AA9) would call once a frame if anything called it.
+// An effect button runs play_effect ($9B71) with the effect's number, as the game does, and each
+// frame effects_tick ($9BE1), which the play frame calls at $08F0; it stops when every voice's
+// time (voice_time, $9C2F) has run out.
+// tune_tick reads a SID register back ($1B61, LDA $D404,Y): the chip answers that with the data
+// bus, which holds the last value written to any of its registers, so io.read returns that.
+const GR_DRIVER_RANGES = [[0x19D2, 0x1FF9], [0x9B04, 0x9C32]];
+const GR_TUNES = [{ name: 'Tune 1 (stage start)', a: 1 }, { name: 'Tune 2 (scenery starts)', a: 2 }];
+const GR_EFFECTS = [
+  { name: '0 · Capsule collected', e: 0 }, { name: '1 · Power-up taken', e: 1 },
+  { name: '2 · Rusher or last boss hit', e: 2 }, { name: '3 · Shot fired', e: 3 },
+  { name: '4 · Enemy destroyed', e: 4 }, { name: '5 · Ship or big enemy hit', e: 5 },
+  { name: '6 · Rock thrown', e: 6 }, { name: '7 · Shot strikes scenery', e: 7 },
+  { name: '8 · Extra life', e: 8 },
+];
+function createDriver(D, C64Cpu) {
+  const base = new Uint8Array(0x10000);
+  for (const [ad, bytes] of D.mem) base.set(bytes, ad);
+  const sid = new Uint8Array(25);
+  let m, cpu, c, writes = [], over = false, bus = 0;
+  const io = {
+    read(ad) { if (ad >= 0xD400 && ad < 0xD419) return bus; throw new Error('read $' + ad.toString(16)); },
+    write(ad, val) {
+      if (ad >= 0xD400 && ad < 0xD420) { const r = ad - 0xD400; bus = val; if (r < 25) { sid[r] = val; writes.push(r, val); } return; }
+      if (ad >= 0xD420 && ad < 0xD800) { const r = (ad - 0xD400) & 31; bus = val; if (r < 25) { sid[r] = val; writes.push(r, val); } return; }
+      throw new Error('write $' + ad.toString(16));
+    },
+  };
+  const run = (ad, regs) => cpu.call(ad, regs || {}, { maxSteps: 200000 });
+  return {
+    sid,
+    get writes() { return writes; },
+    init(t) {
+      c = D.list[t];
+      m = base.slice(); cpu = new C64Cpu.CPU(m, { port: 0x35, io });
+      sid.fill(0); over = false; writes = []; bus = 0;
+      if (c.a !== undefined) run(0x1C5B, { a: c.a });          // set_tune
+      else run(0x9B71, { a: c.e });                              // play_effect
+    },
+    stop() { over = true; writes = []; },
+    play() {
+      writes = [];
+      if (over) return;
+      if (c.a !== undefined) run(0x1AB5);                        // tune_tick
+      else {
+        run(0x9BE1);                                             // effects_tick
+        if (!m[0x9C2F] && !m[0x9C30] && !m[0x9C31]) over = true;
+      }
+    },
+    playing() { return !over; },
+    voice(v) {
+      if (!m || c.a === undefined || v > 1) return {};
+      return { data: '$' + (m[0x1AA4 + v] | m[0x1AA8 + v] << 8).toString(16).toUpperCase(), left: m[0x1AA0 + v] };
+    },
+  };
+}
+// end of gr-music
+</script>
+<script>
+/* gr-map */
+// The stages' scenery, read from the listing as the game reads it.
+// grStage(ram, s): stage s (0-7)'s tables, as load_stage_charset ($78F6), load_stage_block
+// ($7964), load_stage_colours ($799F), stage_setup ($5FFB) and event_scenery ($50C4) find them:
+// the upper character set (stage_charset_lo/hi, $78E6/$78EE), the event list (stage_block_lo/hi,
+// $7954/$795C), the 25 row colours (stage_colours_lo/hi, $798F/$7997), the two shared multicolours
+// (stage_colour1, $5FB9, and stage_colour2, $5FC1), the map's start (map_starts, $50B4/$50BC) and
+// whether the stage draws it from the bottom up (stage 4, map_column_up).
+// grEvents(ram, ev): the event list as run_events ($7307) reads it once it is at $8000: 115 events,
+// each a position (low byte at +$000, high at +$073), a type (+$0EC) and a parameter (+$15F).
+// grScenery(ram, s): the columns of map the stage scrolls through: from the position of event 16
+// (start_tune2, which turns the scenery on through event_scenery) to the next event 12
+// (event_attack, which sets boss_mode and stops the scroll), or null when no event turns it on.
+// grColumn(ram, p, up): one column as map_column ($4EA9) or map_column_up ($54DF) draws it from
+// map byte p: 19 character codes for rows 3 to 21, top to bottom, and the bytes it read. A byte of
+// $7F or more is a character for the next row; a smaller one is that many rows of spaces ($20).
+function grStage(ram, s) {
+  const w = (lo, hi) => ram[lo + s] | ram[hi + s] << 8;
+  return {
+    charset: w(0x78E6, 0x78EE), events: w(0x7954, 0x795C), colours: w(0x798F, 0x7997),
+    map: w(0x50B4, 0x50BC), mc1: ram[0x5FB9 + s] & 15, mc2: ram[0x5FC1 + s] & 15, up: s === 3,
+  };
+}
+function grEvents(ram, ev) {
+  const out = [];
+  for (let i = 0; i < 0x73; i++)
+    out.push({ i, pos: ram[ev + i] | ram[ev + 0x73 + i] << 8, type: ram[ev + 0xEC + i], param: ram[ev + 0x15F + i] });
+  return out;
+}
+function grScenery(ram, s) {
+  const E = grEvents(ram, grStage(ram, s).events);
+  const on = E.find((e) => e.type === 16);
+  if (!on) return null;
+  const off = E.find((e) => e.type === 12 && e.pos > on.pos);
+  return { from: on.pos, to: off ? off.pos : on.pos, columns: off ? off.pos - on.pos : 0 };
+}
+function grColumn(ram, p, up) {
+  const rows = [];
+  let n = 0;
+  while (rows.length < 19) {
+    const b = ram[p + n++];
+    if (b >= 0x7F) rows.push(b);
+    else for (let k = 0; k < b; k++) rows.push(0x20);
+  }
+  if (rows.length > 19) throw new Error('map column overruns at $' + p.toString(16));
+  return { rows: up ? rows.reverse() : rows, read: n };
+}
+// end of gr-map
+</script>
+<script>
+/* gr-splits */
+// Which mode the video chip is in on each raster line of a frame. Two things set it.
+// The raster interrupt chain (irq_chain): irq_top at line 40 turns extended colour off, phase 1
+// (irq_phase1, line 71) turns multicolour on for the playfield, and irq_bar (line 224) turns
+// extended colour on and multicolour off for the power-up bar. Each handler waits a few dozen
+// cycles before its write, so the writes land about a line later: 41, 72 and 225. These follow
+// the raster, so they land at the same lines on any machine.
+// The two NMIs (nmi_split): start_split_timers ($FD50) starts CIA 2's timer A at raster line 70
+// and timer B at line 230 with the same latch, $42C6, and a CIA timer whose latch holds n runs out
+// every n + 1 cycles: every 17,095 cycles. Their writes were recorded about 12 lines after the
+// start (lines 82 and 242): A writes the playfield's mode, B the bar's. On NTSC (263 lines of 65
+// cycles, 17,095 cycles) they land at 82 and 242 every frame, after the raster writes have already
+// set the same modes, so they change nothing. On PAL they drift.
+// grSplits(lines, perLine, frame) gives that frame's writes, [line, mode, source] in order, with mode
+// 'S' (standard text: extended colour and multicolour both off), 'A' (playfield) or 'B' (bar), and
+// the mode in force at the frame's start.
+const GR_PERIOD = 0x42C6 + 1;
+function grSplits(lines, perLine, frame) {
+  const len = lines * perLine, start = frame * len, end = start + len;
+  const ev = [];
+  for (const [l0, kind] of [[82, 'A'], [242, 'B']])                     // the NMIs, from the first frame
+    for (let t = l0 * perLine; t < end; t += GR_PERIOD) if (t >= start - len) ev.push([t, kind, 'NMI']);
+  for (let f = Math.max(0, frame - 1); f <= frame; f++)                   // the raster interrupts
+    for (const [l, k] of [[41, 'top'], [72, 'A'], [225, 'B']]) ev.push([f * len + l * perLine, k, 'IRQ']);
+  ev.sort((a, b) => a[0] - b[0]);
+  let ecm = true, mc = false;                                             // after irq_bar
+  const mode = () => (ecm ? 'B' : mc ? 'A' : 'S'), fire = [];
+  let first = null;
+  for (const [t, k, src] of ev) {
+    if (t >= start && first === null) first = mode();
+    if (k === 'top') ecm = false; else if (k === 'A') { ecm = false; mc = true; } else { ecm = true; mc = false; }
+    if (t >= start && t < end) fire.push([Math.floor((t - start) / perLine), mode(), src]);
+  }
+  return { fire, first: first === null ? mode() : first };
+}
+// end of gr-splits
+</script>
+<script>
+// The two unused tunes, and stage 1 on PAL and NTSC.
+(function () {
+  const $ = (id) => document.getElementById(id);
+  if (typeof C64 === 'undefined') return;
+  const P = C64.PAL;
+  C64.load('listing.json').then(({ ram }) => {
+    if (typeof C64Sid !== 'undefined' && typeof C64Cpu !== 'undefined') {
+      const mem = GR_DRIVER_RANGES.map(([a, b]) => [a, Array.from(ram.slice(a, b + 1))]);
+      const rows = [{ k: 'Reading at', f: (v) => v.data || '' }, { k: 'Steps left', f: (v) => v.left === undefined ? '' : String(v.left) }];
+      C64Sid.mount($('gr-sid'), { driver: createDriver, data: { mem, list: GR_TUNES }, tunes: GR_TUNES.map((t) => t.name), rows, ntsc: true });
+    } else $('gr-sid').textContent = 'The player needs the site\'s sid.js and cpu6502.js.';
+    // stage 1's first 40 columns, rows 3-21, with its character set and colours
+    const st = grStage(ram, 0), sc = grScenery(ram, 0);
+    const cs = new Uint8Array(0x800); cs.set(ram.subarray(0x3800, 0x3C00), 0); cs.set(ram.subarray(st.charset, st.charset + 0x400), 0x400);
+    const grid = []; let ptr = st.map;
+    for (let c = 0; c < 40; c++) { const col = grColumn(ram, ptr, st.up); grid.push(col.rows); ptr += col.read; }
+    const bg = [0, st.mc1, st.mc2, ram[0x6098] & 15];                    // $D021-$D024: black, the stage's two, and 7 (the LDA at $6097)
+    const S = 1;
+    function paint(cv, lines, per, frame) {
+      const sp = grSplits(lines, per, frame), at = [];
+      let mode = sp.first, i = 0;
+      for (let line = 0; line < lines; line++) { while (i < sp.fire.length && sp.fire[i][0] <= line) mode = sp.fire[i++][1]; at[line] = mode; }
+      const ctx = C64.canvas(cv, 320 * S, 152 * S), img = ctx.createImageData(320, 152);
+      const put = (x, y, c) => { const k = (y * 320 + x) * 4, h = P[c & 15]; img.data[k] = parseInt(h.slice(1, 3), 16); img.data[k + 1] = parseInt(h.slice(3, 5), 16); img.data[k + 2] = parseInt(h.slice(5, 7), 16); img.data[k + 3] = 255; };
+      for (let r = 0; r < 19; r++) {
+        const colour = ram[st.colours + 3 + r] & 15;
+        for (let y = 0; y < 8; y++) {
+          const m = at[51 + (r + 3) * 8 + y];
+          for (let c = 0; c < 40; c++) {
+            const code = grid[c][r], X = c * 8, Y = r * 8 + y;
+            if (m === 'B') {                                              // extended colour: shape code & 63, background by the top two bits
+              const bits = cs[(code & 63) * 8 + y];
+              for (let x = 0; x < 8; x++) put(X + x, Y, bits & (0x80 >> x) ? colour : bg[code >> 6]);
+            } else {
+              const bits = cs[code * 8 + y];
+              if (m === 'A' && (colour & 8)) {
+                for (let x = 0; x < 8; x += 2) { const v = (bits >> (6 - x)) & 3, cc = [0, st.mc1, st.mc2, colour & 7][v]; put(X + x, Y, cc); put(X + x + 1, Y, cc); }
+              } else for (let x = 0; x < 8; x++) put(X + x, Y, bits & (0x80 >> x) ? colour : 0);
+            }
+          }
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      return sp;
+    }
+    const draw = () => {
+      const f = +$('gr-pal-f').value;
+      paint($('gr-pal-ntsc'), 263, 65, f);
+      const sp = paint($('gr-pal-pal'), 312, 63, f);
+      $('gr-pal-n').textContent = ' frame ' + f + ' · PAL: ' + sp.fire.filter((e) => e[2] === 'NMI').map(([l, k]) => 'timer ' + k + ' at line ' + l).join(', ');
+    };
+    $('gr-pal-f').oninput = draw;
+    draw();
+    // the hatch: shut, opening, exploding
+    const hb = $('gr-hatch');
+    if (hb) for (const [n, col] of [[0xB3, 6], [0xB4, 6], [0xB5, 6], [0xB6, 6], [0xB0, 2], [0xB1, 2], [0xB2, 2]]) {
+      const f = document.createElement('figure'), cv = document.createElement('canvas'), ctx = C64.canvas(cv, 96, 84);
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, 96, 84);
+      C64.drawSpriteMC(ctx, ram.subarray(n * 64, n * 64 + 63), 0, 0, 2, P[col], P[12], P[1], 2, 2);
+      cv.setAttribute('role', 'img'); cv.setAttribute('aria-label', 'Hatch shape ' + C64.hex(n, 2));
+      f.append(cv); f.insertAdjacentHTML('beforeend', '<figcaption>' + C64.hex(n, 2) + '</figcaption>'); hb.append(f);
+    }
+  }).catch((e) => { if ($('gr-sid')) $('gr-sid').textContent = 'Could not load the listing: ' + e.message; });
+})();
+</script>

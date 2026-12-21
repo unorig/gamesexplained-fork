@@ -82,8 +82,18 @@ sup.fn a{text-decoration:none}
   <p>Most of the moving things are sprites, but not all. The fliers in formation, the rushers, the shots, the lasers, the missiles, the capsules and the explosions are characters, drawn into the screen and moved a cell at a time. Only eight sprites can be on a line, so the game saves them for the ship, its Options and the larger enemies.</p>
 </section>
 
+<section id="assembled">
+  <p class="fig">02 · Put together</p>
+  <h2 class="t">The big enemies, assembled</h2>
+  <p class="lede">Three enemies need more than one shape. The game builds two of them from several sprites side by side, and gives the third a set of shapes for the floor and another for the ceiling. Here they are put together the way it does.</p>
+  <div class="plate">
+    <div id="gr-asm" class="gr-groups"></div>
+    <p class="cap">The Big Core: shapes <code>$A7</code>-<code>$AC</code> in sprite slots 1 to 6, each double size, placed by <code>core_setup</code> from <code>core_part_x</code> and <code>core_part_y</code> three across and two down, 48 pixels and 42 lines apart, in blue (colour 6). The last boss: shapes <code>$BC</code>-<code>$BF</code>, a square of four double-size sprites in brown (colour 9), as they stand once <a href="#brain">grow_brain</a> has drawn them in. The hatch: one double-size sprite, blue, shut as <code>$B3</code> for its first 34 moves, then opening through <code>$B4</code>-<code>$B6</code> and staying open (<code>move_hatch</code>, <code>spawn_hatch_sprite</code>); a hatch on the ceiling uses the shapes four further on, <code>$B7</code>-<code>$BA</code>.</p>
+  </div>
+</section>
+
 <section id="characters">
-  <p class="fig">02 · Drawn as characters</p>
+  <p class="fig">03 · Drawn as characters</p>
   <h2 class="t">Fliers, capsules, shots and explosions</h2>
   <p class="lede">Much of what moves is not a sprite at all, but characters written into the screen and moved a whole cell at a time.</p>
   <div class="plate">
@@ -94,7 +104,7 @@ sup.fn a{text-decoration:none}
 </section>
 
 <section id="brain">
-  <p class="fig">03 · The last boss</p>
+  <p class="fig">04 · The last boss</p>
   <h2 class="t">A boss drawn one dot at a time</h2>
   <p class="lede">The last boss's four shapes are emptied as the fight starts and drawn in again from a picture stored elsewhere, 25 dots a frame.</p>
   <div class="plate">
@@ -155,11 +165,19 @@ function grBrain(pic, frames) {
       spr_flame: [6, 0, [4, 14], 'any, at speed (draw_options)'], spr_swooper: [6, 0, [2], '3'], spr_carrier: [6, 1, [], '3'],
       spr_dart: [9, 0, [], '4'], spr_sphere: [11, 1, [2], '6'], spr_fragment: [6, 0, [], '5'],
     };
+    const PLAIN = {
+      spr_ship: 'The Vic Viper', spr_options: 'The Options', spr_walker_ceiling: 'Walker on the ceiling', spr_homers: 'Homing enemy',
+      spr_wavers: 'Wave enemy', spr_bullet: 'Bullet', spr_crawler: 'Crawler', spr_walker: 'Walker', spr_hopper: 'Hopper',
+      spr_hatch: 'Enemy hatch, shut', spr_ring: 'Ring bullet', spr_core: 'The Big Core, in six parts', spr_vrock: 'Volcano rock',
+      spr_hatch_boom: 'Hatch exploding', spr_hatch_open: 'Hatch opening', spr_cross: 'Cross bullet', spr_brain: 'The last boss, in four parts',
+      spr_ball: 'Aimed ball', spr_flame: 'Exhaust flame', spr_swooper: 'Swooping flier', spr_carrier: 'Carrier', spr_dart: 'Dart',
+      spr_sphere: 'Pink sphere', spr_fragment: 'Block fragment',
+    };
     const NAMES = ['black', 'white', 'red', 'cyan', 'purple', 'green', 'blue', 'yellow', 'orange', 'brown', 'pink', 'dark grey', 'grey', 'light green', 'light blue', 'light grey'];
     const fig = (g, i) => {
       const p = PLAY[g.name], range = hex(g.a >> 6, 2) + (g.shapes.length > 1 ? '-' + hex((g.end >> 6) - 1, 2) : '');
       const seen = p ? '<br><i>In play: ' + NAMES[p[0]] + (p[2].length ? ', also ' + p[2].map((c) => NAMES[c]).join(', ') : '') + (p[1] ? '; double size' : '') + '. Stages: ' + p[3] + '.</i>' : '';
-      return '<figure class="gr-fig"><canvas id="gr-g' + i + '"></canvas><figcaption><b>' + g.name + '</b> · ' + range + '<br>' + g.c.replace(/</g, '&lt;') + seen + '</figcaption></figure>';
+      return '<figure class="gr-fig"><canvas id="gr-g' + i + '"></canvas><figcaption><b>' + (PLAIN[g.name] || 'Unused shape') + '</b><br><code>' + g.name + '</code> · ' + range + '<br>' + g.c.replace(/</g, '&lt;') + seen + '</figcaption></figure>';
     };
     $('gr-groups').innerHTML = labs.map((g, i) => PLAY[g.name] ? fig(g, i) : '').join('');
     $('gr-unused').innerHTML = labs.map((g, i) => PLAY[g.name] ? '' : fig(g, i)).join('');
@@ -229,6 +247,32 @@ function grBrain(pic, frames) {
     };
     range.oninput = drawBrain;
     drawBrain();
+    // the assembled enemies
+    {
+      const whole = grBrain(pic, 82).shapes, s = 2;
+      const SH = (n) => ram.subarray(n * 64, n * 64 + 63);
+      const ASM = [
+        { name: 'The Big Core', w: 144, h: 84, parts: [0, 1, 2, 3, 4, 5].map((k) => ({ d: SH(0xA7 + k), x: (k % 3) * 48, y: Math.floor(k / 3) * 42, mc: true, col: 6 })) },
+        { name: 'The last boss', w: 96, h: 84, parts: [0, 1, 2, 3].map((q) => ({ d: whole.subarray(q * 64, q * 64 + 63), x: (q & 1) * 48, y: (q >> 1) * 42, mc: false, col: 9 })) },
+        { name: 'The hatch on the floor', w: 48, h: 42, anim: [0xB3, 0xB4, 0xB5, 0xB6], col: 6 },
+        { name: 'The hatch on the ceiling', w: 48, h: 42, anim: [0xB7, 0xB8, 0xB9, 0xBA], col: 6 },
+      ];
+      $('gr-asm').innerHTML = ASM.map((a, i) => '<figure class="gr-fig"><canvas id="gr-a' + i + '"></canvas><figcaption><b>' + a.name + '</b></figcaption></figure>').join('');
+      const drawAsm = () => ASM.forEach((a, i) => {
+        const cv = $('gr-a' + i), ctx = C64.canvas(cv, a.w * s, a.h * s);
+        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, cv.width, cv.height);
+        if (a.parts) for (const p of a.parts) {
+          if (p.mc) C64.drawSpriteMC(ctx, p.d, p.x * s, p.y * s, s, P[p.col], P[12], P[1], 2, 2);
+          else C64.drawSprite(ctx, p.d, p.x * s, p.y * s, s, P[p.col], 2, 2);
+        } else {
+          const n = a.anim[anim ? Math.floor(tick / 16) % a.anim.length : a.anim.length - 1];
+          C64.drawSpriteMC(ctx, SH(n), 0, 0, s, P[a.col], P[12], P[1], 2, 2);
+          ctx.fillStyle = '#ffd34d'; ctx.font = '600 11px "IBM Plex Mono", monospace'; ctx.fillText(hex(n, 2), 3, 12);
+        }
+      });
+      drawAsm();
+      setInterval(() => { if (anim && tick % 16 === 0) drawAsm(); }, 1000 / 60);
+    }
   }).catch((e) => { $('gr-groups').textContent = 'Could not load the listing: ' + e.message; });
 })();
 </script>

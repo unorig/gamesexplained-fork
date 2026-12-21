@@ -18098,7 +18098,7 @@
   {
    "address": 21431,
    "type": "line",
-   "text": "The Vic Viper's last 16 positions, X low byte. The options follow seven and fourteen steps behind."
+   "text": "The Vic Viper's last 16 positions, X low byte. The Options are drawn eight and fifteen steps behind (draw_options) and fire from seven and fourteen (fire_shot)."
   },
   {
    "address": 21447,
@@ -19498,7 +19498,7 @@
   {
    "address": 28542,
    "type": "line",
-   "text": "Shares sprite slot 7 between the Options (the glowing pods that follow the Vic Viper along its trail) and the exhaust: on even frames the first Option, eight steps back along the ship's trail; on odd frames the second, fourteen steps back, or when there is none and the ship is moving right, a flame behind it whose length grows with speed."
+   "text": "Shares sprite slot 7 between the Options (the glowing pods that follow the Vic Viper along its trail) and the exhaust: on even frames the first Option, eight steps back along the ship's trail; on odd frames the second, fifteen steps back, or when there is none and the ship is moving right, a flame behind it whose length grows with speed."
   },
   {
    "address": 28717,
