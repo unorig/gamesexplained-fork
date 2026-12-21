@@ -45,3 +45,13 @@ listing has not been audited (`kit/CHECKING.md`).
 - Whether the American release's music was cut on purpose.
 - What "NEM" in the file name OBJNEMMAIN3 stands for, and whether "STU" on
   the loading screen is Stu Jackson.
+
+From the reader review of 21 December 2026 (left for a later pass):
+
+- How it works 04 "The screen splits": the NTSC view at frame 0 marks rows 3 and 23 (the power-up bar) "wrong for this row", while the text says the timing fits NTSC exactly. Check the line-to-row mapping in the widget against `irq_bar` and the live capture.
+- How it works 04 and Discoveries 03: show the PAL bug as a player sees it (stage 1's screen with the rows in bar mode), and make the row labels readable on a phone.
+- Discoveries: pictures for the cheat, the hatch and stage 6, and Play buttons for the two unused tunes; fold the "Tried in VICE" evidence rows into the prose or facts.md.
+- Graphics 01: assemble multi-part figures (Big Core from its six parts, the brain, the hatch floor and ceiling) and give cards plain names before the code labels.
+- How it works 03: a strip of the Big Core with walls gone, and how long its time-out runs.
+- Discoveries: the shield pods vanishing on tilt, the missing flame with two Options, and power-ups only on right SHIFT (TODO items above already propose some).
+- Overview 01: "three lives" and the red enemy / sixth flier capsule rule are not in facts.md; trace them or cite.

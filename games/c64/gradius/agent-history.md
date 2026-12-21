@@ -36,3 +36,7 @@ agent's benefit. This is the only file that narrates; `facts.md` and
   drawn whole), Graphics (every sprite shape, the last boss drawn dot by
   dot) and Discoveries. Tests beside the pages: `test_map.js`,
   `test_music.js` and `test_brain.js`.
+
+## Reader review, 21 December 2026
+
+A reader that wrote none of the pages (kit step 75-review, Opus 5.5) reported ten points. Fixed: the Overview's process notes on Simon Pick and the unopened review (the loading screen credits Pick, so there is a second source); the Levels heading counts six maps, not seven; the ending's bands are colour, as the listing says; a Discoveries section on the Options firing from one trail place ahead of where they are drawn (facts.md). Widget and picture work, and a possible row-mapping error in the screen-splits widget, are in TODO.md.
