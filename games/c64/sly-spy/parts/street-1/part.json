@@ -37,5 +37,12 @@
     "extra": [],
     "include": []
   },
-  "io": []
+  "io": [],
+  "names": [
+    [
+      "$0002",
+      "$02FF",
+      "zero page and $0200-$02FF: the street engine's variables, which the loader beneath does not use"
+    ]
+  ]
 }

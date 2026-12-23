@@ -540,6 +540,300 @@
  ],
  "symbols": [
   {
+   "address": 16,
+   "name": "score",
+   "type": "ZeroPageField",
+   "kind": "user"
+  },
+  {
+   "address": 20,
+   "name": "bullets",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 23,
+   "name": "time_lo",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 24,
+   "name": "time_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 25,
+   "name": "energy",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 26,
+   "name": "gun_parts",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 27,
+   "name": "credits",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 28,
+   "name": "sound_mode",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 39,
+   "name": "irq_split_on",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 41,
+   "name": "irq_split",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 42,
+   "name": "scroll_y_fine",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 43,
+   "name": "scroll_x_fine",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 44,
+   "name": "rnd_state",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 50,
+   "name": "scroll_dir",
+   "type": "ZeroPageField",
+   "kind": "user"
+  },
+  {
+   "address": 70,
+   "name": "frame_count",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 72,
+   "name": "controls",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 73,
+   "name": "sly_died",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 74,
+   "name": "sly_dead",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 76,
+   "name": "map_pos",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 77,
+   "name": "map_y",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 81,
+   "name": "scroll_step",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 82,
+   "name": "scroll_step_y",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 100,
+   "name": "sly_frame_top",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 101,
+   "name": "sly_frame_bottom",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 102,
+   "name": "spr_y",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 126,
+   "name": "spr_x",
+   "type": "ZeroPageField",
+   "kind": "user"
+  },
+  {
+   "address": 150,
+   "name": "spr_xhi",
+   "type": "ZeroPageField",
+   "kind": "user"
+  },
+  {
+   "address": 174,
+   "name": "spr_ptr",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 198,
+   "name": "spr_col",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 512,
+   "name": "screen_select",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 517,
+   "name": "hit_box",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 550,
+   "name": "fire_delay",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 558,
+   "name": "weapon",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 583,
+   "name": "dog_dir",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 585,
+   "name": "dog_x",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 589,
+   "name": "dog_y",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 591,
+   "name": "dog_fall",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 604,
+   "name": "flyer_y",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 606,
+   "name": "flyer_fall",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 612,
+   "name": "spawn_list_pos",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 614,
+   "name": "spawn_kind",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 619,
+   "name": "pickup_y",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 620,
+   "name": "pickup_type",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 621,
+   "name": "pickup_timer",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 623,
+   "name": "spawn_list_done",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 624,
+   "name": "mg_shots",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 627,
+   "name": "enemy_bar",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 633,
+   "name": "gun_timer",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 634,
+   "name": "sly_hit_timer",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
    "address": 2176,
    "name": "level_start",
    "type": "Jump",
@@ -4410,6 +4704,12 @@
    "kind": "user"
   },
   {
+   "address": 14136,
+   "name": "map_rows_30",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
    "address": 14192,
    "name": "colour_left",
    "type": "Subroutine",
@@ -5630,9 +5930,254 @@
  ],
  "comments": [
   {
+   "address": 16,
+   "type": "line",
+   "text": "The score, four digits one to a byte from $10 (hundreds) to $13 (hundred thousands); the panel adds two zeros. score_carry moves a carry out of the top digit into $14."
+  },
+  {
+   "address": 20,
+   "type": "line",
+   "text": "Sly's bullets, three digits one to a byte ($14 units, $15 tens, $16 hundreds), at most 999; at 0 he is left with his kick."
+  },
+  {
+   "address": 23,
+   "type": "line",
+   "text": "The units digit of the time left."
+  },
+  {
+   "address": 24,
+   "type": "line",
+   "text": "The tens digit of the time left."
+  },
+  {
+   "address": 25,
+   "type": "line",
+   "text": "Sly's energy, 0-12, shown as the LIFE bar."
+  },
+  {
+   "address": 26,
+   "type": "line",
+   "text": "Golden gun pieces collected, 0-5."
+  },
+  {
+   "address": 27,
+   "type": "line",
+   "text": "Credits left for continues."
+  },
+  {
+   "address": 28,
+   "type": "line",
+   "text": "0 for music, otherwise sound effects; F1 switches it."
+  },
+  {
+   "address": 39,
+   "type": "line",
+   "text": "0 while the raster interrupt runs only its top-of-frame handler, 1 once the split chain runs."
+  },
+  {
+   "address": 41,
+   "type": "line",
+   "text": "The index of the next split in the raster interrupt's chain."
+  },
+  {
+   "address": 42,
+   "type": "line",
+   "text": "The vertical fine scroll, 0-7, written to $D011 at the top of the frame."
+  },
+  {
+   "address": 43,
+   "type": "line",
+   "text": "The horizontal fine scroll, 0-7, written to $D016 at the top of the frame."
+  },
+  {
+   "address": 44,
+   "type": "line",
+   "text": "The random number generator's five bytes, $2C-$30; random returns the new $2C."
+  },
+  {
+   "address": 50,
+   "type": "line",
+   "text": "The direction of this frame's scroll: bit 0 sideways, bit 1 up or down."
+  },
+  {
+   "address": 70,
+   "type": "line",
+   "text": "Counts frames: wait_frame adds one each frame, and timers test its low bits."
+  },
+  {
+   "address": 72,
+   "type": "line",
+   "text": "The joystick bits: 0 up, 1 down, 2 left, 3 right, 4 fire."
+  },
+  {
+   "address": 73,
+   "type": "line",
+   "text": "Set when Sly's life is over (his fall has ended or the time ran out); play_level then takes a credit."
+  },
+  {
+   "address": 74,
+   "type": "line",
+   "text": "Set by lose_energy when the energy runs out."
+  },
+  {
+   "address": 76,
+   "type": "line",
+   "text": "The map column (in blocks) at the screen's left edge; spawn_enemies compares it with the spawn list."
+  },
+  {
+   "address": 77,
+   "type": "line",
+   "text": "The map row (in blocks) at the screen's top."
+  },
+  {
+   "address": 81,
+   "type": "line",
+   "text": "The pixels the screen scrolled sideways this frame."
+  },
+  {
+   "address": 82,
+   "type": "line",
+   "text": "The pixels the screen scrolled up or down this frame."
+  },
+  {
+   "address": 100,
+   "type": "line",
+   "text": "Sly's current top frame, copied in by sly_frames_copy."
+  },
+  {
+   "address": 101,
+   "type": "line",
+   "text": "Sly's current bottom frame."
+  },
+  {
+   "address": 102,
+   "type": "line",
+   "text": "The Y of each of the 24 sprites (0-7 on the play area, 8-23 the panel), copied to the shadow tables each frame."
+  },
+  {
+   "address": 126,
+   "type": "line",
+   "text": "The X of each sprite, low byte."
+  },
+  {
+   "address": 150,
+   "type": "line",
+   "text": "The X high bit of each sprite."
+  },
+  {
+   "address": 174,
+   "type": "line",
+   "text": "The frame of each sprite."
+  },
+  {
+   "address": 198,
+   "type": "line",
+   "text": "The colour of each sprite."
+  },
+  {
+   "address": 512,
+   "type": "line",
+   "text": "Which of the two screens ($4000 or $4400) is shown; the other is drawn."
+  },
+  {
+   "address": 517,
+   "type": "line",
+   "text": "The two boxes boxes_overlap tests, box A and box B, top, bottom and left and right edges with their high bytes, $0205-$0214."
+  },
+  {
+   "address": 550,
+   "type": "line",
+   "text": "Frames until Sly can fire again."
+  },
+  {
+   "address": 558,
+   "type": "line",
+   "text": "Sly's weapon: 0 kick, 1 pistol, 2 machine gun, 3 golden gun."
+  },
+  {
+   "address": 583,
+   "type": "line",
+   "text": "The direction each of the two dogs runs."
+  },
+  {
+   "address": 585,
+   "type": "line",
+   "text": "The X of each dog, low byte ($024B the high bit)."
+  },
+  {
+   "address": 589,
+   "type": "line",
+   "text": "The Y of each dog, 0 for no dog."
+  },
+  {
+   "address": 591,
+   "type": "line",
+   "text": "The fall step of each shot dog, 0 while it runs."
+  },
+  {
+   "address": 604,
+   "type": "line",
+   "text": "The Y of each of the two flyers, 0 for none."
+  },
+  {
+   "address": 606,
+   "type": "line",
+   "text": "The fall step of each shot flyer, 0 while it flies."
+  },
+  {
+   "address": 612,
+   "type": "line",
+   "text": "The offset of the next entry in the spawn list, two bytes."
+  },
+  {
+   "address": 614,
+   "type": "line",
+   "text": "The kind byte of the entry being spawned, which the spawn routines read for side and placing."
+  },
+  {
+   "address": 619,
+   "type": "line",
+   "text": "The Y of the pickup on the ground, 0 for none."
+  },
+  {
+   "address": 620,
+   "type": "line",
+   "text": "The pickup's type: 0 machine gun, 1-2 gun piece, 3 clock, 4 cola, 5-7 bullets."
+  },
+  {
+   "address": 621,
+   "type": "line",
+   "text": "Frames before the pickup disappears."
+  },
+  {
+   "address": 623,
+   "type": "line",
+   "text": "Set once the spawn list has ended; from then shot men drop nothing."
+  },
+  {
+   "address": 624,
+   "type": "line",
+   "text": "The machine gun's shots, two digits ($0270 units, $0271 tens), 99 when picked up; at 0 Sly goes back to the pistol."
+  },
+  {
+   "address": 627,
+   "type": "line",
+   "text": "The ENEMY bar: the final wave's or the boss's strength, 12 at the start."
+  },
+  {
+   "address": 633,
+   "type": "line",
+   "text": "The golden gun's time left, shown as a bar, one off every 64 frames."
+  },
+  {
+   "address": 634,
+   "type": "line",
+   "text": "Frames Sly flashes and cannot be hurt after a hit or a continue."
+  },
+  {
    "address": 2176,
    "type": "line",
-   "text": "Where the sequencer jumps once level 1's files are in. Banks the KERNAL and BASIC out, copies the interrupt vectors from level_vectors to $FFFA, stops both CIAs' timers and interrupts, turns on the raster interrupt at line 0 with no split chain (irq_split_on 0), clears sound (sound_stop), waits for the bottom of the frame and goes to level_main."
+   "text": "Where the sequencer jumps once this level's files are in. Banks the KERNAL and BASIC out, copies the interrupt vectors from level_vectors to $FFFA, stops both CIAs' timers and interrupts, turns on the raster interrupt at line 0 with no split chain (irq_split_on 0), stops the sound driver ($B0F8), waits for the bottom of the frame and goes to level_main."
   },
   {
    "address": 2276,
@@ -5842,7 +6387,7 @@
   {
    "address": 3600,
    "type": "line",
-   "text": "Sets VIC bank 1 ($4000-$7FFF), screen $4400 with characters at $4800, multicolour text, all eight sprites on and multicolour with colours 9 and 1, clears the screen, sets the character multicolours 6 and 14, seeds rnd_state from rnd_seed, sets the level up (level_init) and enters level_loop."
+   "text": "Sets VIC bank 1 ($4000-$7FFF), screen $4400 with characters at $4800, multicolour text, all eight sprites on and multicolour with colours 9 and 1, clears the screen, sets the character multicolours 6 and 14, seeds rnd_state from rnd_seed, clears the variables (clear_vars) and enters level_loop."
   },
   {
    "address": 3701,
@@ -5887,12 +6432,12 @@
   {
    "address": 3966,
    "type": "line",
-   "text": "Counts the spawns spawn_extra makes; every second one uses up one of spawn_extra_count."
+   "text": "Counts the spawns spawn_extra makes; every second one takes one off the ENEMY bar (enemy_bar)."
   },
   {
    "address": 3967,
    "type": "line",
-   "text": "Once the spawn list has ended (spawn_list_done), makes one more enemy while spawn_extra_count lasts: takes a free enemy slot (find_free_slot), picks kind 1-3 at random (1 when the random bits are 0), with bit 6 set, and calls that kind's spawn routine from spawn_routines."
+   "text": "Once the spawn list has ended (spawn_list_done), makes one more enemy while the ENEMY bar (enemy_bar) is above 0: takes a free enemy slot (find_free_slot), picks kind 1-3 at random (1 when the random bits are 0), with bit 6 set, and calls that kind's spawn routine from spawn_routines."
   },
   {
    "address": 4007,
@@ -5912,7 +6457,7 @@
   {
    "address": 4024,
    "type": "line",
-   "text": "Every eighth frame, reads the next pair of the level's spawn list (spawn_list, at offset spawn_list_pos): when the map position map_pos has reached the pair's first byte, takes a free slot and calls the spawn routine for the second byte (kind in bits 0-5, side in bit 6) from spawn_routines, and moves on two bytes. At the list's $FF it sets spawn_extra_count to 12 and spawn_list_done, and spawn_extra takes over."
+   "text": "Every eighth frame, reads the next pair of the level's spawn list (spawn_list, at offset spawn_list_pos): when the map position map_pos has reached the pair's first byte, takes a free slot and calls the spawn routine for the second byte (kind in bits 0-5, side in bit 6) from spawn_routines, and moves on two bytes. At the list's $FF it fills the ENEMY bar (enemy_bar) to 12 and spawn_list_done, and spawn_extra takes over."
   },
   {
    "address": 4103,
@@ -6112,7 +6657,7 @@
   {
    "address": 6414,
    "type": "line",
-   "text": "Moves the enemy bullet: two pixels a frame sideways, rising or falling by bullet_arc steps, and removed off either edge. On reaching the ground ($C2) kinds 0 and 1 turn into an explosion animation from bullet_explosions; kind 2 stops there."
+   "text": "Moves the enemy bullet: two pixels a frame sideways, rising or falling by bullet_arc steps, and removed off either edge. On reaching the ground ($C2) kinds 0 and 1 turn into an explosion animation from burst_times and burst_colours; kind 2 stops there."
   },
   {
    "address": 6658,
@@ -6382,7 +6927,7 @@
   {
    "address": 8669,
    "type": "line",
-   "text": "For each of the two walkers that is alive and not already dying (action 6): puts his body into hit_box as box B and tests it against box A. A shot man may drop a pickup (drop_pickup): always for type 3, otherwise when the random number is below $30, unless no_drops is set. He scores kill_scores by type (add_score), except a type-3 man while Sly holds a gun and the man carries no grenade; then he takes action 6 (falling), knocked the way the bullet flew. A barrel he carried becomes a rolling barrel in the enemy bullet."
+   "text": "For each of the two walkers that is alive and not already dying (action 6): puts his body into hit_box as box B and tests it against box A. A shot man may drop a pickup (drop_pickup): always for type 3, otherwise when the random number is below $30, unless spawn_list_done is set. He scores kill_scores by type (add_score), except a type-3 man while Sly holds a gun and the man carries no grenade; then he takes action 6 (falling), knocked the way the bullet flew. A barrel he carried becomes a rolling barrel in the enemy bullet."
   },
   {
    "address": 8864,
@@ -6427,7 +6972,7 @@
   {
    "address": 9547,
    "type": "line",
-   "text": "Tests Sly's body against the enemies, while he is not already flashing from a hit (hit_timer): the enemy bullet or barrel (2 energy), each dog, each flyer, each walker that is not dying, and the thrown grenades in bullet slots 3-5 (1 energy each). A touch knocks Sly back (sly_hit), away from the side it came from, and costs the energy (lose_energy)."
+   "text": "Tests Sly's body against the enemies, while he is not already flashing from a hit (sly_hit_timer): the enemy bullet or barrel (2 energy), each dog, each flyer, each walker that is not dying, and the thrown grenades in bullet slots 3-5 (1 energy each). A touch knocks Sly back (sly_hit), away from the side it came from, and costs the energy (lose_energy)."
   },
   {
    "address": 9947,
@@ -6955,6 +7500,11 @@
    "text": "The offset of each map row in a section 60 blocks wide (multiples of $3C), then map_rows_30 ($3738) for sections 30 blocks wide."
   },
   {
+   "address": 14136,
+   "type": "line",
+   "text": "The offset of each map row in a section 30 blocks wide (multiples of 30), read for street 1's map."
+  },
+  {
    "address": 14192,
    "type": "line",
    "text": "Shifts colour RAM one column left when the screens swap. Because every block is one colour and four characters wide, only one column in four can change, so it copies only those columns, starting from the fine scroll's position, then fills column 39 from column_colours."
@@ -6997,7 +7547,7 @@
   {
    "address": 14995,
    "type": "line",
-   "text": "Plays the level from its start: clears the variables, sets up time and bullets (level_setup) and Sly, puts the map at its start, then for each life clears the screen, swaps in the level's character set, draws the first screen (prefill_screen) and the panel (panel_init) and runs the frame loop (frame_update after each frame) until Sly dies. The level ends when the last spawn wave (no_drops) has been beaten, sprites 4-7 are empty and the time bonus has been added (twice each time digit, at the score's hundreds and thousands); then the loader loads the next stage ($0407)."
+   "text": "Plays the level from its start: clears the variables, sets up time and bullets (level_setup) and Sly, puts the map at its start, then for each life clears the screen, swaps in the level's character set, draws the first screen (prefill_screen) and the panel (panel_init) and runs the frame loop (frame_update after each frame) until Sly dies. The level ends when the spawn list has ended and its last wave has emptied the ENEMY bar (spawn_list_done, enemy_bar), sprites 4-7 are empty and the time bonus has been added (twice each time digit, at the score's hundreds and thousands); then the loader loads the next stage ($0407)."
   },
   {
    "address": 15165,
@@ -7162,7 +7712,7 @@
   {
    "address": 15973,
    "type": "line",
-   "text": "Sets the time to 49, clears no_drops' counter, adds 5 to the bullets (at most 999), draws the score's two last zeros, and runs the panel update 32 times so every digit is drawn."
+   "text": "Sets the time to 49, empties the ENEMY bar, adds 50 bullets (at most 999), draws the score's two last zeros, and runs the panel update 32 times so every digit is drawn."
   },
   {
    "address": 16056,
@@ -7362,12 +7912,12 @@
   {
    "address": 33792,
    "type": "line",
-   "text": "Page 2 of the font (characters 64-95), swapped with $41000 by swap_charset."
+   "text": "Page 2 of the font (characters 64-95), swapped with $4A00 by swap_charset."
   },
   {
    "address": 34048,
    "type": "line",
-   "text": "Page 3 of the font (characters 96-127), swapped with $41100 by swap_charset."
+   "text": "Page 3 of the font (characters 96-127), swapped with $4B00 by swap_charset."
   },
   {
    "address": 34304,
