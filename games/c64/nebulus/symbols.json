@@ -17688,7 +17688,7 @@
   {
    "address": 43007,
    "type": "line",
-   "text": "Test swimming fish against the submarine's two boxes; a catch scores 250, 500, 750 or 1000 points by the fish's bob speed"
+   "text": "Test swimming fish against the submarine's two boxes; a catch scores 25, 50, 75 or 100 points by the fish's bob speed (the BCD values $25, $50, $75 and $0100 passed to add_score at $A898)"
   },
   {
    "address": 43199,
@@ -18288,7 +18288,7 @@
   {
    "address": 44475,
    "type": "line",
-   "text": "0 when the block found can be shot away"
+   "text": "Non-zero (1) when the block found can be shot away (cell kind 2); 0 for a solid block (kind 0) or a lift (kind 1 with bits 2-3 set)"
   },
   {
    "address": 44476,
@@ -18648,7 +18648,12 @@
   {
    "address": 46497,
    "type": "line",
-   "text": "Add the BCD value X (tens and units) and Y (thousands and hundreds) to the current player's score; crossing 5,000 or 10,000 in the thousands digit gives an extra life, up to 8"
+   "text": "Add the BCD value X (tens and units) and Y (thousands and hundreds) to the current player's score ($54-$57, or $58-$5B for player two). Crossing a 5,000 or a 10,000 in the thousands digit adds a life, up to 8, at $52+X; X is 4 for player two, so his extra life lands in $56, player one's ten-thousands byte, instead of his own lives at $53"
+  },
+  {
+   "address": 46555,
+   "type": "line",
+   "text": "The extra life: one more in $52+X, capped at 8. For player two X is still the score offset 4, so this adds 1 to $56 (10,000 points on player one's score) and caps that byte at 8"
   },
   {
    "address": 46569,

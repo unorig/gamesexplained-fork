@@ -5,30 +5,49 @@ else must be able to follow this exactly.
 
 ## The image
 
-Which file, which release (original, re-release, crack with trainer),
-what the directory shows. Note anything that is not the original game.
+`nebulus[hewson_1987](pal).g64`, a G64 of Hewson's original PAL disk
+(SHA-256 in `media.json`). The directory lists two files, `AS` and `GM1`;
+everything else is in sector chains the directory does not name. A
+second copy, a cracked D64 with a trainer menu (`Disk1.d64`), was set
+aside and not used for anything in the listing.
 
 ## From power-on to play
 
-1. Attach the image and start it, as the platform's `steps` skill
-   (`media`) and its tool skill say.
-2. Loader / trainer / menu: what appears, what was chosen.
-3. Key or button that starts play, and how long to wait.
-4. Snapshot taken: `work/<state>` in the platform's snapshot format
-   (`steps`, `snapshot`), at what point.
+1. Attach the G64 to drive 8 and autostart it in VICE with the drive's
+   own processor running (VICE's defaults do this; `kit/skills/c64/tool-vice-mcp`).
+2. `AS` loads `GM1`, the fast loader, which prints the machine's
+   standard (PAL or NTSC) and LOADING NEBULUS, shows the loading picture
+   and reads the rest of the disk.
+3. The loader ends `JMP $8000` at `$075D`. `work/entry.vsf` is the machine
+   stopped on that jump: the whole game is in memory.
+4. The title alternates the credits page and the HIGH SCORERS table.
+   F1 and F3 choose one or two players, F5 and F7 sound on or off, and
+   fire on the joystick in port 2 starts. `work/title.vsf` is the title.
+5. After the GAME ON screen, `work/play-tower1.vsf` is play on the first
+   tower, Tower of Eyes. The listing is built from this snapshot.
 
-## The parts
-
-Only for a game of several parts (`kit/skills/core/15-parts`): each part
-in the order it is played, the files it loads, and the route to its
-snapshot from power-on or from the part before. Delete this section for a
-game that is one load.
+To start on another tower, poke the tower number (0-7) into `start_tower`
+(`$8016`) at the title, then press fire. The bonus stage can be reached
+from the title by stopping at `$805E` in `next_turn` after fire and
+setting bit 7 of `$1704`.
 
 ## Steady state
 
-Interrupt vectors observed during play, the banking configuration, where
-the game's code and data sit, whether anything is reloaded per level.
+The KERNAL and BASIC ROMs are switched out (`$01` = `$76` or `$75`); the
+game owns `$FFFA-$FFFF`. NMI points at an RTI (`nmi_return`), so RESTORE
+does nothing. A raster interrupt chain (`irq_bottom`, `irq_top`,
+`irq_text`, `irq_play_top`, `irq_tower_colours`, `irq_water`) splits the
+screen into the panel, the tower view and the sea. The VIC-II looks at
+bank 1 (`$4000-$7FFF`): sprites from `$4000`, screens at `$7000` and
+`$7400` (drawn alternately), the tower's brick characters at `$7800`.
+Nothing is loaded from disk once the game is running.
 
 ## The loader, in a paragraph
 
-What it appears to do. Not annotated further, by policy.
+`AS` is a BASIC line that moves itself to `$02A7`, clears colour memory
+and loads `GM1` at `$0334` with the KERNAL. `GM1` uploads its own code to
+the drive and reads four chains of sectors: a small program at `$C800`,
+the loading picture with the program that shows it at `$1800`, the
+bonus-stage graphics, title logo and sound driver at `$E000-$FDFF`, and
+the main game at `$2000-$CFFE`, stored on tracks 19 to 28 with every byte
+EORed with `$C9`. Not annotated further, by policy.
