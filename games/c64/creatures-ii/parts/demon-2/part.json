@@ -1,0 +1,21 @@
+{
+  "title": "Demon screen 2: the Phoenix family",
+  "order": 9,
+  "over": "engine",
+  "ranges": [
+    [
+      "$5800",
+      "$AFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

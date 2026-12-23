@@ -1,0 +1,21 @@
+{
+  "title": "Torture screen 6: Balloonacy",
+  "order": 11,
+  "over": "engine",
+  "ranges": [
+    [
+      "$5800",
+      "$AFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Demon screen 1: the Blubber family",
+  "order": 5,
+  "over": "engine",
+  "ranges": [
+    [
+      "$5800",
+      "$AFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

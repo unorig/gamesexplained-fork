@@ -1,0 +1,21 @@
+{
+  "title": "The ending",
+  "order": 13,
+  "over": "engine",
+  "ranges": [
+    [
+      "$5800",
+      "$AFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

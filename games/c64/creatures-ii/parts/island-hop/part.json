@@ -1,0 +1,21 @@
+{
+  "title": "Island Hoppin'",
+  "order": 6,
+  "over": "engine",
+  "ranges": [
+    [
+      "$5800",
+      "$AFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}
