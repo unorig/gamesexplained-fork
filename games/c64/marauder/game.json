@@ -24,9 +24,36 @@
     "charset": ""
   },
   "coverage": {
-    "exclude": [],
+    "exclude": [
+      [
+        "$4000",
+        "$47FF",
+        "the two play screens and their sprite pointers, drawn as the game runs; in the snapshot they still hold the crack's trainer menu"
+      ],
+      [
+        "$4800",
+        "$4FFF",
+        "the level's character set, copied from under the I/O area by set_level; in the snapshot these bytes are the crack's code and text"
+      ],
+      [
+        "$A381",
+        "$A4FF",
+        "zeros after the crack's routines that nothing reads or writes"
+      ],
+      [
+        "$A500",
+        "$A6FF",
+        "the table of block addresses set_level builds for each level"
+      ]
+    ],
     "extra": [],
-    "include": []
+    "include": [
+      [
+        "$D000",
+        "$DFFF",
+        "level 1 and 2's character sets and the start of level 3's, which set_level reads with the I/O area switched out"
+      ]
+    ]
   },
   "io": [],
   "links": {
