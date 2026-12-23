@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "platform": "c64",
+  "slug": "nebulus",
+  "title": "Nebulus",
+  "year": null,
+  "publisher": "",
+  "developer": "",
+  "title_image": "",
+  "build": "",
+  "tier": "none",
+  "coverage_percent": null,
+  "copy": "agent-draft",
+  "steward": "",
+  "credits": [],
+  "tools": {},
+  "model": "",
+  "step_models": {},
+  "accuracy": [],
+  "kit_version": "0.0.411",
+  "created": "2026-12-23",
+  "video": {
+    "screen": "$7000",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [
+      [
+        "$0200",
+        "$11FF",
+        "the tower map, unpacked here by unpack_tower at the start of each tower, sixteen pages of one column each"
+      ],
+      [
+        "$1200",
+        "$13FF",
+        "the mirror tables, built by build_mirror_tables at run time"
+      ],
+      [
+        "$1400",
+        "$15FF",
+        "the angle tables, built by init_sprites at run time"
+      ],
+      [
+        "$1600",
+        "$16FF",
+        "the page fill_random_table would fill; nothing calls it, so it holds the power-up pattern"
+      ],
+      [
+        "$170C",
+        "$17FF",
+        "the rest of the variables page; nothing reads it"
+      ],
+      [
+        "$3559",
+        "$357F",
+        "zeros after the last tower's cells; nothing reads them"
+      ],
+      [
+        "$3580",
+        "$38FF",
+        "the RAM's power-up pattern ($FF and $7F in runs of 64) left in memory when the game loaded; nothing reads it"
+      ],
+      [
+        "$3F5F",
+        "$3FFF",
+        "after the drum stream: zeros and the RAM's power-up pattern ($FF and $7F in runs of 64) left in memory when the game loaded; nothing reads it"
+      ],
+      [
+        "$5280",
+        "$64FF",
+        "Pogo's left-facing frames, made by mirror_sprites from his right-facing ones at run time (the title and submarine scenes copy their own frames over them)"
+      ],
+      [
+        "$6700",
+        "$67FF",
+        "sprites $9C-$9F, cleared by init_sprites; nothing draws there"
+      ],
+      [
+        "$7400",
+        "$77FF",
+        "the second screen of the pair swap_screens alternates with $7000"
+      ],
+      [
+        "$7800",
+        "$7FFF",
+        "the tower's brick characters, built by build_tower_charset at run time (the bonus stage copies bonus_charset here)"
+      ],
+      [
+        "$C700",
+        "$C7FF",
+        "the RAM's power-up pattern ($FF and $7F in runs of 64) left in memory when the game loaded; nothing reads it"
+      ],
+      [
+        "$EFC0",
+        "$EFFF",
+        "after the title logo: zeros and the power-up pattern; nothing reads them"
+      ],
+      [
+        "$FD40",
+        "$FF8D",
+        "after the last effect record: zeros, the RAM's power-up pattern ($FF and $7F in runs of 64) left in memory when the game loaded; nothing reads it, and bytes nothing reads"
+      ],
+      [
+        "$FF8E",
+        "$FFF9",
+        "leftovers of the loader under the KERNAL ROM: a BASIC line (2001 SYS 2070, \"01 JEDI\") and the code that showed the loading picture; nothing in the game reads them"
+      ],
+      [
+        "$D800",
+        "$DBFF",
+        "a screen's worth of characters and sprite pointers left in the RAM under the I/O chips by the load (already there at the hand-over); no instruction in the game reads it"
+      ]
+    ],
+    "extra": [],
+    "include": [
+      [
+        "$D000",
+        "$D7FF",
+        "the bonus stage's character set, in the RAM under the I/O chips, copied to $7800 by the bonus stage"
+      ]
+    ]
+  },
+  "io": [],
+  "links": {
+    "wiki": {
+      "title": "",
+      "url": ""
+    },
+    "manual": {
+      "title": "",
+      "url": ""
+    }
+  }
+}
