@@ -1,0 +1,21 @@
+{
+  "title": "Level 7: Cyberdyne",
+  "order": 10,
+  "over": "resident",
+  "ranges": [
+    [
+      "$0801",
+      "$DFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

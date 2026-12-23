@@ -1,0 +1,4509 @@
+{
+ "schema": 1,
+ "platform": "c64",
+ "game": "terminator-2",
+ "part": "resident",
+ "build": "",
+ "source": "regenerator2000 live",
+ "regions": {
+  "exclude": [
+   [
+    256,
+    511,
+    "stack"
+   ],
+   [
+    53248,
+    57343,
+    "I/O and colour RAM"
+   ],
+   [
+    2048,
+    57343,
+    "11 parts: The title sequence, Level 1: the arcade fight, Level 2: the storm drain chase and others"
+   ]
+  ],
+  "extra": [],
+  "edges": [
+   0,
+   256,
+   512,
+   1024,
+   2048,
+   4096,
+   16384,
+   32768,
+   40960,
+   49152,
+   53248,
+   57344
+  ],
+  "elsewhere": [
+   [
+    2048,
+    57343,
+    "11 parts: The title sequence, Level 1: the arcade fight, Level 2: the storm drain chase and others"
+   ]
+  ]
+ },
+ "blocks": [
+  {
+   "start": 0,
+   "end": 20,
+   "type": "Byte"
+  },
+  {
+   "start": 21,
+   "end": 1023,
+   "type": "Undefined"
+  },
+  {
+   "start": 1024,
+   "end": 1062,
+   "type": "Code"
+  },
+  {
+   "start": 1063,
+   "end": 1070,
+   "type": "Byte"
+  },
+  {
+   "start": 1071,
+   "end": 1076,
+   "type": "Code"
+  },
+  {
+   "start": 1077,
+   "end": 1077,
+   "type": "Undefined"
+  },
+  {
+   "start": 1078,
+   "end": 1086,
+   "type": "Code"
+  },
+  {
+   "start": 1087,
+   "end": 1337,
+   "type": "Byte"
+  },
+  {
+   "start": 1338,
+   "end": 1671,
+   "type": "Code"
+  },
+  {
+   "start": 1672,
+   "end": 1672,
+   "type": "Byte"
+  },
+  {
+   "start": 1673,
+   "end": 1844,
+   "type": "Code"
+  },
+  {
+   "start": 1845,
+   "end": 1905,
+   "type": "PETSCII Text"
+  },
+  {
+   "start": 1906,
+   "end": 1908,
+   "type": "Byte"
+  },
+  {
+   "start": 1909,
+   "end": 2047,
+   "type": "Undefined"
+  },
+  {
+   "start": 57344,
+   "end": 57544,
+   "type": "Undefined"
+  },
+  {
+   "start": 57545,
+   "end": 59769,
+   "type": "Code"
+  },
+  {
+   "start": 59770,
+   "end": 59826,
+   "type": "Byte"
+  },
+  {
+   "start": 59827,
+   "end": 59837,
+   "type": "Undefined"
+  },
+  {
+   "start": 59838,
+   "end": 61767,
+   "type": "Byte"
+  },
+  {
+   "start": 61768,
+   "end": 61779,
+   "type": "Code"
+  },
+  {
+   "start": 61780,
+   "end": 61783,
+   "type": "Byte"
+  },
+  {
+   "start": 61784,
+   "end": 61823,
+   "type": "Code"
+  },
+  {
+   "start": 61824,
+   "end": 61839,
+   "type": "Byte"
+  },
+  {
+   "start": 61840,
+   "end": 61878,
+   "type": "Code"
+  },
+  {
+   "start": 61879,
+   "end": 62069,
+   "type": "Byte"
+  },
+  {
+   "start": 62070,
+   "end": 62085,
+   "type": "Code"
+  },
+  {
+   "start": 62086,
+   "end": 62130,
+   "type": "Byte"
+  },
+  {
+   "start": 62131,
+   "end": 62441,
+   "type": "Code"
+  },
+  {
+   "start": 62442,
+   "end": 65535,
+   "type": "Undefined"
+  }
+ ],
+ "symbols": [
+  {
+   "address": 0,
+   "name": "cpu_port_ddr",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 1,
+   "name": "cpu_port",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 20,
+   "name": "load_ptr",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 21,
+   "name": "load_ptr_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 22,
+   "name": "serial_byte",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 32,
+   "name": "zpa_20",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 36,
+   "name": "zpa_24",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 37,
+   "name": "zpa_25",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 38,
+   "name": "zpa_26",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 39,
+   "name": "zpa_27",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 40,
+   "name": "pattern_ptr",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 41,
+   "name": "pattern_ptr_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 42,
+   "name": "order_ptr",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 43,
+   "name": "order_ptr_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 44,
+   "name": "arpeggio_ptr",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 45,
+   "name": "arpeggio_ptr_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 46,
+   "name": "waveform",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 47,
+   "name": "voice_on",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 48,
+   "name": "voice_on_2",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 49,
+   "name": "voice_on_3",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 50,
+   "name": "voice_index",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 54,
+   "name": "zpa_36",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 55,
+   "name": "zpa_37",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 56,
+   "name": "zpa_38",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 59,
+   "name": "zpp_3B",
+   "type": "ZeroPagePointer",
+   "kind": "auto"
+  },
+  {
+   "address": 60,
+   "name": "zpa_3C",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 61,
+   "name": "zpa_3D",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 62,
+   "name": "zpa_3E",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 63,
+   "name": "zpa_3F",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 64,
+   "name": "zpa_40",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 65,
+   "name": "zpp_41",
+   "type": "ZeroPagePointer",
+   "kind": "auto"
+  },
+  {
+   "address": 66,
+   "name": "zpa_42",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "auto"
+  },
+  {
+   "address": 67,
+   "name": "packed_ptr",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 68,
+   "name": "packed_ptr_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 69,
+   "name": "output_ptr",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 70,
+   "name": "output_ptr_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 71,
+   "name": "tail_ptr",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 72,
+   "name": "tail_ptr_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 73,
+   "name": "tail_ptr_2",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 74,
+   "name": "tail_ptr_2_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 75,
+   "name": "run_length",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 76,
+   "name": "copy_from",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 77,
+   "name": "copy_from_hi",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 245,
+   "name": "control_byte",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 246,
+   "name": "distance_pages",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 247,
+   "name": "next_length",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 251,
+   "name": "extra_pages",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1024,
+   "name": "loader_first_entry",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 1031,
+   "name": "load_files",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 1032,
+   "name": "b_0408",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1071,
+   "name": "reset_file_index",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1077,
+   "name": "file_index",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1078,
+   "name": "load_chain",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1087,
+   "name": "file_group_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 1115,
+   "name": "file_group_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 1143,
+   "name": "file_table",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 1173,
+   "name": "file_table_read",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1338,
+   "name": "all_ram_in",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1343,
+   "name": "load_next_file",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 1351,
+   "name": "b_0547",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1360,
+   "name": "b_0550",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1373,
+   "name": "b_055D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1385,
+   "name": "next_table_byte",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1386,
+   "name": "table_read_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1387,
+   "name": "table_read_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1396,
+   "name": "r_0574",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 1397,
+   "name": "receive_file",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1434,
+   "name": "name_length_op",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1449,
+   "name": "j_05A9",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 1477,
+   "name": "b_05C5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1493,
+   "name": "received_byte_op",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1509,
+   "name": "b_05E5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1512,
+   "name": "b_05E8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1513,
+   "name": "b_05E9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1522,
+   "name": "send_bytes",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1530,
+   "name": "bus_idle_op",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1544,
+   "name": "b_0608",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1555,
+   "name": "receive_byte",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1572,
+   "name": "r_0624",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 1573,
+   "name": "receive_two_bits",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1574,
+   "name": "clock_low_op",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1589,
+   "name": "clock_high_op",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1600,
+   "name": "send_byte",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1615,
+   "name": "send_two_bits",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1616,
+   "name": "send_phase1_op",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1623,
+   "name": "b_0657",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1631,
+   "name": "send_phase2_op",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1638,
+   "name": "b_0666",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1644,
+   "name": "wait_drive",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1646,
+   "name": "b_066E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1649,
+   "name": "b_0671",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1657,
+   "name": "release_op",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1668,
+   "name": "b_0684",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1672,
+   "name": "disk_error",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1673,
+   "name": "flag_disk_error",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1679,
+   "name": "loader_screen",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 1693,
+   "name": "b_069D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1731,
+   "name": "b_06C3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1749,
+   "name": "b_06D5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1762,
+   "name": "disk_side_prompt",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 1774,
+   "name": "b_06EE",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1784,
+   "name": "j_06F8",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 1786,
+   "name": "b_06FA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1792,
+   "name": "prompt_text_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1793,
+   "name": "prompt_text_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1817,
+   "name": "b_0719",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1827,
+   "name": "b_0723",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1830,
+   "name": "j_0726",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 1837,
+   "name": "b_072D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 1845,
+   "name": "disk_error_text",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 1875,
+   "name": "disk_side_text",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 1906,
+   "name": "saved_x",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1907,
+   "name": "saved_y",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1908,
+   "name": "drive_ready_mark",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 1909,
+   "name": "send_buffer",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 1936,
+   "name": "side_digit",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57344,
+   "name": "effects_only",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57345,
+   "name": "tune_starting",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57346,
+   "name": "driver_temp",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57347,
+   "name": "drum_frame_temp",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57348,
+   "name": "note_timer",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57349,
+   "name": "note_timer_2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57350,
+   "name": "note_timer_3",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57351,
+   "name": "fixed_length",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57354,
+   "name": "instrument_wait",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57355,
+   "name": "instrument_wait_2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57356,
+   "name": "instrument_wait_3",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57357,
+   "name": "pulse_wait",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57358,
+   "name": "pulse_wait_2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57359,
+   "name": "pulse_wait_3",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57360,
+   "name": "vibrato_wait",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57361,
+   "name": "vibrato_wait_2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57362,
+   "name": "vibrato_wait_3",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57363,
+   "name": "filter_wait",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57364,
+   "name": "order_position",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57370,
+   "name": "order_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57371,
+   "name": "order_lo_2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57372,
+   "name": "order_lo_3",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57373,
+   "name": "order_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57374,
+   "name": "order_hi_2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57375,
+   "name": "order_hi_3",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57376,
+   "name": "instrument_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57379,
+   "name": "instrument_start_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57382,
+   "name": "instrument_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57385,
+   "name": "instrument_start_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57388,
+   "name": "pulse_position",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57391,
+   "name": "pulse_program",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57394,
+   "name": "vibrato_alternate",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57397,
+   "name": "vibrato_position",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57400,
+   "name": "vibrato_program",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57403,
+   "name": "arpeggio_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57409,
+   "name": "arpeggio_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57415,
+   "name": "filter_program",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57416,
+   "name": "filter_position",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57417,
+   "name": "filter_step_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57418,
+   "name": "filter_step_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57419,
+   "name": "filter_start_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57420,
+   "name": "filter_start_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57421,
+   "name": "cutoff_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57422,
+   "name": "cutoff_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57423,
+   "name": "drum_wave_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57426,
+   "name": "drum_pitch_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57429,
+   "name": "drum_wave_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57432,
+   "name": "drum_pitch_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57435,
+   "name": "pattern_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57438,
+   "name": "pattern_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57441,
+   "name": "frequency_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57444,
+   "name": "frequency_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57447,
+   "name": "note",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57450,
+   "name": "order_repeat",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57453,
+   "name": "instrument_step",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57454,
+   "name": "voice_register",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57455,
+   "name": "attack_decay",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57458,
+   "name": "sustain_release",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57461,
+   "name": "vibrato_on",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57464,
+   "name": "voice_spare",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57467,
+   "name": "arpeggio_on",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57470,
+   "name": "filter_routing",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57471,
+   "name": "filter_routing_2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57472,
+   "name": "filter_routing_3",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57473,
+   "name": "drum_on",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57476,
+   "name": "new_note",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57479,
+   "name": "fixed_length_on",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57482,
+   "name": "note_offset",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57485,
+   "name": "transpose",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57488,
+   "name": "pulse_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57491,
+   "name": "pulse_start_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57494,
+   "name": "pulse_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57497,
+   "name": "pulse_start_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57500,
+   "name": "pulse_step_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57503,
+   "name": "pulse_step_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57506,
+   "name": "vibrato_step_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57509,
+   "name": "vibrato_step_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57512,
+   "name": "pattern_position",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57515,
+   "name": "arpeggio_wait",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57518,
+   "name": "arpeggio_speed",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57521,
+   "name": "arpeggio_position",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57524,
+   "name": "arpeggio_length",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57527,
+   "name": "cutoff_temp",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57528,
+   "name": "drum_length",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57531,
+   "name": "drum_frame",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57534,
+   "name": "fade_out_speed",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57535,
+   "name": "fade_count",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57536,
+   "name": "fade_reload",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57537,
+   "name": "volume",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57538,
+   "name": "fade_in_speed",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57539,
+   "name": "fade_in_target",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57540,
+   "name": "hold_flags",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 57541,
+   "name": "hold_flags_2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57542,
+   "name": "hold_flags_3",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57543,
+   "name": "effect_temp",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57544,
+   "name": "drum_temp",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57545,
+   "name": "sound_reset",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 57571,
+   "name": "b_E0E3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57583,
+   "name": "start_effect",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 57585,
+   "name": "b_E0F1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57619,
+   "name": "b_E113",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57626,
+   "name": "start_voice",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 57688,
+   "name": "start_tune",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 57747,
+   "name": "b_E193",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57826,
+   "name": "b_E1E2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57904,
+   "name": "b_E230",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57910,
+   "name": "play_frame",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 57916,
+   "name": "b_E23C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57920,
+   "name": "j_E240",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 57935,
+   "name": "b_E24F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57943,
+   "name": "b_E257",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57978,
+   "name": "b_E27A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58040,
+   "name": "b_E2B8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58058,
+   "name": "j_E2CA",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 58065,
+   "name": "b_E2D1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58071,
+   "name": "fade_in_step",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 58106,
+   "name": "r_E2FA",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 58107,
+   "name": "note_tick",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 58113,
+   "name": "b_E301",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58140,
+   "name": "read_pattern",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 58150,
+   "name": "b_E326",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58157,
+   "name": "b_E32D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58194,
+   "name": "b_E352",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58224,
+   "name": "b_E370",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58247,
+   "name": "b_E387",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58269,
+   "name": "b_E39D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58311,
+   "name": "j_E3C7",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 58322,
+   "name": "b_E3D2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58325,
+   "name": "j_E3D5",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 58333,
+   "name": "j_E3DD",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 58349,
+   "name": "pattern_command_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 58350,
+   "name": "pattern_command_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 58351,
+   "name": "pattern_end",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58357,
+   "name": "next_order",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 58389,
+   "name": "b_E415",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58422,
+   "name": "b_E436",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58426,
+   "name": "b_E43A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58442,
+   "name": "order_command_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 58443,
+   "name": "order_command_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 58444,
+   "name": "order_jump",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58453,
+   "name": "order_repeat_set",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58468,
+   "name": "order_stop_voice",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58485,
+   "name": "order_transpose",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58500,
+   "name": "order_fade_out",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58521,
+   "name": "order_fade_in",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58559,
+   "name": "instrument_tick",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 58565,
+   "name": "b_E4C5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58595,
+   "name": "b_E4E3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58610,
+   "name": "j_E4F2",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 58631,
+   "name": "instrument_command_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 58632,
+   "name": "instrument_command_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 58633,
+   "name": "instrument_wait_cmd",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58645,
+   "name": "instrument_goto",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58665,
+   "name": "instrument_envelope",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58696,
+   "name": "instrument_waveform",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58721,
+   "name": "instrument_waveform_rest",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58750,
+   "name": "instrument_waveform_pitch",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58772,
+   "name": "j_E594",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 58786,
+   "name": "b_E5A2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 58804,
+   "name": "instrument_done",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 58824,
+   "name": "pattern_instrument",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58854,
+   "name": "pattern_pulse",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58880,
+   "name": "pattern_vibrato",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58905,
+   "name": "pattern_arpeggio",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58967,
+   "name": "pattern_fixed_length",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58984,
+   "name": "pattern_free_length",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58995,
+   "name": "pattern_hold",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 59009,
+   "name": "pattern_drum",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 59044,
+   "name": "b_E6A4",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59133,
+   "name": "pattern_filter",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 59187,
+   "name": "pulse_tick",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 59192,
+   "name": "j_E738",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 59210,
+   "name": "b_E74A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59232,
+   "name": "b_E760",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59260,
+   "name": "r_E77C",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 59261,
+   "name": "vibrato_tick",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 59276,
+   "name": "j_E78C",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 59294,
+   "name": "b_E79E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59319,
+   "name": "b_E7B7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59337,
+   "name": "b_E7C9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59359,
+   "name": "b_E7DF",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59382,
+   "name": "arpeggio_tick",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 59393,
+   "name": "b_E801",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59458,
+   "name": "r_E842",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 59459,
+   "name": "filter_tick",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 59464,
+   "name": "j_E848",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 59482,
+   "name": "b_E85A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59503,
+   "name": "b_E86F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59547,
+   "name": "drum_tick",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 59549,
+   "name": "b_E89D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59558,
+   "name": "order_command_base_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 59564,
+   "name": "order_command_base_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 59581,
+   "name": "b_E8BD",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59585,
+   "name": "b_E8C1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 59622,
+   "name": "drum_pitch_op_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 59623,
+   "name": "drum_pitch_op_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 59636,
+   "name": "drum_wave_op_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 59637,
+   "name": "drum_wave_op_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 59642,
+   "name": "pattern_command_base_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 59653,
+   "name": "r_E905",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 59654,
+   "name": "any_voice_on",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 59656,
+   "name": "pattern_command_base_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 59661,
+   "name": "stop_all",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 59701,
+   "name": "fade_out",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 59716,
+   "name": "pattern_voice_off",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 59727,
+   "name": "pattern_goto",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 59747,
+   "name": "pattern_call",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 59765,
+   "name": "call_op_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 59766,
+   "name": "call_op_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 59770,
+   "name": "pattern_command_table",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 59798,
+   "name": "order_command_table",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 59810,
+   "name": "instrument_command_lo_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 59817,
+   "name": "instrument_command_hi_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 59824,
+   "name": "voice_offsets",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 59838,
+   "name": "frequency_lo_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 59932,
+   "name": "frequency_hi_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60026,
+   "name": "drum_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60027,
+   "name": "drum_table_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60028,
+   "name": "drum_table_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60029,
+   "name": "drum_table_sr",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60030,
+   "name": "drum_table_pulse",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60091,
+   "name": "drum_frames",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 60367,
+   "name": "tune_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60368,
+   "name": "tune_table_hi1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60369,
+   "name": "tune_table_lo2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60370,
+   "name": "tune_table_hi2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60371,
+   "name": "tune_table_lo3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60372,
+   "name": "tune_table_hi3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60385,
+   "name": "pattern_lo_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60411,
+   "name": "pattern_hi_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60437,
+   "name": "pulse_programs",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60490,
+   "name": "vibrato_programs",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60571,
+   "name": "arpeggio_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60572,
+   "name": "arpeggio_table_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60581,
+   "name": "filter_programs",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60609,
+   "name": "instrument_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60610,
+   "name": "instrument_table_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 60643,
+   "name": "instrument_programs",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 60896,
+   "name": "tune0_orders",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 60954,
+   "name": "patterns_a",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 61244,
+   "name": "tune1_orders",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 61268,
+   "name": "patterns_b",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 61410,
+   "name": "tune2_orders",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 61432,
+   "name": "patterns_c",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 61487,
+   "name": "effect_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61563,
+   "name": "sound_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61564,
+   "name": "sound_table_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61603,
+   "name": "effect_sounds",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 61768,
+   "name": "call_by_number",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 61780,
+   "name": "resident_routines",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61781,
+   "name": "resident_routines_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61784,
+   "name": "test_key",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 61822,
+   "name": "b_F17E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 61824,
+   "name": "key_row_masks",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61832,
+   "name": "key_column_bits",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61840,
+   "name": "pause_check",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 61853,
+   "name": "b_F19D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 61860,
+   "name": "b_F1A4",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 61873,
+   "name": "pause_unlock",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 61879,
+   "name": "pause_lock",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 61880,
+   "name": "hiscore_table",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61881,
+   "name": "hiscore_column",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61882,
+   "name": "hiscore_digit1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61883,
+   "name": "hiscore_digit2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61884,
+   "name": "hiscore_digit3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61885,
+   "name": "hiscore_digit4",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61892,
+   "name": "hiscore_space5",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61893,
+   "name": "hiscore_space6",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61894,
+   "name": "hiscore_letter1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61895,
+   "name": "hiscore_letter2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61896,
+   "name": "hiscore_letter3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61899,
+   "name": "hiscore_entry2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61900,
+   "name": "hiscore_entry2_column",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61901,
+   "name": "hiscore_entry2_digit1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61902,
+   "name": "hiscore_entry2_digit2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61903,
+   "name": "hiscore_entry2_digit3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61904,
+   "name": "hiscore_entry2_digit4",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61911,
+   "name": "hiscore_entry2_space5",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61912,
+   "name": "hiscore_entry2_space6",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61913,
+   "name": "hiscore_entry2_letter1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61914,
+   "name": "hiscore_entry2_letter2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 61915,
+   "name": "hiscore_rest",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 62070,
+   "name": "unpack_level",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 62075,
+   "name": "unpack_level_number",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 62086,
+   "name": "packed_end_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 62095,
+   "name": "packed_end_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 62104,
+   "name": "unpacked_end_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 62113,
+   "name": "unpacked_end_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 62122,
+   "name": "first_run_length",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 62131,
+   "name": "unpack",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 62176,
+   "name": "b_F2E0",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62194,
+   "name": "b_F2F2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62196,
+   "name": "j_F2F4",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 62199,
+   "name": "b_F2F7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62212,
+   "name": "b_F304",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62238,
+   "name": "j_F31E",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 62240,
+   "name": "j_F320",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 62265,
+   "name": "b_F339",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62275,
+   "name": "b_F343",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62289,
+   "name": "j_F351",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 62294,
+   "name": "b_F356",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62308,
+   "name": "b_F364",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62315,
+   "name": "b_F36B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62320,
+   "name": "b_F370",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62331,
+   "name": "b_F37B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62336,
+   "name": "copy_literals",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 62356,
+   "name": "copy_run",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 62368,
+   "name": "b_F3A0",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62379,
+   "name": "b_F3AB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62381,
+   "name": "j_F3AD",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 62387,
+   "name": "b_F3B3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62397,
+   "name": "b_F3BD",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62405,
+   "name": "output_page_down",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 62413,
+   "name": "b_F3CD",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62416,
+   "name": "next_packed_byte",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 62422,
+   "name": "b_F3D6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62439,
+   "name": "b_F3E7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 62464,
+   "name": "f_F400",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 62720,
+   "name": "f_F500",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 62976,
+   "name": "f_F600",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 63232,
+   "name": "f_F700",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 63488,
+   "name": "f_F800",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 63744,
+   "name": "f_F900",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64000,
+   "name": "f_FA00",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64256,
+   "name": "f_FB00",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64512,
+   "name": "f_FC00",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64552,
+   "name": "f_FC28",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64592,
+   "name": "f_FC50",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64632,
+   "name": "f_FC78",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64672,
+   "name": "f_FCA0",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64712,
+   "name": "f_FCC8",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64752,
+   "name": "f_FCF0",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64792,
+   "name": "f_FD18",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64832,
+   "name": "f_FD40",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64872,
+   "name": "f_FD68",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64912,
+   "name": "f_FD90",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64952,
+   "name": "f_FDB8",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 64992,
+   "name": "f_FDE0",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 65032,
+   "name": "f_FE08",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 65072,
+   "name": "f_FE30",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 65112,
+   "name": "f_FE58",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 65152,
+   "name": "f_FE80",
+   "type": "Field",
+   "kind": "auto"
+  },
+  {
+   "address": 65192,
+   "name": "f_FEA8",
+   "type": "Field",
+   "kind": "auto"
+  }
+ ],
+ "comments": [
+  {
+   "address": 1,
+   "type": "line",
+   "text": "The processor port: $37 with the ROMs and I/O in, $35 all RAM but I/O, $34 all RAM, $30 for the unpacker."
+  },
+  {
+   "address": 20,
+   "type": "line",
+   "text": "Loader: low byte of where the next received byte is stored."
+  },
+  {
+   "address": 21,
+   "type": "line",
+   "text": "Loader: high byte of where the next received byte is stored."
+  },
+  {
+   "address": 22,
+   "type": "line",
+   "text": "Loader: the byte being sent or received, two bits at a time."
+  },
+  {
+   "address": 40,
+   "type": "line",
+   "text": "Music: low byte of the pattern (or instrument program) being read."
+  },
+  {
+   "address": 41,
+   "type": "line",
+   "text": "Music: high byte of the pattern being read."
+  },
+  {
+   "address": 42,
+   "type": "line",
+   "text": "Music: low byte of the voice's order list being read."
+  },
+  {
+   "address": 43,
+   "type": "line",
+   "text": "Music: high byte of the order list being read."
+  },
+  {
+   "address": 44,
+   "type": "line",
+   "text": "Music: low byte of the arpeggio being set up."
+  },
+  {
+   "address": 45,
+   "type": "line",
+   "text": "Music: high byte of the arpeggio being set up."
+  },
+  {
+   "address": 46,
+   "type": "line",
+   "text": "Music: the waveform an instrument command writes."
+  },
+  {
+   "address": 47,
+   "type": "line",
+   "text": "Music: non-zero while voice 1 plays; voice_on+1 and +2 are voices 2 and 3."
+  },
+  {
+   "address": 48,
+   "type": "line",
+   "text": "Music: non-zero while voice 2 plays."
+  },
+  {
+   "address": 49,
+   "type": "line",
+   "text": "Music: non-zero while voice 3 plays."
+  },
+  {
+   "address": 50,
+   "type": "line",
+   "text": "Music: the voice being worked on, 2 down to 0."
+  },
+  {
+   "address": 67,
+   "type": "line",
+   "text": "Unpacker: low byte of the packed-data pointer, read downwards."
+  },
+  {
+   "address": 68,
+   "type": "line",
+   "text": "Unpacker: high byte of the packed-data pointer."
+  },
+  {
+   "address": 69,
+   "type": "line",
+   "text": "Unpacker: low byte of the output pointer, written downwards."
+  },
+  {
+   "address": 70,
+   "type": "line",
+   "text": "Unpacker: high byte of the output pointer."
+  },
+  {
+   "address": 71,
+   "type": "line",
+   "text": "Unpacker: low byte of the start of the $141 bytes moved to $0801."
+  },
+  {
+   "address": 72,
+   "type": "line",
+   "text": "Unpacker: high byte of the start of the $141 bytes moved to $0801."
+  },
+  {
+   "address": 73,
+   "type": "line",
+   "text": "Unpacker: low byte of tail_ptr plus $41, the second half of the move."
+  },
+  {
+   "address": 74,
+   "type": "line",
+   "text": "Unpacker: high byte of tail_ptr plus $41."
+  },
+  {
+   "address": 75,
+   "type": "line",
+   "text": "Unpacker: the number of bytes in the run being copied."
+  },
+  {
+   "address": 76,
+   "type": "line",
+   "text": "Unpacker: low byte of where a run is copied from."
+  },
+  {
+   "address": 77,
+   "type": "line",
+   "text": "Unpacker: high byte of where a run is copied from."
+  },
+  {
+   "address": 245,
+   "type": "line",
+   "text": "Unpacker: the control byte being decoded, shifted left as its top bits are tested."
+  },
+  {
+   "address": 246,
+   "type": "line",
+   "text": "Unpacker: pages written so far, up to 8, which decides whether a distance takes one byte or two."
+  },
+  {
+   "address": 247,
+   "type": "line",
+   "text": "Unpacker: the control byte's low six bits, kept as the length of the following run."
+  },
+  {
+   "address": 251,
+   "type": "line",
+   "text": "Unpacker: whole pages to copy in a run on top of run_length."
+  },
+  {
+   "address": 1024,
+   "type": "line",
+   "text": "Entry used for the first call: sets the file index to 0, then runs on into load_files. Not seen to run in the recorded sessions."
+  },
+  {
+   "address": 1031,
+   "type": "line",
+   "text": "Loads the group of files whose number is in file_index, shows the disk prompts, retries after a disk error, then jumps to the address in the JMP at $0424."
+  },
+  {
+   "address": 1063,
+   "type": "line",
+   "text": "Eight zero bytes between the loader's jump and its index reset, never read in the recorded sessions."
+  },
+  {
+   "address": 1071,
+   "type": "line",
+   "text": "Sets file_index back to 0."
+  },
+  {
+   "address": 1077,
+   "type": "line",
+   "text": "The number of the file group the next call to load_files loads, 0 to 27."
+  },
+  {
+   "address": 1078,
+   "type": "line",
+   "text": "Points the file-table reader at the chain whose address is in A (low) and Y (high), then loads every file in it."
+  },
+  {
+   "address": 1087,
+   "type": "line",
+   "text": "Low byte of each file group's chain in the file table, 28 groups."
+  },
+  {
+   "address": 1115,
+   "type": "line",
+   "text": "High byte of each file group's chain in the file table."
+  },
+  {
+   "address": 1143,
+   "type": "line",
+   "text": "Chains of file entries: load address low and high, the two-letter file name, a zero, and $FF $FF after the last file of a group. Group 0 is I2 and UI, 2 is M2 and M1, 4-10 and 17-22 are the pictures P1-PF, 11-14 and 23-27 are the levels L1-L9."
+  },
+  {
+   "address": 1173,
+   "type": "line",
+   "text": "The entries of file group 3 onwards; the reader's own LDA operand at $056A starts here when the loader is first copied in."
+  },
+  {
+   "address": 1338,
+   "type": "line",
+   "text": "Turns the BASIC and KERNAL ROMs out ($01 = $35) before the loader jumps to the loaded program."
+  },
+  {
+   "address": 1343,
+   "type": "line",
+   "text": "Reads the next entry of the chain: its load address into load_ptr and its name into the send buffer, sends the name to the drive and receives the file. Returns when it meets $FF."
+  },
+  {
+   "address": 1385,
+   "type": "line",
+   "text": "Returns the next byte of the file table and moves the reader on (the LDA operand at $056A is the pointer)."
+  },
+  {
+   "address": 1386,
+   "type": "line",
+   "text": "Low byte of the file-table address the reader takes its next byte from."
+  },
+  {
+   "address": 1387,
+   "type": "line",
+   "text": "High byte of the file-table address the reader takes its next byte from."
+  },
+  {
+   "address": 1397,
+   "type": "line",
+   "text": "Patches the serial-bus values to keep the VIC bank bits of $DD00, sends the file name, then takes bytes from the drive two bits at a time and stores them at load_ptr, with $AC as an escape: $AC $AC is the byte $AC, $AC $FF ends the file, $AC $F7 reports a disk error and other values after $AC wait for the drive's next block."
+  },
+  {
+   "address": 1434,
+   "type": "line",
+   "text": "Operand of the LDA that gives the name length (4 bytes) to send_bytes; receive_file stores the same 4 there."
+  },
+  {
+   "address": 1493,
+   "type": "line",
+   "text": "Operand of the LDA #$FF at $05D4: receive_file stores each received byte here, then writes it to memory with the I/O chips switched out and the border flashed blue."
+  },
+  {
+   "address": 1522,
+   "type": "line",
+   "text": "Sends A bytes of the send buffer to the drive, after setting the bus and waiting for the drive to be ready."
+  },
+  {
+   "address": 1530,
+   "type": "line",
+   "text": "Operand of the LDA that sets the bus at the start of send_bytes, patched with the VIC bank bits from $DD00."
+  },
+  {
+   "address": 1555,
+   "type": "line",
+   "text": "Takes one byte from the drive in four pairs of bits and returns it in A."
+  },
+  {
+   "address": 1573,
+   "type": "line",
+   "text": "Clocks two bits of the drive's byte in from $DD00 and rotates them into serial_byte."
+  },
+  {
+   "address": 1574,
+   "type": "line",
+   "text": "Operand of the LDX #$97 that receive_two_bits writes to $DD00 first, patched with the VIC bank bits."
+  },
+  {
+   "address": 1589,
+   "type": "line",
+   "text": "Operand of the LDX #$C7 that receive_two_bits writes to $DD00 second, patched with the VIC bank bits."
+  },
+  {
+   "address": 1600,
+   "type": "line",
+   "text": "Sends the byte in A to the drive in four pairs of bits."
+  },
+  {
+   "address": 1615,
+   "type": "line",
+   "text": "Puts two bits of serial_byte on the data line of $DD00, one with each clock phase."
+  },
+  {
+   "address": 1616,
+   "type": "line",
+   "text": "Operand of the LDA #$17 that send_two_bits starts its first phase with, patched with the VIC bank bits."
+  },
+  {
+   "address": 1631,
+   "type": "line",
+   "text": "Operand of the LDA #$07 that send_two_bits starts its second phase with, patched with the VIC bank bits."
+  },
+  {
+   "address": 1644,
+   "type": "line",
+   "text": "Waits a moment, then until the drive raises its line on $DD00, and releases the bus."
+  },
+  {
+   "address": 1657,
+   "type": "line",
+   "text": "Operand of the LDA #$C7 that wait_drive releases the bus with, patched with the VIC bank bits."
+  },
+  {
+   "address": 1672,
+   "type": "line",
+   "text": "Set to 1 by receive_file's caller when the drive reports $F7, so load_files shows the disk-error message and tries again."
+  },
+  {
+   "address": 1673,
+   "type": "line",
+   "text": "Sets disk_error."
+  },
+  {
+   "address": 1679,
+   "type": "line",
+   "text": "Sets up the loader's own screen (screen at $0400, text in the bottom rows of the loader itself) with the KERNAL and I/O in, clears the colour RAM to black, then shows a disk prompt when one is due."
+  },
+  {
+   "address": 1762,
+   "type": "line",
+   "text": "Before file group 9 (picture P6, the first file on side 2) asks for side 2, and before group 15 (M1, the story program) asks for side 1; other groups get no prompt."
+  },
+  {
+   "address": 1792,
+   "type": "line",
+   "text": "Low byte of the LDA operand that reads the prompt text, $53 for the side prompt or $35 for the disk-error message."
+  },
+  {
+   "address": 1793,
+   "type": "line",
+   "text": "High byte of the LDA operand that reads the prompt text."
+  },
+  {
+   "address": 1845,
+   "type": "line",
+   "text": "\"DISK ERROR - INSERT OTHER SIDE\", shown when the drive reports an error."
+  },
+  {
+   "address": 1875,
+   "type": "line",
+   "text": "\"  PLEASE INSERT DISK SIDE #1  \", the side digit replaced before it is shown."
+  },
+  {
+   "address": 1906,
+   "type": "line",
+   "text": "X kept across a send, returned by receive_file."
+  },
+  {
+   "address": 1907,
+   "type": "line",
+   "text": "Y kept across a send, returned by receive_file."
+  },
+  {
+   "address": 1908,
+   "type": "line",
+   "text": "Set to $FE each time wait_drive sees the drive ready; nothing in the recorded sessions reads it."
+  },
+  {
+   "address": 1909,
+   "type": "line",
+   "text": "The file name sent to the drive; it is also screen row 22 of the loader's screen, so the prompt texts are copied here to be seen."
+  },
+  {
+   "address": 1936,
+   "type": "line",
+   "text": "The side digit of the prompt on the screen: \"1\" before group 15, \"2\" before group 9."
+  },
+  {
+   "address": 57344,
+   "type": "line",
+   "text": "Non-zero after sound_reset and zero once a tune is started; while set, a finished drum turns its voice off."
+  },
+  {
+   "address": 57345,
+   "type": "line",
+   "text": "Set while start_tune sets the voices up, so a play_frame from the interrupt does nothing meanwhile."
+  },
+  {
+   "address": 57346,
+   "type": "line",
+   "text": "Scratch: the voice a drum frame is written to, or twice the instrument number."
+  },
+  {
+   "address": 57347,
+   "type": "line",
+   "text": "Scratch: the frame of the drum being written."
+  },
+  {
+   "address": 57348,
+   "type": "line",
+   "text": "Frames left of each voice's note, one byte a voice; at zero the voice reads its pattern."
+  },
+  {
+   "address": 57349,
+   "type": "line",
+   "text": "Voice 2's frames left of its note."
+  },
+  {
+   "address": 57350,
+   "type": "line",
+   "text": "Voice 3's frames left of its note."
+  },
+  {
+   "address": 57351,
+   "type": "line",
+   "text": "Each voice's fixed note length, set by pattern command $87; used instead of a length byte while fixed_length_on is set."
+  },
+  {
+   "address": 57354,
+   "type": "line",
+   "text": "Frames before each voice's instrument program takes its next step."
+  },
+  {
+   "address": 57355,
+   "type": "line",
+   "text": "Voice 2's frames before its instrument program's next step."
+  },
+  {
+   "address": 57356,
+   "type": "line",
+   "text": "Voice 3's frames before its instrument program's next step."
+  },
+  {
+   "address": 57357,
+   "type": "line",
+   "text": "Frames before each voice's pulse program takes its next step."
+  },
+  {
+   "address": 57358,
+   "type": "line",
+   "text": "Voice 2's frames before its pulse program's next step."
+  },
+  {
+   "address": 57359,
+   "type": "line",
+   "text": "Voice 3's frames before its pulse program's next step."
+  },
+  {
+   "address": 57360,
+   "type": "line",
+   "text": "Frames before each voice's vibrato program takes its next step."
+  },
+  {
+   "address": 57361,
+   "type": "line",
+   "text": "Voice 2's frames before its vibrato program's next step."
+  },
+  {
+   "address": 57362,
+   "type": "line",
+   "text": "Voice 3's frames before its vibrato program's next step."
+  },
+  {
+   "address": 57363,
+   "type": "line",
+   "text": "Frames before the filter program takes its next step (one filter for all voices)."
+  },
+  {
+   "address": 57364,
+   "type": "line",
+   "text": "Each voice's position in its order list."
+  },
+  {
+   "address": 57370,
+   "type": "line",
+   "text": "Low byte of voice 1's order list, from tune_table."
+  },
+  {
+   "address": 57371,
+   "type": "line",
+   "text": "Low byte of voice 2's order list."
+  },
+  {
+   "address": 57372,
+   "type": "line",
+   "text": "Low byte of voice 3's order list."
+  },
+  {
+   "address": 57373,
+   "type": "line",
+   "text": "High byte of voice 1's order list."
+  },
+  {
+   "address": 57374,
+   "type": "line",
+   "text": "High byte of voice 2's order list."
+  },
+  {
+   "address": 57375,
+   "type": "line",
+   "text": "High byte of voice 3's order list."
+  },
+  {
+   "address": 57376,
+   "type": "line",
+   "text": "Low byte of where each voice's instrument program goes on."
+  },
+  {
+   "address": 57379,
+   "type": "line",
+   "text": "Low byte of the start of each voice's instrument, set by pattern command $81; copied to instrument_lo at each note."
+  },
+  {
+   "address": 57382,
+   "type": "line",
+   "text": "High byte of where each voice's instrument program goes on."
+  },
+  {
+   "address": 57385,
+   "type": "line",
+   "text": "High byte of the start of each voice's instrument."
+  },
+  {
+   "address": 57388,
+   "type": "line",
+   "text": "Each voice's offset into pulse_programs."
+  },
+  {
+   "address": 57391,
+   "type": "line",
+   "text": "The pulse program each voice restarts at on a new note, set by pattern command $82."
+  },
+  {
+   "address": 57394,
+   "type": "line",
+   "text": "Cleared by pattern command $83 and never set, so the second vibrato table is never chosen."
+  },
+  {
+   "address": 57397,
+   "type": "line",
+   "text": "Each voice's offset into vibrato_programs."
+  },
+  {
+   "address": 57400,
+   "type": "line",
+   "text": "The vibrato program each voice restarts at on a new note, set by pattern command $83."
+  },
+  {
+   "address": 57403,
+   "type": "line",
+   "text": "Low byte of each voice's arpeggio notes (three bytes used)."
+  },
+  {
+   "address": 57409,
+   "type": "line",
+   "text": "High byte of each voice's arpeggio notes (three bytes used)."
+  },
+  {
+   "address": 57415,
+   "type": "line",
+   "text": "The filter program to restart at, set by pattern command $85."
+  },
+  {
+   "address": 57416,
+   "type": "line",
+   "text": "Offset into filter_programs of the filter's next step."
+  },
+  {
+   "address": 57417,
+   "type": "line",
+   "text": "Low part of the amount added to the cutoff each frame."
+  },
+  {
+   "address": 57418,
+   "type": "line",
+   "text": "High part of the amount added to the cutoff each frame."
+  },
+  {
+   "address": 57419,
+   "type": "line",
+   "text": "Cutoff high byte the filter restarts from, set by pattern command $85."
+  },
+  {
+   "address": 57420,
+   "type": "line",
+   "text": "Cutoff low byte the filter restarts from."
+  },
+  {
+   "address": 57421,
+   "type": "line",
+   "text": "The filter cutoff, high byte, before it is shifted into $D416."
+  },
+  {
+   "address": 57422,
+   "type": "line",
+   "text": "The filter cutoff, low byte; its low three bits go to $D415."
+  },
+  {
+   "address": 57423,
+   "type": "line",
+   "text": "Low byte of each voice's drum waveform list."
+  },
+  {
+   "address": 57426,
+   "type": "line",
+   "text": "Low byte of each voice's drum pitch list, which follows its waveforms."
+  },
+  {
+   "address": 57429,
+   "type": "line",
+   "text": "High byte of each voice's drum waveform list."
+  },
+  {
+   "address": 57432,
+   "type": "line",
+   "text": "High byte of each voice's drum pitch list."
+  },
+  {
+   "address": 57435,
+   "type": "line",
+   "text": "Low byte of each voice's pattern (or sound effect) being read."
+  },
+  {
+   "address": 57438,
+   "type": "line",
+   "text": "High byte of each voice's pattern being read."
+  },
+  {
+   "address": 57441,
+   "type": "line",
+   "text": "Each voice's frequency, low byte, as written to the SID."
+  },
+  {
+   "address": 57444,
+   "type": "line",
+   "text": "Each voice's frequency, high byte."
+  },
+  {
+   "address": 57447,
+   "type": "line",
+   "text": "Each voice's note number, an index into the frequency tables."
+  },
+  {
+   "address": 57450,
+   "type": "line",
+   "text": "Times left to play each voice's pattern again, set by order command $F1."
+  },
+  {
+   "address": 57453,
+   "type": "line",
+   "text": "Offset into the instrument program while one is read."
+  },
+  {
+   "address": 57454,
+   "type": "line",
+   "text": "SID register offset of the voice being worked on: 0, 7 or 14."
+  },
+  {
+   "address": 57455,
+   "type": "line",
+   "text": "Each voice's attack and decay from its instrument."
+  },
+  {
+   "address": 57458,
+   "type": "line",
+   "text": "Each voice's sustain and release from its instrument."
+  },
+  {
+   "address": 57461,
+   "type": "line",
+   "text": "Set when a voice has a vibrato program (pattern command $83)."
+  },
+  {
+   "address": 57464,
+   "type": "line",
+   "text": "Cleared with each voice and never read."
+  },
+  {
+   "address": 57467,
+   "type": "line",
+   "text": "Set when a voice plays an arpeggio (pattern command $84 or $8D)."
+  },
+  {
+   "address": 57470,
+   "type": "line",
+   "text": "The $D417 value given by pattern command $85, kept for the voice that set it; non-zero restarts the filter at each of its notes."
+  },
+  {
+   "address": 57471,
+   "type": "line",
+   "text": "Cleared with filter_routing by pattern command $85."
+  },
+  {
+   "address": 57472,
+   "type": "line",
+   "text": "Third byte cleared alongside filter_routing by pattern command $85, never otherwise read."
+  },
+  {
+   "address": 57473,
+   "type": "line",
+   "text": "Set while a voice plays a drum, which stops its instrument, pulse and vibrato programs."
+  },
+  {
+   "address": 57476,
+   "type": "line",
+   "text": "Set when a voice starts a note, so play_frame loads its frequency."
+  },
+  {
+   "address": 57479,
+   "type": "line",
+   "text": "Set by pattern command $87 and cleared by $88: notes then take their length from fixed_length."
+  },
+  {
+   "address": 57482,
+   "type": "line",
+   "text": "A pitch offset from the instrument program, added to the note for one step; zero again at the next step."
+  },
+  {
+   "address": 57485,
+   "type": "line",
+   "text": "Each voice's transpose, set by order command $F3 and added to every note."
+  },
+  {
+   "address": 57488,
+   "type": "line",
+   "text": "Each voice's pulse width, low byte."
+  },
+  {
+   "address": 57491,
+   "type": "line",
+   "text": "The pulse width each voice restarts at, low byte, from pattern command $82."
+  },
+  {
+   "address": 57494,
+   "type": "line",
+   "text": "Each voice's pulse width, high byte."
+  },
+  {
+   "address": 57497,
+   "type": "line",
+   "text": "The pulse width each voice restarts at, high byte."
+  },
+  {
+   "address": 57500,
+   "type": "line",
+   "text": "Amount added to each voice's pulse width each frame, low byte."
+  },
+  {
+   "address": 57503,
+   "type": "line",
+   "text": "Amount added to each voice's pulse width each frame, high byte."
+  },
+  {
+   "address": 57506,
+   "type": "line",
+   "text": "Amount added to each voice's frequency each frame by vibrato, low byte."
+  },
+  {
+   "address": 57509,
+   "type": "line",
+   "text": "Amount added to each voice's frequency each frame by vibrato, high byte."
+  },
+  {
+   "address": 57512,
+   "type": "line",
+   "text": "Each voice's position in its pattern."
+  },
+  {
+   "address": 57515,
+   "type": "line",
+   "text": "Frames before each voice's arpeggio moves to its next note."
+  },
+  {
+   "address": 57518,
+   "type": "line",
+   "text": "Frames each arpeggio note lasts."
+  },
+  {
+   "address": 57521,
+   "type": "line",
+   "text": "Each voice's position in its arpeggio."
+  },
+  {
+   "address": 57524,
+   "type": "line",
+   "text": "Number of notes in each voice's arpeggio."
+  },
+  {
+   "address": 57527,
+   "type": "line",
+   "text": "Scratch for shifting the cutoff into $D416."
+  },
+  {
+   "address": 57528,
+   "type": "line",
+   "text": "Number of frames in each voice's drum."
+  },
+  {
+   "address": 57531,
+   "type": "line",
+   "text": "Each voice's frame in its drum."
+  },
+  {
+   "address": 57534,
+   "type": "line",
+   "text": "Non-zero while the music fades out: frames between volume steps."
+  },
+  {
+   "address": 57535,
+   "type": "line",
+   "text": "Frames left before the next fade step."
+  },
+  {
+   "address": 57536,
+   "type": "line",
+   "text": "Frames between fade steps, reloaded into fade_count."
+  },
+  {
+   "address": 57537,
+   "type": "line",
+   "text": "The master volume written to $D418."
+  },
+  {
+   "address": 57538,
+   "type": "line",
+   "text": "Non-zero while the music fades in, until the volume reaches fade_in_target."
+  },
+  {
+   "address": 57539,
+   "type": "line",
+   "text": "The volume a fade-in stops at."
+  },
+  {
+   "address": 57540,
+   "type": "line",
+   "text": "Each voice's hold bits from pattern command $89: $04 keeps the instrument running into the next note, $02 the pulse, $01 the vibrato, $10 the arpeggio and $08 the filter; $20 restarts the filter at drums instead of notes."
+  },
+  {
+   "address": 57541,
+   "type": "line",
+   "text": "Voice 2's hold bits; stop_all sets all three to $FF."
+  },
+  {
+   "address": 57542,
+   "type": "line",
+   "text": "Voice 3's hold bits."
+  },
+  {
+   "address": 57543,
+   "type": "line",
+   "text": "Scratch: the effect table position while start_effect starts voices."
+  },
+  {
+   "address": 57544,
+   "type": "line",
+   "text": "Scratch: the drum number while its entry is found."
+  },
+  {
+   "address": 57545,
+   "type": "line",
+   "text": "Silences the SID, sets volume 15 with the low-pass filter mode ($D418 = $1F) and marks no tune playing. Called by every level as it starts."
+  },
+  {
+   "address": 57583,
+   "type": "line",
+   "text": "Starts sound effect X/4: the effect table's three bytes give a sound for each voice, $80 for none, and each named voice is set going on that sound's pattern."
+  },
+  {
+   "address": 57626,
+   "type": "line",
+   "text": "Sets voice Y going: active, note ends next frame, and its instrument, pulse, vibrato, arpeggio and drum cleared."
+  },
+  {
+   "address": 57688,
+   "type": "line",
+   "text": "Starts tune X (0, 6 or 12): takes each voice's order list from tune_table, reads its first pattern and resets its state, clears the SID and sets $D418 to $1F unless an order list began with a fade-in."
+  },
+  {
+   "address": 57910,
+   "type": "line",
+   "text": "The driver's once-a-frame entry: for each voice fades the volume, counts the note down, steps the instrument, pulse, vibrato and arpeggio, and writes the frequency; then plays the drums and steps the filter."
+  },
+  {
+   "address": 58071,
+   "type": "line",
+   "text": "Raises the volume one step when the fade-in's counter runs out, stopping at fade_in_target."
+  },
+  {
+   "address": 58107,
+   "type": "line",
+   "text": "Counts a voice's note down; at zero reads the next events from its pattern."
+  },
+  {
+   "address": 58140,
+   "type": "line",
+   "text": "Reads pattern bytes for a voice: $00-$5F is a note followed by its length, $60 holds the note, $80-$8D are commands."
+  },
+  {
+   "address": 58349,
+   "type": "line",
+   "text": "Low byte of the JMP to a pattern command's routine, patched from pattern_command_table."
+  },
+  {
+   "address": 58350,
+   "type": "line",
+   "text": "High byte of the JMP to a pattern command's routine."
+  },
+  {
+   "address": 58351,
+   "type": "line",
+   "text": "Pattern command $80: the pattern has ended; reads the next pattern from the order list."
+  },
+  {
+   "address": 58357,
+   "type": "line",
+   "text": "Reads the voice's order list: a byte below $F0 picks the next pattern, $F0-$F5 are commands."
+  },
+  {
+   "address": 58442,
+   "type": "line",
+   "text": "Low byte of the JMP to an order command's routine, patched from order_command_table."
+  },
+  {
+   "address": 58443,
+   "type": "line",
+   "text": "High byte of the JMP to an order command's routine."
+  },
+  {
+   "address": 58444,
+   "type": "line",
+   "text": "Order command $F0: jumps to the position given in the next byte."
+  },
+  {
+   "address": 58453,
+   "type": "line",
+   "text": "Order command $F1: plays the next pattern the given number of times."
+  },
+  {
+   "address": 58468,
+   "type": "line",
+   "text": "Order command $F2: stops the voice and silences it."
+  },
+  {
+   "address": 58485,
+   "type": "line",
+   "text": "Order command $F3: sets the voice's transpose."
+  },
+  {
+   "address": 58500,
+   "type": "line",
+   "text": "Order command $F4: starts a fade-out at the given speed."
+  },
+  {
+   "address": 58521,
+   "type": "line",
+   "text": "Order command $F5: starts a fade-in from volume 0 at the given speed up to the given volume."
+  },
+  {
+   "address": 58559,
+   "type": "line",
+   "text": "Counts the voice's instrument wait down; at zero runs the instrument program's commands until one of them waits."
+  },
+  {
+   "address": 58631,
+   "type": "line",
+   "text": "Low byte of the JMP to an instrument command's routine, patched from instrument_command_table."
+  },
+  {
+   "address": 58632,
+   "type": "line",
+   "text": "High byte of the JMP to an instrument command's routine."
+  },
+  {
+   "address": 58633,
+   "type": "line",
+   "text": "Instrument command 0: waits the given number of frames."
+  },
+  {
+   "address": 58645,
+   "type": "line",
+   "text": "Instrument command 1: carries on at the given address."
+  },
+  {
+   "address": 58665,
+   "type": "line",
+   "text": "Instrument command 2: sets attack/decay and sustain/release."
+  },
+  {
+   "address": 58696,
+   "type": "line",
+   "text": "Instrument command 3: writes a waveform to the control register and waits the given frames."
+  },
+  {
+   "address": 58721,
+   "type": "line",
+   "text": "Instrument command 4: writes a waveform and waits for the rest of the note less the given frames."
+  },
+  {
+   "address": 58750,
+   "type": "line",
+   "text": "Instrument command 5: writes a waveform, waits, and offsets the pitch for this step; an offset of 0 writes the highest frequency."
+  },
+  {
+   "address": 58804,
+   "type": "line",
+   "text": "Keeps the instrument program's new position for the voice."
+  },
+  {
+   "address": 58824,
+   "type": "line",
+   "text": "Pattern command $81: picks the instrument for the notes that follow."
+  },
+  {
+   "address": 58854,
+   "type": "line",
+   "text": "Pattern command $82: picks the pulse program and its starting width."
+  },
+  {
+   "address": 58880,
+   "type": "line",
+   "text": "Pattern command $83: picks the vibrato program and turns vibrato on."
+  },
+  {
+   "address": 58905,
+   "type": "line",
+   "text": "Pattern commands $84 and $8D: picks an arpeggio from arpeggio_table and turns vibrato off."
+  },
+  {
+   "address": 58967,
+   "type": "line",
+   "text": "Pattern command $87: gives every following note the same length."
+  },
+  {
+   "address": 58984,
+   "type": "line",
+   "text": "Pattern command $88: notes take their own length bytes again."
+  },
+  {
+   "address": 58995,
+   "type": "line",
+   "text": "Pattern command $89: sets the voice's hold bits."
+  },
+  {
+   "address": 59009,
+   "type": "line",
+   "text": "Pattern command $86: plays a drum from drum_table, then reads the length byte."
+  },
+  {
+   "address": 59133,
+   "type": "line",
+   "text": "Pattern command $85: sets the filter program, start cutoff and routing ($D417)."
+  },
+  {
+   "address": 59187,
+   "type": "line",
+   "text": "Steps the voice's pulse program when its wait runs out and adds the step to the pulse width each frame."
+  },
+  {
+   "address": 59261,
+   "type": "line",
+   "text": "Steps the voice's vibrato program when its wait runs out and adds the step to the frequency each frame."
+  },
+  {
+   "address": 59382,
+   "type": "line",
+   "text": "When its wait runs out, writes the arpeggio's next note to the voice's frequency."
+  },
+  {
+   "address": 59459,
+   "type": "line",
+   "text": "Steps the filter program when its wait runs out, adds the step to the cutoff and writes it to $D415 and $D416."
+  },
+  {
+   "address": 59547,
+   "type": "line",
+   "text": "For each voice playing a drum, writes the drum's next pitch and waveform, or turns the voice off at the end when no tune is playing."
+  },
+  {
+   "address": 59558,
+   "type": "line",
+   "text": "Read with an order command ($F0-$F5) as index, so the low bytes are at order_command_table; the label sits $F0 before it."
+  },
+  {
+   "address": 59564,
+   "type": "line",
+   "text": "Read with an order command as index, so the high bytes are at $E99C; the label sits $F0 before them."
+  },
+  {
+   "address": 59622,
+   "type": "line",
+   "text": "Low byte of the LDA operand that reads the drum's pitch list, patched per voice."
+  },
+  {
+   "address": 59623,
+   "type": "line",
+   "text": "High byte of the LDA operand that reads the drum's pitch list."
+  },
+  {
+   "address": 59636,
+   "type": "line",
+   "text": "Low byte of the LDA operand that reads the drum's waveform list, patched per voice."
+  },
+  {
+   "address": 59637,
+   "type": "line",
+   "text": "High byte of the LDA operand that reads the drum's waveform list."
+  },
+  {
+   "address": 59642,
+   "type": "line",
+   "text": "Read with a pattern command ($80-$8D) as index, so the low bytes are at pattern_command_table; the label sits $80 before it."
+  },
+  {
+   "address": 59654,
+   "type": "line",
+   "text": "Returns non-zero in A while any voice is still playing."
+  },
+  {
+   "address": 59656,
+   "type": "line",
+   "text": "Read with a pattern command as index, so the high bytes are at $E988; the label sits $80 before them."
+  },
+  {
+   "address": 59661,
+   "type": "line",
+   "text": "Stops all three voices, zeroes the volume and gates the voices off."
+  },
+  {
+   "address": 59701,
+   "type": "line",
+   "text": "Starts a fade-out with A frames between volume steps."
+  },
+  {
+   "address": 59716,
+   "type": "line",
+   "text": "Pattern command $8A: turns the voice off."
+  },
+  {
+   "address": 59727,
+   "type": "line",
+   "text": "Pattern command $8B: carries on reading at the given address."
+  },
+  {
+   "address": 59747,
+   "type": "line",
+   "text": "Pattern command $8C: calls the routine at the given address, then reads on."
+  },
+  {
+   "address": 59765,
+   "type": "line",
+   "text": "Low byte of the JSR operand pattern_call patches."
+  },
+  {
+   "address": 59766,
+   "type": "line",
+   "text": "High byte of the JSR operand pattern_call patches."
+  },
+  {
+   "address": 59770,
+   "type": "line",
+   "text": "Low bytes (14) then at $E988 high bytes (14) of the routines for pattern commands $80-$8D."
+  },
+  {
+   "address": 59798,
+   "type": "line",
+   "text": "Low bytes (6) then at $E99C high bytes (6) of the routines for order commands $F0-$F5."
+  },
+  {
+   "address": 59810,
+   "type": "line",
+   "text": "Low bytes of the routines for instrument commands 0-6."
+  },
+  {
+   "address": 59817,
+   "type": "line",
+   "text": "High bytes of the routines for instrument commands 0-6."
+  },
+  {
+   "address": 59824,
+   "type": "line",
+   "text": "SID register offset of each voice: 0, 7 and 14."
+  },
+  {
+   "address": 59838,
+   "type": "line",
+   "text": "Low byte of the SID frequency of each of the 94 notes; level 2 rewrites note 0 to make its engine sound."
+  },
+  {
+   "address": 59932,
+   "type": "line",
+   "text": "High byte of the SID frequency of each of the 94 notes."
+  },
+  {
+   "address": 60026,
+   "type": "line",
+   "text": "13 drums of five bytes: waveform list (low, high), number of frames, sustain/release, pulse width high."
+  },
+  {
+   "address": 60027,
+   "type": "line",
+   "text": "Read as drum_table+1: the high byte of each drum's waveform list."
+  },
+  {
+   "address": 60028,
+   "type": "line",
+   "text": "Read as drum_table+2: each drum's number of frames."
+  },
+  {
+   "address": 60029,
+   "type": "line",
+   "text": "Read as drum_table+3: each drum's sustain/release."
+  },
+  {
+   "address": 60030,
+   "type": "line",
+   "text": "Read as drum_table+4: each drum's pulse width high byte."
+  },
+  {
+   "address": 60091,
+   "type": "line",
+   "text": "Each drum's waveform bytes followed by the same number of pitch bytes, one of each per frame."
+  },
+  {
+   "address": 60367,
+   "type": "line",
+   "text": "Three tunes of six bytes: the low and high byte of each voice's order list."
+  },
+  {
+   "address": 60368,
+   "type": "line",
+   "text": "Read as tune_table+1: voice 1's order list, high byte."
+  },
+  {
+   "address": 60369,
+   "type": "line",
+   "text": "Read as tune_table+2: voice 2's order list, low byte."
+  },
+  {
+   "address": 60370,
+   "type": "line",
+   "text": "Read as tune_table+3: voice 2's order list, high byte."
+  },
+  {
+   "address": 60371,
+   "type": "line",
+   "text": "Read as tune_table+4: voice 3's order list, low byte."
+  },
+  {
+   "address": 60372,
+   "type": "line",
+   "text": "Read as tune_table+5: voice 3's order list, high byte."
+  },
+  {
+   "address": 60385,
+   "type": "line",
+   "text": "Low byte of each of the 26 patterns the order lists name; the last five all point at $F02F."
+  },
+  {
+   "address": 60411,
+   "type": "line",
+   "text": "High byte of each pattern."
+  },
+  {
+   "address": 60437,
+   "type": "line",
+   "text": "Pulse steps of three bytes (frames, width step low, step high); a zero then gives the offset to go on from."
+  },
+  {
+   "address": 60490,
+   "type": "line",
+   "text": "Vibrato steps of three bytes (frames, frequency step low, step high); a zero then gives the offset to go on from."
+  },
+  {
+   "address": 60571,
+   "type": "line",
+   "text": "Pointer to each arpeggio (only one, at $EC9D: speed 3, six notes 0, 5, 7, 12, 17, 19); also the second vibrato table that is never chosen."
+  },
+  {
+   "address": 60572,
+   "type": "line",
+   "text": "Read as arpeggio_table+1: the arpeggio's high byte."
+  },
+  {
+   "address": 60581,
+   "type": "line",
+   "text": "Filter steps of three bytes (frames, cutoff step low, step high); a zero then gives the offset to go on from."
+  },
+  {
+   "address": 60609,
+   "type": "line",
+   "text": "The address of each of the 17 instrument programs, low byte first."
+  },
+  {
+   "address": 60610,
+   "type": "line",
+   "text": "Read as instrument_table+1: each instrument's high byte."
+  },
+  {
+   "address": 60643,
+   "type": "line",
+   "text": "The 17 instrument programs: command bytes 0-6 each followed by their arguments, read by instrument_tick."
+  },
+  {
+   "address": 60896,
+   "type": "line",
+   "text": "Tune 0's order lists: voice 1 at $EDE0, voice 2 at $EDF5, voice 3 at $EE06. Voice 1 starts with a fade-in ($F5)."
+  },
+  {
+   "address": 60954,
+   "type": "line",
+   "text": "Patterns 0-11: notes, lengths and commands $80-$8D, each ended by $80."
+  },
+  {
+   "address": 61244,
+   "type": "line",
+   "text": "Tune 1's order lists: voice 1 at $EF3C, voice 2 at $EF48, voice 3 at $EF4E."
+  },
+  {
+   "address": 61268,
+   "type": "line",
+   "text": "Patterns 12-14."
+  },
+  {
+   "address": 61410,
+   "type": "line",
+   "text": "Tune 2's order lists: voice 1 at $EFE2, voice 2 at $EFF3, voice 3 at $EFF6 (which stops the voice at once with $F2)."
+  },
+  {
+   "address": 61432,
+   "type": "line",
+   "text": "Patterns 15-20."
+  },
+  {
+   "address": 61487,
+   "type": "line",
+   "text": "19 sound effects of four bytes: the sound each voice plays (an index into sound_table, $80 for none), then a spare zero."
+  },
+  {
+   "address": 61563,
+   "type": "line",
+   "text": "Address of each of the 20 effect sounds, low byte first; the sounds are patterns in the music's own format."
+  },
+  {
+   "address": 61564,
+   "type": "line",
+   "text": "Read as sound_table+1: each effect sound's high byte."
+  },
+  {
+   "address": 61603,
+   "type": "line",
+   "text": "The 20 effect sounds, patterns that mostly end with $8A (voice off) or loop with $8B."
+  },
+  {
+   "address": 61768,
+   "type": "line",
+   "text": "Jumps to routine A of resident_routines (0 is test_key, 1 is pause_check), by pushing its address less one and returning."
+  },
+  {
+   "address": 61780,
+   "type": "line",
+   "text": "Addresses less one of the routines call_by_number reaches: test_key and pause_check."
+  },
+  {
+   "address": 61781,
+   "type": "line",
+   "text": "Read as resident_routines+1: the high bytes."
+  },
+  {
+   "address": 61784,
+   "type": "line",
+   "text": "Returns carry set when key A (row \u00d7 8 + column of the keyboard matrix) is held, reading it twice to rule out a joystick."
+  },
+  {
+   "address": 61824,
+   "type": "line",
+   "text": "The value written to $DC00 to select each keyboard row."
+  },
+  {
+   "address": 61832,
+   "type": "line",
+   "text": "The bit of $DC01 for each keyboard column."
+  },
+  {
+   "address": 61840,
+   "type": "line",
+   "text": "When RUN/STOP is pressed, waits for it to be let go and pressed and let go again, so the game pauses; skipped while pause_lock is set."
+  },
+  {
+   "address": 61873,
+   "type": "line",
+   "text": "Clears pause_lock when RUN/STOP is not held."
+  },
+  {
+   "address": 61879,
+   "type": "line",
+   "text": "Set after a pause so holding RUN/STOP does not pause again at once."
+  },
+  {
+   "address": 61880,
+   "type": "line",
+   "text": "The high-score table: ten entries of 19 bytes, each a screen row, a column, six score digits, six spaces and a five-letter name; it starts with BOBBY 100000."
+  },
+  {
+   "address": 61881,
+   "type": "line",
+   "text": "Read as hiscore_table+1: the first entry's screen column."
+  },
+  {
+   "address": 61882,
+   "type": "line",
+   "text": "The first entry's first score digit."
+  },
+  {
+   "address": 61883,
+   "type": "line",
+   "text": "The first entry's second score digit."
+  },
+  {
+   "address": 61884,
+   "type": "line",
+   "text": "The first entry's third score digit."
+  },
+  {
+   "address": 61885,
+   "type": "line",
+   "text": "The first entry's fourth score digit."
+  },
+  {
+   "address": 61892,
+   "type": "line",
+   "text": "The first entry's fifth space before the name."
+  },
+  {
+   "address": 61893,
+   "type": "line",
+   "text": "The first entry's last space before the name."
+  },
+  {
+   "address": 61894,
+   "type": "line",
+   "text": "The first entry's first name letter."
+  },
+  {
+   "address": 61895,
+   "type": "line",
+   "text": "The first entry's second name letter."
+  },
+  {
+   "address": 61896,
+   "type": "line",
+   "text": "The first entry's third name letter."
+  },
+  {
+   "address": 61899,
+   "type": "line",
+   "text": "The second entry (MART 090000): its screen row."
+  },
+  {
+   "address": 61900,
+   "type": "line",
+   "text": "The second entry's screen column."
+  },
+  {
+   "address": 61901,
+   "type": "line",
+   "text": "The second entry's first score digit."
+  },
+  {
+   "address": 61902,
+   "type": "line",
+   "text": "The second entry's second score digit."
+  },
+  {
+   "address": 61903,
+   "type": "line",
+   "text": "The second entry's third score digit."
+  },
+  {
+   "address": 61904,
+   "type": "line",
+   "text": "The second entry's fourth score digit."
+  },
+  {
+   "address": 61911,
+   "type": "line",
+   "text": "The second entry's fifth space before the name."
+  },
+  {
+   "address": 61912,
+   "type": "line",
+   "text": "The second entry's last space before the name."
+  },
+  {
+   "address": 61913,
+   "type": "line",
+   "text": "The second entry's first name letter."
+  },
+  {
+   "address": 61914,
+   "type": "line",
+   "text": "The second entry's second name letter."
+  },
+  {
+   "address": 61915,
+   "type": "line",
+   "text": "The rest of the table from the second entry's third letter: DON, JACK, RAY, KEN, JON, STEVE, HOLLY and ARNIE with 080000 down to 010000."
+  },
+  {
+   "address": 62070,
+   "type": "line",
+   "text": "Entry to the unpacker: every level file loads at $0942 and the loader jumps here. Switches all ROM and I/O out, unpacks level X (the LDX operand, patched before each level), then switches I/O back and jumps to the level at $1000."
+  },
+  {
+   "address": 62075,
+   "type": "line",
+   "text": "Operand of the LDX: the level number less one, set before each level loads."
+  },
+  {
+   "address": 62086,
+   "type": "line",
+   "text": "For each of the nine levels, the low byte of the end of its packed data."
+  },
+  {
+   "address": 62095,
+   "type": "line",
+   "text": "For each level, the high byte of the end of its packed data."
+  },
+  {
+   "address": 62104,
+   "type": "line",
+   "text": "For each level, the low byte of the last address it unpacks to ($FF)."
+  },
+  {
+   "address": 62113,
+   "type": "line",
+   "text": "For each level, the high byte of the last address it unpacks to ($DF or $CF)."
+  },
+  {
+   "address": 62122,
+   "type": "line",
+   "text": "For each level, the length of the first run of literal bytes."
+  },
+  {
+   "address": 62131,
+   "type": "line",
+   "text": "Copies the $141 bytes found $41 before the packed end down to $0801-$0941, then reads the packed bytes backwards and writes the unpacked level backwards from its end. Control bytes choose between copying bytes straight from the packed data and repeating bytes already unpacked, at a distance and length the control byte and the bytes after it give."
+  },
+  {
+   "address": 62336,
+   "type": "line",
+   "text": "Copies run_length bytes straight from the packed data to the output, moving both pointers down."
+  },
+  {
+   "address": 62356,
+   "type": "line",
+   "text": "Moves the output pointer down by run_length and copies run_length bytes (and 256 more for each count in extra_pages) from copy_from to it."
+  },
+  {
+   "address": 62405,
+   "type": "line",
+   "text": "Moves the output pointer down a page and counts the pages written, up to 8, in distance_pages."
+  },
+  {
+   "address": 62416,
+   "type": "line",
+   "text": "Returns the byte before the packed-data pointer and moves it down; once the pointer falls below $0801 it drops its caller's return address, which ends unpack."
+  }
+ ]
+}

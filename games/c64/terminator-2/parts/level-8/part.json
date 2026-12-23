@@ -1,0 +1,21 @@
+{
+  "title": "Level 8: the SWAT van chase",
+  "order": 11,
+  "over": "resident",
+  "ranges": [
+    [
+      "$0801",
+      "$DFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

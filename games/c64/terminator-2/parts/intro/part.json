@@ -1,0 +1,21 @@
+{
+  "title": "The title sequence",
+  "order": 2,
+  "over": "resident",
+  "ranges": [
+    [
+      "$0800",
+      "$FFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

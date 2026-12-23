@@ -1,0 +1,21 @@
+{
+  "title": "Level 4: the hospital escape",
+  "order": 7,
+  "over": "resident",
+  "ranges": [
+    [
+      "$0801",
+      "$DFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

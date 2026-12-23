@@ -1,0 +1,21 @@
+{
+  "title": "Level 2: the storm drain chase",
+  "order": 5,
+  "over": "resident",
+  "ranges": [
+    [
+      "$0801",
+      "$DFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

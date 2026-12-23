@@ -1,0 +1,59 @@
+{
+  "title": "Level 9: the steel mill",
+  "order": 12,
+  "over": "resident",
+  "ranges": [
+    [
+      "$0801",
+      "$DFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": "$5000"
+  },
+  "coverage": {
+    "exclude": [
+      [
+        "$0801",
+        "$0FFF",
+        "bytes left in RAM from before the level loaded (not the level's); no code reads them"
+      ],
+      [
+        "$3315",
+        "$3FFF",
+        "bytes left in RAM from before the level loaded (where level 1 keeps four fighter frames); no code reads them except the unused frame copiers 17, 18, 34 and 35"
+      ],
+      [
+        "$4400",
+        "$4BFF",
+        "two copies of the screen at $4000 that level_setup makes, and the sprite pointers irq_top writes; the file's bytes are overwritten before they are seen"
+      ],
+      [
+        "$6000",
+        "$65FF",
+        "the two fighters' sprites, which frame_copiers fill each frame; the file's bytes are overwritten before they are seen"
+      ],
+      [
+        "$7000",
+        "$77FF",
+        "the two panel screens, copied from $4000 by level_setup with the score and sprite pointers written over them; the file's bytes are overwritten before they are seen"
+      ]
+    ],
+    "extra": [
+      [
+        "$4000",
+        "$43FF",
+        "the backdrop's character layout and the first sprite pointers, loaded with the level; level_setup copies the layout to the other four screens"
+      ]
+    ],
+    "include": [
+      [
+        "$D000",
+        "$DFFF",
+        "the T-1000's multicolour frame halves, read with the I/O switched out ($01 = $30)"
+      ]
+    ]
+  },
+  "io": []
+}

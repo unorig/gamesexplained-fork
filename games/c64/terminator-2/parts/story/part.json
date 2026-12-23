@@ -1,0 +1,25 @@
+{
+  "title": "The story screens",
+  "order": 3,
+  "over": "resident",
+  "ranges": [
+    [
+      "$1000",
+      "$33FF"
+    ],
+    [
+      "$8000",
+      "$8A27"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}
