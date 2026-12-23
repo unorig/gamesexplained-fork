@@ -1,0 +1,37 @@
+{
+  "title": "Level 8: street",
+  "order": 18,
+  "over": "loading",
+  "ranges": [
+    [
+      "$0880",
+      "$3FFF"
+    ],
+    [
+      "$4800",
+      "$7FFF"
+    ],
+    [
+      "$8200",
+      "$A5FF"
+    ],
+    [
+      "$BEA6",
+      "$CEFF"
+    ],
+    [
+      "$E000",
+      "$FFEF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

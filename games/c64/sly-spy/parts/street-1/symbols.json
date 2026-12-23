@@ -1,0 +1,7668 @@
+{
+ "schema": 1,
+ "platform": "c64",
+ "game": "sly-spy",
+ "part": "street-1",
+ "build": "",
+ "source": "regenerator2000 live",
+ "regions": {
+  "exclude": [
+   [
+    256,
+    511,
+    "stack"
+   ],
+   [
+    53248,
+    57343,
+    "I/O and colour RAM"
+   ],
+   [
+    0,
+    2175,
+    "Loading picture"
+   ],
+   [
+    16384,
+    18431,
+    "Loading picture"
+   ],
+   [
+    32768,
+    33279,
+    "Loading picture"
+   ],
+   [
+    38912,
+    48805,
+    "Loading picture"
+   ],
+   [
+    52992,
+    57343,
+    "Loading picture"
+   ],
+   [
+    57600,
+    61183,
+    "Loading picture"
+   ],
+   [
+    65520,
+    65535,
+    "Loading picture"
+   ]
+  ],
+  "extra": [],
+  "edges": [
+   0,
+   256,
+   512,
+   1024,
+   2048,
+   4096,
+   16384,
+   32768,
+   40960,
+   49152,
+   53248,
+   57344
+  ],
+  "elsewhere": [
+   [
+    0,
+    2175,
+    "Loading picture"
+   ],
+   [
+    16384,
+    18431,
+    "Loading picture"
+   ],
+   [
+    32768,
+    33279,
+    "Loading picture"
+   ],
+   [
+    38912,
+    48805,
+    "Loading picture"
+   ],
+   [
+    52992,
+    57343,
+    "Loading picture"
+   ],
+   [
+    57600,
+    61183,
+    "Loading picture"
+   ],
+   [
+    65520,
+    65535,
+    "Loading picture"
+   ]
+  ]
+ },
+ "blocks": [
+  {
+   "start": 2176,
+   "end": 2559,
+   "type": "Code"
+  },
+  {
+   "start": 2560,
+   "end": 2569,
+   "type": "Byte"
+  },
+  {
+   "start": 2570,
+   "end": 2583,
+   "type": "Word"
+  },
+  {
+   "start": 2584,
+   "end": 2584,
+   "type": "Undefined"
+  },
+  {
+   "start": 2585,
+   "end": 2590,
+   "type": "Word"
+  },
+  {
+   "start": 2591,
+   "end": 2599,
+   "type": "Byte"
+  },
+  {
+   "start": 2600,
+   "end": 2791,
+   "type": "Code"
+  },
+  {
+   "start": 2792,
+   "end": 2792,
+   "type": "Undefined"
+  },
+  {
+   "start": 2793,
+   "end": 2865,
+   "type": "Code"
+  },
+  {
+   "start": 2866,
+   "end": 2866,
+   "type": "Byte"
+  },
+  {
+   "start": 2867,
+   "end": 2958,
+   "type": "Code"
+  },
+  {
+   "start": 2959,
+   "end": 3014,
+   "type": "Byte"
+  },
+  {
+   "start": 3015,
+   "end": 3103,
+   "type": "Code"
+  },
+  {
+   "start": 3104,
+   "end": 3115,
+   "type": "Byte"
+  },
+  {
+   "start": 3116,
+   "end": 3444,
+   "type": "Code"
+  },
+  {
+   "start": 3445,
+   "end": 3452,
+   "type": "Byte"
+  },
+  {
+   "start": 3453,
+   "end": 3503,
+   "type": "Code"
+  },
+  {
+   "start": 3504,
+   "end": 3541,
+   "type": "Byte"
+  },
+  {
+   "start": 3542,
+   "end": 3700,
+   "type": "Code"
+  },
+  {
+   "start": 3701,
+   "end": 3705,
+   "type": "Byte"
+  },
+  {
+   "start": 3706,
+   "end": 3736,
+   "type": "Code"
+  },
+  {
+   "start": 3737,
+   "end": 3737,
+   "type": "Undefined"
+  },
+  {
+   "start": 3738,
+   "end": 3965,
+   "type": "Code"
+  },
+  {
+   "start": 3966,
+   "end": 3966,
+   "type": "Undefined"
+  },
+  {
+   "start": 3967,
+   "end": 4120,
+   "type": "Code"
+  },
+  {
+   "start": 4121,
+   "end": 4154,
+   "type": "Byte"
+  },
+  {
+   "start": 4155,
+   "end": 4166,
+   "type": "Word"
+  },
+  {
+   "start": 4167,
+   "end": 4167,
+   "type": "Undefined"
+  },
+  {
+   "start": 4168,
+   "end": 4241,
+   "type": "Code"
+  },
+  {
+   "start": 4242,
+   "end": 4245,
+   "type": "Byte"
+  },
+  {
+   "start": 4246,
+   "end": 4940,
+   "type": "Code"
+  },
+  {
+   "start": 4941,
+   "end": 5101,
+   "type": "Byte"
+  },
+  {
+   "start": 5102,
+   "end": 5197,
+   "type": "Word"
+  },
+  {
+   "start": 5198,
+   "end": 5611,
+   "type": "Byte"
+  },
+  {
+   "start": 5612,
+   "end": 5705,
+   "type": "Code"
+  },
+  {
+   "start": 5706,
+   "end": 5820,
+   "type": "Byte"
+  },
+  {
+   "start": 5821,
+   "end": 6323,
+   "type": "Code"
+  },
+  {
+   "start": 6324,
+   "end": 6344,
+   "type": "Byte"
+  },
+  {
+   "start": 6345,
+   "end": 6691,
+   "type": "Code"
+  },
+  {
+   "start": 6692,
+   "end": 6756,
+   "type": "Byte"
+  },
+  {
+   "start": 6757,
+   "end": 7060,
+   "type": "Code"
+  },
+  {
+   "start": 7061,
+   "end": 7089,
+   "type": "Byte"
+  },
+  {
+   "start": 7090,
+   "end": 8059,
+   "type": "Code"
+  },
+  {
+   "start": 8060,
+   "end": 8063,
+   "type": "Byte"
+  },
+  {
+   "start": 8064,
+   "end": 8123,
+   "type": "Word"
+  },
+  {
+   "start": 8124,
+   "end": 8316,
+   "type": "Byte"
+  },
+  {
+   "start": 8317,
+   "end": 8494,
+   "type": "Code"
+  },
+  {
+   "start": 8495,
+   "end": 8546,
+   "type": "Byte"
+  },
+  {
+   "start": 8547,
+   "end": 9134,
+   "type": "Code"
+  },
+  {
+   "start": 9135,
+   "end": 9138,
+   "type": "Byte"
+  },
+  {
+   "start": 9139,
+   "end": 9200,
+   "type": "Code"
+  },
+  {
+   "start": 9201,
+   "end": 9315,
+   "type": "Byte"
+  },
+  {
+   "start": 9316,
+   "end": 10007,
+   "type": "Code"
+  },
+  {
+   "start": 10008,
+   "end": 10008,
+   "type": "Byte"
+  },
+  {
+   "start": 10009,
+   "end": 10167,
+   "type": "Code"
+  },
+  {
+   "start": 10168,
+   "end": 10182,
+   "type": "Byte"
+  },
+  {
+   "start": 10183,
+   "end": 10504,
+   "type": "Code"
+  },
+  {
+   "start": 10505,
+   "end": 10528,
+   "type": "Byte"
+  },
+  {
+   "start": 10529,
+   "end": 10798,
+   "type": "Code"
+  },
+  {
+   "start": 10799,
+   "end": 10880,
+   "type": "Byte"
+  },
+  {
+   "start": 10881,
+   "end": 13368,
+   "type": "Code"
+  },
+  {
+   "start": 13369,
+   "end": 13523,
+   "type": "Byte"
+  },
+  {
+   "start": 13524,
+   "end": 13865,
+   "type": "Code"
+  },
+  {
+   "start": 13866,
+   "end": 14191,
+   "type": "Byte"
+  },
+  {
+   "start": 14192,
+   "end": 14989,
+   "type": "Code"
+  },
+  {
+   "start": 14990,
+   "end": 14994,
+   "type": "Byte"
+  },
+  {
+   "start": 14995,
+   "end": 15387,
+   "type": "Code"
+  },
+  {
+   "start": 15388,
+   "end": 15435,
+   "type": "Byte"
+  },
+  {
+   "start": 15436,
+   "end": 15764,
+   "type": "Code"
+  },
+  {
+   "start": 15765,
+   "end": 15778,
+   "type": "Byte"
+  },
+  {
+   "start": 15779,
+   "end": 15809,
+   "type": "Code"
+  },
+  {
+   "start": 15810,
+   "end": 15889,
+   "type": "Byte"
+  },
+  {
+   "start": 15890,
+   "end": 16055,
+   "type": "Code"
+  },
+  {
+   "start": 16056,
+   "end": 16063,
+   "type": "Byte"
+  },
+  {
+   "start": 16064,
+   "end": 16293,
+   "type": "Code"
+  },
+  {
+   "start": 16294,
+   "end": 16332,
+   "type": "Byte"
+  },
+  {
+   "start": 16333,
+   "end": 16374,
+   "type": "Code"
+  },
+  {
+   "start": 16375,
+   "end": 16383,
+   "type": "Byte"
+  },
+  {
+   "start": 18432,
+   "end": 32767,
+   "type": "Byte"
+  },
+  {
+   "start": 33280,
+   "end": 38911,
+   "type": "Byte"
+  },
+  {
+   "start": 48806,
+   "end": 52991,
+   "type": "Byte"
+  },
+  {
+   "start": 57344,
+   "end": 57371,
+   "type": "Code"
+  },
+  {
+   "start": 57372,
+   "end": 57385,
+   "type": "Undefined"
+  },
+  {
+   "start": 57386,
+   "end": 57420,
+   "type": "Code"
+  },
+  {
+   "start": 57421,
+   "end": 57599,
+   "type": "Byte"
+  },
+  {
+   "start": 61184,
+   "end": 65519,
+   "type": "Byte"
+  }
+ ],
+ "symbols": [
+  {
+   "address": 2176,
+   "name": "level_start",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 2187,
+   "name": "b_088B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2276,
+   "name": "irq_handler",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2333,
+   "name": "b_091D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2362,
+   "name": "b_093A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2380,
+   "name": "irq_split_jump",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2381,
+   "name": "irq_split_jump_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 2382,
+   "name": "irq_split_jump_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 2383,
+   "name": "irq_split_top",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2430,
+   "name": "irq_split_screen",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2441,
+   "name": "b_0989",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2453,
+   "name": "irq_split_open",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2455,
+   "name": "b_0997",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2474,
+   "name": "irq_split_border",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2476,
+   "name": "b_09AC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2500,
+   "name": "irq_split_panel",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2527,
+   "name": "irq_split_none",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2530,
+   "name": "irq_split_lower",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2554,
+   "name": "irq_return",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 2560,
+   "name": "screen_select_values",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 2562,
+   "name": "irq_split_lines",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 2570,
+   "name": "irq_split_handlers",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 2571,
+   "name": "irq_split_handlers_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 2584,
+   "name": "nmi_handler",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2585,
+   "name": "level_vectors",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 2600,
+   "name": "draw_block",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 2606,
+   "name": "b_0A2E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2645,
+   "name": "b_0A55",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2683,
+   "name": "b_0A7B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2688,
+   "name": "j_0A80",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 2696,
+   "name": "j_0A88",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 2700,
+   "name": "b_0A8C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2706,
+   "name": "b_0A92",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2711,
+   "name": "b_0A97",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2736,
+   "name": "b_0AB0",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2744,
+   "name": "b_0AB8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2790,
+   "name": "b_0AE6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2792,
+   "name": "frame_ready",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 2793,
+   "name": "wait_frame",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 2805,
+   "name": "b_0AF5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2812,
+   "name": "b_0AFC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2828,
+   "name": "b_0B0C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2839,
+   "name": "wait_bottom",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 2844,
+   "name": "b_0B1C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2866,
+   "name": "pad_0b32",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 2867,
+   "name": "clear_screen",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 2887,
+   "name": "b_0B47",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2895,
+   "name": "b_0B4F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2920,
+   "name": "clear_screen_ram",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 2924,
+   "name": "b_0B6C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2943,
+   "name": "b_0B7F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 2975,
+   "name": "shadow_y",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 2983,
+   "name": "shadow_x",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 2991,
+   "name": "shadow_xhi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 2999,
+   "name": "shadow_ptr",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 3007,
+   "name": "shadow_col",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 3015,
+   "name": "copy_to_shadow",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 3017,
+   "name": "b_0BC9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3046,
+   "name": "load_sprites",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 3058,
+   "name": "b_0BF2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3090,
+   "name": "b_0C12",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3116,
+   "name": "load_shadow_sprites",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 3124,
+   "name": "b_0C34",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3161,
+   "name": "b_0C59",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3171,
+   "name": "load_sprite_band",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 3369,
+   "name": "b_0D29",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3379,
+   "name": "b_0D33",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3389,
+   "name": "b_0D3D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3399,
+   "name": "b_0D47",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3409,
+   "name": "b_0D51",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3419,
+   "name": "b_0D5B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3429,
+   "name": "b_0D65",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3439,
+   "name": "b_0D6F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3445,
+   "name": "bit_masks",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 3453,
+   "name": "random",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 3542,
+   "name": "boxes_overlap",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 3576,
+   "name": "b_0DF8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3594,
+   "name": "b_0E0A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3597,
+   "name": "b_0E0D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3600,
+   "name": "level_main",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 3687,
+   "name": "b_0E67",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3701,
+   "name": "rnd_seed",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 3706,
+   "name": "set_colours",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 3721,
+   "name": "level_loop",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 3737,
+   "name": "up_latch",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 3738,
+   "name": "read_controls",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 3779,
+   "name": "b_0EC3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3784,
+   "name": "b_0EC8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3786,
+   "name": "b_0ECA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3807,
+   "name": "b_0EDF",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3819,
+   "name": "b_0EEB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3834,
+   "name": "b_0EFA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3849,
+   "name": "b_0F09",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3867,
+   "name": "b_0F1B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3895,
+   "name": "b_0F37",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3910,
+   "name": "j_0F46",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 3922,
+   "name": "j_0F52",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 3928,
+   "name": "wait_release",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 3939,
+   "name": "clear_vars",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 3943,
+   "name": "b_0F67",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3952,
+   "name": "b_0F70",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 3959,
+   "name": "wait_frames",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 3966,
+   "name": "spawn_parity",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 3967,
+   "name": "spawn_extra",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 3986,
+   "name": "b_0F92",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4007,
+   "name": "spawn_extra_call",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 4008,
+   "name": "spawn_extra_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 4009,
+   "name": "spawn_extra_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 4023,
+   "name": "r_0FB7",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 4024,
+   "name": "spawn_enemies",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 4074,
+   "name": "r_0FEA",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 4075,
+   "name": "b_0FEB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4103,
+   "name": "spawn_call",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 4104,
+   "name": "spawn_call_lo",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 4105,
+   "name": "spawn_call_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 4120,
+   "name": "r_1018",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 4121,
+   "name": "spawn_list",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 4155,
+   "name": "spawn_routines",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 4156,
+   "name": "spawn_routines_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 4168,
+   "name": "sly_init",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 4242,
+   "name": "weapon_frame_base",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 4246,
+   "name": "sly_update",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 4254,
+   "name": "b_109E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4267,
+   "name": "b_10AB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4282,
+   "name": "b_10BA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4307,
+   "name": "b_10D3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4310,
+   "name": "b_10D6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4326,
+   "name": "b_10E6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4374,
+   "name": "b_1116",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4387,
+   "name": "b_1123",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4395,
+   "name": "b_112B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4398,
+   "name": "j_112E",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 4416,
+   "name": "b_1140",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4437,
+   "name": "b_1155",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4460,
+   "name": "b_116C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4465,
+   "name": "b_1171",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4524,
+   "name": "b_11AC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4530,
+   "name": "b_11B2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4558,
+   "name": "b_11CE",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4582,
+   "name": "b_11E6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4588,
+   "name": "b_11EC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4591,
+   "name": "b_11EF",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4647,
+   "name": "b_1227",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4660,
+   "name": "j_1234",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 4668,
+   "name": "b_123C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4726,
+   "name": "b_1276",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4729,
+   "name": "b_1279",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4739,
+   "name": "b_1283",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4750,
+   "name": "j_128E",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 4762,
+   "name": "b_129A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4777,
+   "name": "j_12A9",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 4780,
+   "name": "b_12AC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4812,
+   "name": "b_12CC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4815,
+   "name": "b_12CF",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4825,
+   "name": "b_12D9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4836,
+   "name": "b_12E4",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4839,
+   "name": "j_12E7",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 4882,
+   "name": "b_1312",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4927,
+   "name": "b_133F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 4940,
+   "name": "r_134C",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 4941,
+   "name": "facing_stick",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 4943,
+   "name": "gun_offset_y",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 4970,
+   "name": "stick_action",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5002,
+   "name": "stick_facing",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5038,
+   "name": "stick_move",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5070,
+   "name": "stick_move_count",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5102,
+   "name": "action_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5103,
+   "name": "action_frames_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5198,
+   "name": "action_is_jump",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5206,
+   "name": "action_frame_time",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5230,
+   "name": "action_frame_count",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5254,
+   "name": "action_frame_list",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 5518,
+   "name": "move_tables",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5519,
+   "name": "move_tables_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5612,
+   "name": "sly_attack_box",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 5621,
+   "name": "r_15F5",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 5622,
+   "name": "b_15F6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 5650,
+   "name": "b_1612",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 5706,
+   "name": "kick_step",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5813,
+   "name": "action_sounds",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5821,
+   "name": "spawn_flyer",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 5851,
+   "name": "b_16DB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 5861,
+   "name": "j_16E5",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 5867,
+   "name": "flyers_update",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 5869,
+   "name": "j_16ED",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 5877,
+   "name": "b_16F5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 5902,
+   "name": "b_170E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 5918,
+   "name": "b_171E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 5921,
+   "name": "b_1721",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 5929,
+   "name": "b_1729",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 5963,
+   "name": "b_174B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 5997,
+   "name": "j_176D",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6033,
+   "name": "b_1791",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6045,
+   "name": "b_179D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6054,
+   "name": "b_17A6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6068,
+   "name": "j_17B4",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6083,
+   "name": "j_17C3",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6103,
+   "name": "b_17D7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6136,
+   "name": "b_17F8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6148,
+   "name": "b_1804",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6157,
+   "name": "b_180D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6171,
+   "name": "j_181B",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6189,
+   "name": "b_182D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6228,
+   "name": "j_1854",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6234,
+   "name": "r_185A",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 6235,
+   "name": "flyer_fire_maybe",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 6242,
+   "name": "flyer_fire",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 6248,
+   "name": "r_1868",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 6249,
+   "name": "b_1869",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6286,
+   "name": "scroll_object",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 6308,
+   "name": "r_18A4",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 6309,
+   "name": "b_18A5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6323,
+   "name": "r_18B3",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 6324,
+   "name": "flyer_fall_steps",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6333,
+   "name": "flyer_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6334,
+   "name": "flyer_frames_1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6337,
+   "name": "flyer_hover_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6338,
+   "name": "flyer_turn_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6345,
+   "name": "enemy_fire",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 6390,
+   "name": "r_18F6",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 6391,
+   "name": "walker_fire",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 6414,
+   "name": "enemy_bullet_update",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 6429,
+   "name": "b_191D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6448,
+   "name": "b_1930",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6459,
+   "name": "b_193B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6472,
+   "name": "b_1948",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6475,
+   "name": "b_194B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6481,
+   "name": "b_1951",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6522,
+   "name": "b_197A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6544,
+   "name": "b_1990",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6565,
+   "name": "j_19A5",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6612,
+   "name": "r_19D4",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 6613,
+   "name": "j_19D5",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6624,
+   "name": "b_19E0",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6645,
+   "name": "b_19F5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6649,
+   "name": "j_19F9",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6658,
+   "name": "scroll_bullet",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 6680,
+   "name": "b_1A18",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6691,
+   "name": "r_1A23",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 6692,
+   "name": "bullet_arc",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6704,
+   "name": "bullet_colours",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6707,
+   "name": "burst_colours",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6710,
+   "name": "burst_times",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6713,
+   "name": "barrel_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6717,
+   "name": "bullet_arc_7",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6718,
+   "name": "bullet_arc_end",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 6757,
+   "name": "spawn_dog",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 6787,
+   "name": "b_1A83",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6797,
+   "name": "r_1A8D",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 6798,
+   "name": "dogs_update",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 6800,
+   "name": "j_1A90",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6808,
+   "name": "b_1A98",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6846,
+   "name": "b_1ABE",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6849,
+   "name": "b_1AC1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6895,
+   "name": "j_1AEF",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 6914,
+   "name": "b_1B02",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6929,
+   "name": "b_1B11",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6949,
+   "name": "b_1B25",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6963,
+   "name": "b_1B33",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 6981,
+   "name": "b_1B45",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7016,
+   "name": "j_1B68",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 7022,
+   "name": "r_1B6E",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 7023,
+   "name": "scroll_dog",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 7045,
+   "name": "r_1B85",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 7046,
+   "name": "b_1B86",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7060,
+   "name": "r_1B94",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 7061,
+   "name": "dog_fall_steps",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 7070,
+   "name": "dog_frames_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 7071,
+   "name": "dog_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 7086,
+   "name": "dog_frames_end",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 7087,
+   "name": "dog_frames_end_1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 7090,
+   "name": "spawn_walker",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 7131,
+   "name": "b_1BDB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7141,
+   "name": "j_1BE5",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 7203,
+   "name": "b_1C23",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7213,
+   "name": "r_1C2D",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 7214,
+   "name": "spawn_walker_drop",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 7255,
+   "name": "find_free_slot",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 7264,
+   "name": "b_1C60",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7273,
+   "name": "b_1C69",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7276,
+   "name": "walkers_update",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 7278,
+   "name": "j_1C6E",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 7286,
+   "name": "b_1C76",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7298,
+   "name": "b_1C82",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7313,
+   "name": "b_1C91",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7390,
+   "name": "b_1CDE",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7393,
+   "name": "j_1CE1",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 7416,
+   "name": "b_1CF8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7446,
+   "name": "b_1D16",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7456,
+   "name": "j_1D20",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 7514,
+   "name": "b_1D5A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7553,
+   "name": "b_1D81",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7568,
+   "name": "j_1D90",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 7588,
+   "name": "b_1DA4",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7611,
+   "name": "b_1DBB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7614,
+   "name": "b_1DBE",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7628,
+   "name": "b_1DCC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7646,
+   "name": "j_1DDE",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 7710,
+   "name": "j_1E1E",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 7716,
+   "name": "r_1E24",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 7717,
+   "name": "scroll_walker",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 7739,
+   "name": "r_1E3B",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 7740,
+   "name": "b_1E3C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7754,
+   "name": "r_1E4A",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 7755,
+   "name": "walker_think_t2",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 7785,
+   "name": "b_1E69",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7799,
+   "name": "b_1E77",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7805,
+   "name": "j_1E7D",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 7814,
+   "name": "b_1E86",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7817,
+   "name": "walker_think",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 7822,
+   "name": "b_1E8E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7825,
+   "name": "b_1E91",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7849,
+   "name": "b_1EA9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7864,
+   "name": "b_1EB8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7867,
+   "name": "b_1EBB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7905,
+   "name": "b_1EE1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7927,
+   "name": "b_1EF7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7930,
+   "name": "b_1EFA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7962,
+   "name": "b_1F1A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7985,
+   "name": "b_1F31",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 7999,
+   "name": "b_1F3F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8005,
+   "name": "j_1F45",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 8012,
+   "name": "j_1F4C",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 8018,
+   "name": "j_1F52",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 8035,
+   "name": "j_1F63",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 8038,
+   "name": "sly_is_right",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 8054,
+   "name": "b_1F76",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8057,
+   "name": "b_1F79",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8060,
+   "name": "walker_colours",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8064,
+   "name": "walker_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8065,
+   "name": "walker_frames_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8092,
+   "name": "walker_frames_t2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8093,
+   "name": "walker_frames_t2_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8124,
+   "name": "walker_frame_lists",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 8214,
+   "name": "walker_frame_time",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8223,
+   "name": "walker_frame_count",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8232,
+   "name": "walker_move_ptrs",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8233,
+   "name": "walker_moves",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8280,
+   "name": "bullet_col",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8283,
+   "name": "grenade_col",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8286,
+   "name": "bullet_row",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8289,
+   "name": "grenade_row",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8292,
+   "name": "bullet_under",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8298,
+   "name": "bullet_dir",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 8301,
+   "name": "grenade_dir",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8304,
+   "name": "screen_swapped",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 8305,
+   "name": "bullet_addr_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8311,
+   "name": "bullet_addr_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8317,
+   "name": "bullets_clear",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 8321,
+   "name": "b_2081",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8334,
+   "name": "bullets_move",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 8336,
+   "name": "b_2090",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8355,
+   "name": "b_20A3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8359,
+   "name": "bullets_draw",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 8361,
+   "name": "b_20A9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8390,
+   "name": "b_20C6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8401,
+   "name": "b_20D1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8432,
+   "name": "b_20F0",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8443,
+   "name": "b_20FB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8447,
+   "name": "b_20FF",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8451,
+   "name": "bullets_erase",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 8453,
+   "name": "b_2105",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8486,
+   "name": "b_2126",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8489,
+   "name": "b_2129",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8495,
+   "name": "bullet_steps",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8497,
+   "name": "bullet_steps_r",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8498,
+   "name": "bullet_rows",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 8547,
+   "name": "bullet_spent",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 8556,
+   "name": "r_216C",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 8557,
+   "name": "b_216D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8588,
+   "name": "b_218C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8602,
+   "name": "attack_hits",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 8604,
+   "name": "j_219C",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 8612,
+   "name": "b_21A4",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8653,
+   "name": "b_21CD",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8669,
+   "name": "walker_shot",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 8671,
+   "name": "j_21DF",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 8678,
+   "name": "b_21E6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8681,
+   "name": "b_21E9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8753,
+   "name": "b_2231",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8766,
+   "name": "b_223E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8783,
+   "name": "b_224F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8797,
+   "name": "b_225D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8850,
+   "name": "b_2292",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8856,
+   "name": "j_2298",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 8862,
+   "name": "b_229E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8864,
+   "name": "b_dog_shot",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 8972,
+   "name": "b_230C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 8975,
+   "name": "b_flyer_shot",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 8977,
+   "name": "b_2311",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9057,
+   "name": "b_2361",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9060,
+   "name": "b_barrel_shot",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 9128,
+   "name": "j_23A8",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 9134,
+   "name": "r_23AE",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 9135,
+   "name": "kill_scores",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 9139,
+   "name": "throw_grenade",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 9147,
+   "name": "b_23BB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9193,
+   "name": "b_23E9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9196,
+   "name": "j_23EC",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 9201,
+   "name": "unused_map_code",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 9316,
+   "name": "pickup_touch",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 9353,
+   "name": "b_2489",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9356,
+   "name": "b_248C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9429,
+   "name": "b_24D5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9443,
+   "name": "b_24E3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9451,
+   "name": "time_add",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 9480,
+   "name": "b_2508",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9498,
+   "name": "b_251A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9508,
+   "name": "b_2524",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9540,
+   "name": "j_2544",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 9547,
+   "name": "enemy_touch",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 9553,
+   "name": "b_2551",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9627,
+   "name": "b_259B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9629,
+   "name": "b_259D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9704,
+   "name": "b_25E8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9709,
+   "name": "b_25ED",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9779,
+   "name": "b_2633",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9784,
+   "name": "b_2638",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9856,
+   "name": "b_2680",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9861,
+   "name": "b_2685",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9907,
+   "name": "b_26B3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9943,
+   "name": "b_26D7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 9947,
+   "name": "sly_hit",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 9988,
+   "name": "lose_energy",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 10007,
+   "name": "r_2717",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 10008,
+   "name": "fire_latch",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 10009,
+   "name": "fire_button",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 10031,
+   "name": "r_272F",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 10032,
+   "name": "b_2730",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10044,
+   "name": "b_273C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10061,
+   "name": "b_274D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10078,
+   "name": "r_275E",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 10079,
+   "name": "golden_fire",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 10084,
+   "name": "b_2764",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10115,
+   "name": "b_2783",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10149,
+   "name": "b_27A5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10168,
+   "name": "bullet_row_offset",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 10181,
+   "name": "bullet_col_offset",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 10183,
+   "name": "fire_bullet",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 10185,
+   "name": "j_27C9",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 10193,
+   "name": "b_27D1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10298,
+   "name": "b_283A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10334,
+   "name": "r_285E",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 10335,
+   "name": "j_285F",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 10341,
+   "name": "r_2865",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 10342,
+   "name": "sly_attack_pose",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 10364,
+   "name": "b_287C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10366,
+   "name": "b_287E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10380,
+   "name": "golden_shot_move",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 10388,
+   "name": "b_2894",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10394,
+   "name": "b_289A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10410,
+   "name": "b_28AA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10420,
+   "name": "b_28B4",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10428,
+   "name": "b_28BC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10439,
+   "name": "b_28C7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10449,
+   "name": "r_28D1",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 10450,
+   "name": "drop_pickup",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 10455,
+   "name": "b_28D7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10484,
+   "name": "b_28F4",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10505,
+   "name": "pickup_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 10513,
+   "name": "pickup_colours",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 10529,
+   "name": "pickup_update",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 10535,
+   "name": "b_2927",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10564,
+   "name": "b_2944",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10575,
+   "name": "b_294F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10585,
+   "name": "b_2959",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10593,
+   "name": "b_2961",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10599,
+   "name": "b_2967",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10611,
+   "name": "b_2973",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10617,
+   "name": "gun_part_fly",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 10623,
+   "name": "b_297F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10684,
+   "name": "r_29BC",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 10685,
+   "name": "b_29BD",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10696,
+   "name": "b_29C8",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10705,
+   "name": "b_29D1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10712,
+   "name": "gun_assemble",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 10718,
+   "name": "b_29DE",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10743,
+   "name": "b_29F7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10757,
+   "name": "b_2A05",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10781,
+   "name": "b_2A1D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10799,
+   "name": "zero_fill_2a2f",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 10879,
+   "name": "scroll_copy_flag",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 10881,
+   "name": "scroll_screen",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 10929,
+   "name": "b_2AB1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10937,
+   "name": "b_2AB9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10973,
+   "name": "b_2ADD",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 10978,
+   "name": "b_2AE2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11021,
+   "name": "b_2B0D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11024,
+   "name": "b_2B10",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11032,
+   "name": "b_2B18",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11070,
+   "name": "b_2B3E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11078,
+   "name": "copy_down_third",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 11091,
+   "name": "b_2B53",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11103,
+   "name": "b_2B5F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11155,
+   "name": "b_2B93",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11157,
+   "name": "b_2B95",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11209,
+   "name": "b_2BC9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11211,
+   "name": "b_2BCB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11263,
+   "name": "copy_up_third",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 11276,
+   "name": "b_2C0C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11288,
+   "name": "b_2C18",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11340,
+   "name": "b_2C4C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11342,
+   "name": "b_2C4E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11394,
+   "name": "b_2C82",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11396,
+   "name": "b_2C84",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11448,
+   "name": "copy_left_third",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 11461,
+   "name": "b_2CC5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11473,
+   "name": "b_2CD1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11533,
+   "name": "b_2D0D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11535,
+   "name": "b_2D0F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11589,
+   "name": "b_2D45",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11591,
+   "name": "b_2D47",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11645,
+   "name": "copy_right_third",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 11658,
+   "name": "b_2D8A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11670,
+   "name": "b_2D96",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11728,
+   "name": "b_2DD0",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11730,
+   "name": "b_2DD2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11782,
+   "name": "b_2E06",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11784,
+   "name": "b_2E08",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11836,
+   "name": "scroll_done",
+   "type": "Return",
+   "kind": "user"
+  },
+  {
+   "address": 11837,
+   "name": "copy_down_third_b",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 11849,
+   "name": "b_2E49",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11889,
+   "name": "b_2E71",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11891,
+   "name": "b_2E73",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11931,
+   "name": "b_2E9B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11933,
+   "name": "b_2E9D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 11979,
+   "name": "copy_up_third_b",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 11996,
+   "name": "b_2EDC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12048,
+   "name": "b_2F10",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12050,
+   "name": "b_2F12",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12102,
+   "name": "b_2F46",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12104,
+   "name": "b_2F48",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12156,
+   "name": "copy_left_third_b",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 12173,
+   "name": "b_2F8D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12233,
+   "name": "b_2FC9",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12235,
+   "name": "b_2FCB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12289,
+   "name": "b_3001",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12291,
+   "name": "b_3003",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12345,
+   "name": "copy_right_third_b",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 12362,
+   "name": "b_304A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12420,
+   "name": "b_3084",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12422,
+   "name": "b_3086",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12474,
+   "name": "b_30BA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12476,
+   "name": "b_30BC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12528,
+   "name": "new_top_row",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 12540,
+   "name": "b_30FC",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12555,
+   "name": "b_310B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12580,
+   "name": "b_3124",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12590,
+   "name": "b_312E",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12592,
+   "name": "b_3130",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12602,
+   "name": "new_bottom_row",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 12616,
+   "name": "b_3148",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12639,
+   "name": "b_315F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12667,
+   "name": "b_317B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12677,
+   "name": "b_3185",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12679,
+   "name": "b_3187",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12689,
+   "name": "new_right_column",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 12703,
+   "name": "b_319F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12714,
+   "name": "b_31AA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 12865,
+   "name": "j_3241",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 13016,
+   "name": "new_left_column",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 13026,
+   "name": "b_32E2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13041,
+   "name": "b_32F1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13067,
+   "name": "b_330B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13218,
+   "name": "j_33A2",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 13369,
+   "name": "build_temp",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13370,
+   "name": "row_chars",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13418,
+   "name": "row_colours",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13419,
+   "name": "row_colours_1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13420,
+   "name": "row_colours_2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13421,
+   "name": "row_colours_3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13460,
+   "name": "column_chars",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13461,
+   "name": "column_char_1",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13462,
+   "name": "column_char_2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13463,
+   "name": "column_char_3",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13464,
+   "name": "column_char_4",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13465,
+   "name": "column_char_5",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13466,
+   "name": "column_char_6",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13467,
+   "name": "column_char_7",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13468,
+   "name": "column_char_8",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13469,
+   "name": "column_char_9",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13470,
+   "name": "column_char_10",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13471,
+   "name": "column_char_11",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13472,
+   "name": "column_char_12",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13473,
+   "name": "column_char_13",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13474,
+   "name": "column_char_14",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13475,
+   "name": "column_char_15",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13476,
+   "name": "column_char_16",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13477,
+   "name": "column_char_17",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13478,
+   "name": "column_char_18",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13479,
+   "name": "column_char_19",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13480,
+   "name": "column_char_20",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13481,
+   "name": "column_char_21",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13482,
+   "name": "column_char_22",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13483,
+   "name": "column_char_23",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13484,
+   "name": "column_char_24_end",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13492,
+   "name": "column_colours",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13493,
+   "name": "column_colours_1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13494,
+   "name": "column_colours_2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13495,
+   "name": "column_colours_3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13496,
+   "name": "column_colour_4",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13497,
+   "name": "column_colour_5",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13498,
+   "name": "column_colour_6",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13499,
+   "name": "column_colour_7",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13500,
+   "name": "column_colour_8",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13501,
+   "name": "column_colour_9",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13502,
+   "name": "column_colour_10",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13503,
+   "name": "column_colour_11",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13504,
+   "name": "column_colour_12",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13505,
+   "name": "column_colour_13",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13506,
+   "name": "column_colour_14",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13507,
+   "name": "column_colour_15",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13508,
+   "name": "column_colour_16",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13509,
+   "name": "column_colour_17",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13510,
+   "name": "column_colour_18",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13511,
+   "name": "column_colour_19",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13512,
+   "name": "column_colour_20",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13513,
+   "name": "column_colour_21",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13514,
+   "name": "column_colour_22",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13515,
+   "name": "column_colour_23",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13516,
+   "name": "column_colours_end",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13524,
+   "name": "build_row",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 13578,
+   "name": "b_350A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13593,
+   "name": "b_3519",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13626,
+   "name": "copy_block_row",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 13660,
+   "name": "b_355C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13661,
+   "name": "copy_block_row_src",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13662,
+   "name": "copy_block_row_src_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13685,
+   "name": "build_column",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 13745,
+   "name": "b_35B1",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13760,
+   "name": "b_35C0",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13798,
+   "name": "b_35E6",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13805,
+   "name": "copy_block_column",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 13837,
+   "name": "b_360D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 13838,
+   "name": "copy_block_column_src",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13839,
+   "name": "copy_block_column_src_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 13866,
+   "name": "block_offsets",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 13867,
+   "name": "block_offsets_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 14026,
+   "name": "map_starts",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 14027,
+   "name": "map_starts_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 14042,
+   "name": "map_row_lengths",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 14050,
+   "name": "map_row_tables",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 14051,
+   "name": "map_row_tables_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 14066,
+   "name": "map_unused",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 14080,
+   "name": "map_rows_60",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 14192,
+   "name": "colour_left",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 14197,
+   "name": "j_3775",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 14358,
+   "name": "b_3816",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 14509,
+   "name": "colour_right",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 14522,
+   "name": "j_38BA",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 14681,
+   "name": "b_3959",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 14832,
+   "name": "colour_up",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 14855,
+   "name": "j_3A07",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 14893,
+   "name": "colour_up_end",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 14899,
+   "name": "b_3A33",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 14901,
+   "name": "b_3A35",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 14911,
+   "name": "colour_down",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 14934,
+   "name": "j_3A56",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 14972,
+   "name": "colour_down_end",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 14978,
+   "name": "b_3A82",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 14980,
+   "name": "b_3A84",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 14990,
+   "name": "colour_row_starts",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 14994,
+   "name": "map_section",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 14995,
+   "name": "play_level",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 15030,
+   "name": "j_3AB6",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 15098,
+   "name": "b_3AFA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15141,
+   "name": "b_3B25",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15162,
+   "name": "b_3B3A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15165,
+   "name": "b_sly_died",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 15176,
+   "name": "b_3B48",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15231,
+   "name": "j_3B7F",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 15259,
+   "name": "b_3B9B",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15269,
+   "name": "b_3BA5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15290,
+   "name": "b_3BBA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15305,
+   "name": "b_game_over",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 15315,
+   "name": "b_3BD3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15347,
+   "name": "b_3BF3",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15365,
+   "name": "b_3C05",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15382,
+   "name": "b_3C16",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15388,
+   "name": "countdown_text",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 15394,
+   "name": "countdown_digit",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15395,
+   "name": "continue_text",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 15422,
+   "name": "credit_text",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 15435,
+   "name": "credit_digit",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15436,
+   "name": "frame_update",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 15509,
+   "name": "sly_frames_copy",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 15589,
+   "name": "b_3CE5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15591,
+   "name": "b_3CE7",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15592,
+   "name": "sly_copy_src1",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15593,
+   "name": "sly_copy_src1_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15595,
+   "name": "sly_copy_dst1",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15596,
+   "name": "sly_copy_dst1_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15598,
+   "name": "sly_copy_src2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15599,
+   "name": "sly_copy_src2_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15601,
+   "name": "sly_copy_dst2",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15602,
+   "name": "sly_copy_dst2_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15607,
+   "name": "prefill_screen",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 15617,
+   "name": "b_3D01",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15632,
+   "name": "unused_scrolls",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 15638,
+   "name": "b_3D16",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15656,
+   "name": "b_3D28",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15676,
+   "name": "b_3D3C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15691,
+   "name": "scroll_reset",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 15707,
+   "name": "swap_charset",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 15709,
+   "name": "b_3D5D",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15765,
+   "name": "game_over_text",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 15779,
+   "name": "panel_init",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 15781,
+   "name": "b_3DA5",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15810,
+   "name": "panel_x",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 15826,
+   "name": "panel_xhi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 15842,
+   "name": "panel_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 15858,
+   "name": "panel_colours",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 15874,
+   "name": "panel_y",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 15890,
+   "name": "draw_digit",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 15930,
+   "name": "b_3E3A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 15931,
+   "name": "draw_digit_src",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15932,
+   "name": "draw_digit_src_hi",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 15942,
+   "name": "time_tick",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 15972,
+   "name": "r_3E64",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 15973,
+   "name": "level_setup",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 16017,
+   "name": "b_3E91",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16019,
+   "name": "b_3E93",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16043,
+   "name": "b_3EAB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16056,
+   "name": "unused_3eb8",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 16064,
+   "name": "panel_update",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 16084,
+   "name": "b_3ED4",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16107,
+   "name": "b_3EEB",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16122,
+   "name": "b_3EFA",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16145,
+   "name": "b_3F11",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16147,
+   "name": "b_3F13",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16172,
+   "name": "b_3F2C",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16174,
+   "name": "j_3F2E",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 16183,
+   "name": "b_3F37",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16192,
+   "name": "b_3F40",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16195,
+   "name": "j_3F43",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 16207,
+   "name": "b_3F4F",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16210,
+   "name": "j_3F52",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 16243,
+   "name": "b_3F73",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16250,
+   "name": "b_3F7A",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16254,
+   "name": "j_3F7E",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 16279,
+   "name": "b_3F97",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16293,
+   "name": "r_3FA5",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 16294,
+   "name": "weapon_icons",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16298,
+   "name": "gun_part_frames",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16299,
+   "name": "gun_part_frames_r",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16310,
+   "name": "digit_addrs",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16312,
+   "name": "time_digit_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16314,
+   "name": "ammo_digit_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16317,
+   "name": "ammo_digit_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16320,
+   "name": "score_zero_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16322,
+   "name": "score_digit_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16326,
+   "name": "score_zero_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16328,
+   "name": "score_digit_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 16332,
+   "name": "music_busy",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 16333,
+   "name": "music_irq",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 16341,
+   "name": "r_3FD5",
+   "type": "Return",
+   "kind": "auto"
+  },
+  {
+   "address": 16342,
+   "name": "start_tune",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 16354,
+   "name": "b_3FE2",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 16360,
+   "name": "play_effect",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 16375,
+   "name": "tail_3ff7",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 18432,
+   "name": "level_chars_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 18688,
+   "name": "level_chars_p1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 18944,
+   "name": "level_chars_p2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 19200,
+   "name": "level_chars_p3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 19456,
+   "name": "level_chars_hi",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 20480,
+   "name": "sprites_40",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 21504,
+   "name": "sprites_50",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 22528,
+   "name": "sprites_60",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 23552,
+   "name": "sprites_70",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 24576,
+   "name": "sprites_80",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 24704,
+   "name": "sly_frame_bottom_buf",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 25600,
+   "name": "sprites_90",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 26624,
+   "name": "sprites_a0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 27648,
+   "name": "sprites_b0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 28672,
+   "name": "sprites_c0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 29696,
+   "name": "sprites_d0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 30720,
+   "name": "sprites_e0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 31744,
+   "name": "sprites_f0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 32767,
+   "name": "vic_idle_byte",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 33280,
+   "name": "font",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 33536,
+   "name": "font_p1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 33792,
+   "name": "font_p2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 34048,
+   "name": "font_p3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 34304,
+   "name": "blocks",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 35040,
+   "name": "blocks_unused",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 36064,
+   "name": "blocks_unused_2",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 37088,
+   "name": "blocks_unused_3",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 38112,
+   "name": "blocks_unused_4",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 38400,
+   "name": "block_colours",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 38626,
+   "name": "map_street",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 38836,
+   "name": "map_tail",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48806,
+   "name": "m1_tunes",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 48807,
+   "name": "m1_tunes_v1_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 48808,
+   "name": "m1_tunes_v2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 48809,
+   "name": "m1_tunes_v2_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 48810,
+   "name": "m1_tunes_v3",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 48811,
+   "name": "m1_tunes_v3_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 48812,
+   "name": "m1_effects_lo",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 48821,
+   "name": "m1_effects_hi",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 48830,
+   "name": "m1_effect_0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48837,
+   "name": "m1_effect_1",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48844,
+   "name": "m1_effect_2",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48851,
+   "name": "m1_effect_3",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48858,
+   "name": "m1_effect_4",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48865,
+   "name": "m1_effect_5",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48872,
+   "name": "m1_effect_6",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48879,
+   "name": "m1_effect_7",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48886,
+   "name": "m1_effect_8",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48893,
+   "name": "m1_stream_befd",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48950,
+   "name": "m1_stream_bf36",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 48987,
+   "name": "m1_stream_bf5b",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49045,
+   "name": "m1_stream_bf95",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49089,
+   "name": "m1_stream_bfc1",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49152,
+   "name": "m1_stream_bfc1_c000",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49200,
+   "name": "m1_stream_c030",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49288,
+   "name": "m1_stream_c088",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49339,
+   "name": "m1_stream_c0bb",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49380,
+   "name": "m1_stream_c0e4",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49429,
+   "name": "m1_stream_c115",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49459,
+   "name": "m1_stream_c133",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49513,
+   "name": "m1_stream_c169",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49547,
+   "name": "m1_stream_c18b",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49595,
+   "name": "m1_stream_c1bb",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49633,
+   "name": "m1_stream_c1e1",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49683,
+   "name": "m1_stream_c213",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49717,
+   "name": "m1_stream_c235",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49761,
+   "name": "m1_stream_c261",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 49777,
+   "name": "m1_stream_c271",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 50505,
+   "name": "m1_stream_c549",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 51002,
+   "name": "m1_stream_c73a",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 52002,
+   "name": "m1_stream_c73a_1",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 57344,
+   "name": "add_score",
+   "type": "AbsoluteAddress",
+   "kind": "user"
+  },
+  {
+   "address": 57358,
+   "name": "add_score_1000",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 57372,
+   "name": "add_score_10000",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 57386,
+   "name": "score_carry",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 57394,
+   "name": "b_E032",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57396,
+   "name": "j_E034",
+   "type": "Jump",
+   "kind": "auto"
+  },
+  {
+   "address": 57408,
+   "name": "b_E040",
+   "type": "Branch",
+   "kind": "auto"
+  },
+  {
+   "address": 57421,
+   "name": "c1b_filler",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 61184,
+   "name": "sly_frames_0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 62097,
+   "name": "KERNAL_CLOSEj",
+   "type": "Predefined",
+   "kind": "system"
+  },
+  {
+   "address": 62208,
+   "name": "sly_frames_1",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 62255,
+   "name": "KERNAL_CLALLj",
+   "type": "Predefined",
+   "kind": "system"
+  },
+  {
+   "address": 62282,
+   "name": "KERNAL_OPENj",
+   "type": "Predefined",
+   "kind": "system"
+  },
+  {
+   "address": 62930,
+   "name": "sly_frames_f5d2",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 63232,
+   "name": "sly_frames_2",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 64256,
+   "name": "sly_frames_3",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 65280,
+   "name": "sly_frames_4",
+   "type": "UserDefined",
+   "kind": "user"
+  }
+ ],
+ "comments": [
+  {
+   "address": 2176,
+   "type": "line",
+   "text": "Where the sequencer jumps once level 1's files are in. Banks the KERNAL and BASIC out, copies the interrupt vectors from level_vectors to $FFFA, stops both CIAs' timers and interrupts, turns on the raster interrupt at line 0 with no split chain (irq_split_on 0), clears sound (sound_stop), waits for the bottom of the frame and goes to level_main."
+  },
+  {
+   "address": 2276,
+   "type": "line",
+   "text": "The raster interrupt. With irq_split_on clear it runs a single interrupt at the top of the frame: scroll registers, the frame flag and music. Otherwise it runs the split chain: the handler for split index irq_split (from irq_split_handlers) through the patched jump at irq_split_jump, then sets the next split's line from irq_split_lines, wrapping to the first at the 0 that ends the list."
+  },
+  {
+   "address": 2380,
+   "type": "line",
+   "text": "A JMP whose operand irq_handler sets to the handler of the current split."
+  },
+  {
+   "address": 2381,
+   "type": "line",
+   "text": "The low byte of irq_split_jump's operand."
+  },
+  {
+   "address": 2382,
+   "type": "line",
+   "text": "The high byte of irq_split_jump's operand."
+  },
+  {
+   "address": 2383,
+   "type": "line",
+   "text": "Split 0, at line 0: sets the fine scroll from scroll_x_fine and scroll_y_fine, switches to the illegal ECM-plus-bitmap mode ($78) so the top of the screen shows black, loads sprites 0-7 from the shadow tables (load_shadow_sprites), makes every sprite multicolour, and raises frame_ready."
+  },
+  {
+   "address": 2430,
+   "type": "line",
+   "text": "Split 1, at line $30: sets $D018 from screen_select_values for screen_select (which of the two screens is shown) and copies the sprite pointers from the $4400 screen to the $4000 screen."
+  },
+  {
+   "address": 2453,
+   "type": "line",
+   "text": "Split 2, at line $36: after a short delay clears the ECM and bitmap bits, so the play area appears from here down, and calls the music player (music_irq)."
+  },
+  {
+   "address": 2474,
+   "type": "line",
+   "text": "Split 5, at line $F7: no horizontal scroll, and $D011 = $60 (24 rows, screen off): switching to 24 rows here opens the lower border for the panel sprites."
+  },
+  {
+   "address": 2500,
+   "type": "line",
+   "text": "Split 4, at line $DE: sets the sprite multicolours, makes sprites 6 and 7 multicolour, stretches sprite 6 sideways, and loads sprite band 16-23 into the hardware (load_sprite_band X = $10)."
+  },
+  {
+   "address": 2527,
+   "type": "line",
+   "text": "Split 3, at line $3C: does nothing."
+  },
+  {
+   "address": 2530,
+   "type": "line",
+   "text": "Split 6, at line $FC: sprite multicolours 8 and 9, sprites 5-7 multicolour, sprite 5 stretched, and sprite band 8-15 (load_sprite_band X = 8): the score and time sprites in the open lower border."
+  },
+  {
+   "address": 2554,
+   "type": "line",
+   "text": "Restores A, X and Y and returns from the interrupt."
+  },
+  {
+   "address": 2560,
+   "type": "line",
+   "text": "The two $D018 values irq_split_screen picks from with screen_select: $12 shows the screen at $4400, $02 the screen at $4000; both take characters from $4800."
+  },
+  {
+   "address": 2562,
+   "type": "line",
+   "text": "The raster line of each split, ending in 0: $00, $30, $36, $3C, $DE, $F7, $FC. level_start sets the first."
+  },
+  {
+   "address": 2570,
+   "type": "line",
+   "text": "The handler of each split, in the order of irq_split_lines."
+  },
+  {
+   "address": 2571,
+   "type": "line",
+   "text": "The high bytes of irq_split_handlers."
+  },
+  {
+   "address": 2584,
+   "type": "line",
+   "text": "An RTI, where the NMI vector points, so RESTORE does nothing."
+  },
+  {
+   "address": 2585,
+   "type": "line",
+   "text": "The NMI, reset and IRQ vectors level_start copies to $FFFA: nmi_handler, $0000 and irq_handler."
+  },
+  {
+   "address": 2591,
+   "type": "line",
+   "text": "Leftover bytes after the vectors: two words of $0A18 and the letters of \"CBM80\", left from the development system; nothing reads them."
+  },
+  {
+   "address": 2600,
+   "type": "line",
+   "text": "Draws a block of characters from a record whose address is in X (low) and Y (high): five bytes (screen address, width, height, colour and flags), then the characters. Flag bit 7 fills the block with the record's first character; bit 6 leaves a blank row after each row; bit 4 types it out, waiting three frames after each character that is not a space. The colour (low four bits) goes to colour RAM beside each character."
+  },
+  {
+   "address": 2792,
+   "type": "line",
+   "text": "Set to 1 by the top split each frame; wait_frame waits for it and clears it."
+  },
+  {
+   "address": 2793,
+   "type": "line",
+   "text": "Waits for the next frame: until frame_ready is set (in the bottom half of the screen it first waits for line $AE), then clears it and counts frame_count. Keeps A, X and Y."
+  },
+  {
+   "address": 2839,
+   "type": "line",
+   "text": "Waits for raster line $10A, below the picture, and counts frame_count. Keeps A, X and Y."
+  },
+  {
+   "address": 2866,
+   "type": "line",
+   "text": "A zero byte between wait_bottom and clear_screen that nothing reads."
+  },
+  {
+   "address": 2867,
+   "type": "line",
+   "text": "At the bottom of a frame: black border, screen off, every sprite at 0,0, the 24 entries of the sprite tables cleared (pointer $77, the blank frame), loaded into the hardware, and the screen at $4400 filled with spaces and colour RAM with black."
+  },
+  {
+   "address": 2920,
+   "type": "line",
+   "text": "Fills the screen at $4400-$47FF with spaces and colour RAM with 0."
+  },
+  {
+   "address": 2959,
+   "type": "line",
+   "text": "Eight bytes counting down from 7 to 0, then zeros; no operand in the level reaches them."
+  },
+  {
+   "address": 2975,
+   "type": "line",
+   "text": "The shadow copy of sprites 0-7 that the top split loads (load_shadow_sprites), so the sprites a frame shows do not change while the main loop moves them: Y here, then X (shadow_x), the X high flags (shadow_xhi), the frame pointers (shadow_ptr) and the colours (shadow_col), eight bytes each."
+  },
+  {
+   "address": 2983,
+   "type": "line",
+   "text": "The shadow sprites' X positions (see shadow_y)."
+  },
+  {
+   "address": 2991,
+   "type": "line",
+   "text": "The shadow sprites' X high flags, non-zero when the sprite is right of X = 255."
+  },
+  {
+   "address": 2999,
+   "type": "line",
+   "text": "The shadow sprites' frame pointers."
+  },
+  {
+   "address": 3007,
+   "type": "line",
+   "text": "The shadow sprites' colours."
+  },
+  {
+   "address": 3015,
+   "type": "line",
+   "text": "Copies sprites 0-7 of the sprite tables (spr_y, spr_x, spr_xhi, spr_ptr, spr_col) to the shadow tables."
+  },
+  {
+   "address": 3046,
+   "type": "line",
+   "text": "Loads sprites 0-7 straight from the sprite tables into the VIC (positions, pointers in the $4400 screen, colours, and the X high bits built in $5A). Keeps X and Y."
+  },
+  {
+   "address": 3104,
+   "type": "line",
+   "text": "Code nothing calls: it would copy shadow_ptr into the sprite pointers at $47F8."
+  },
+  {
+   "address": 3116,
+   "type": "line",
+   "text": "Loads sprites 0-7 into the VIC from the shadow tables."
+  },
+  {
+   "address": 3171,
+   "type": "line",
+   "text": "Loads eight entries of the sprite tables, from X up, into the eight hardware sprites: positions, pointers on both screens, colours and the X high bits. The lower splits use it to show the panel's sprites."
+  },
+  {
+   "address": 3445,
+   "type": "line",
+   "text": "The bits 1, 2, 4 ... 128, one for each sprite."
+  },
+  {
+   "address": 3453,
+   "type": "line",
+   "text": "The random number generator: shifts and mixes the five bytes rnd_state and returns the new first byte in A. Keeps X and Y."
+  },
+  {
+   "address": 3504,
+   "type": "line",
+   "text": "A test of two boxes by their corners in the hit_box bytes, coded but called by nothing; boxes_overlap is the one the level uses."
+  },
+  {
+   "address": 3542,
+   "type": "line",
+   "text": "Tests whether two boxes overlap: box A from hit_box ($0205-$0207 for the Y range, $020D/$0211 to $020F/$0213 for the X range as 16-bit) against box B ($0206/$0208 and $0210/$0214 to $020E/$0212). Returns A = 1 when they overlap, 0 when not."
+  },
+  {
+   "address": 3600,
+   "type": "line",
+   "text": "Sets VIC bank 1 ($4000-$7FFF), screen $4400 with characters at $4800, multicolour text, all eight sprites on and multicolour with colours 9 and 1, clears the screen, sets the character multicolours 6 and 14, seeds rnd_state from rnd_seed, sets the level up (level_init) and enters level_loop."
+  },
+  {
+   "address": 3701,
+   "type": "line",
+   "text": "The five bytes level_main copies into rnd_state."
+  },
+  {
+   "address": 3706,
+   "type": "line",
+   "text": "Sets the background colour from A and the border from X, and turns the screen on."
+  },
+  {
+   "address": 3721,
+   "type": "line",
+   "text": "The outer loop: starts sound effect 8 (in effects mode) or tune 0 (in music mode), plays the level (play_level), and goes round again."
+  },
+  {
+   "address": 3737,
+   "type": "line",
+   "text": "Non-zero while the stick is still held up after a jump began; read_controls ignores up until it is let go."
+  },
+  {
+   "address": 3738,
+   "type": "line",
+   "text": "Reads joystick port 2 into controls (bit 0 up, 1 down, 2 left, 3 right, 4 fire), dropping up while up_latch is set. Then the keys: Q held for 20 frames restarts the game at the sequencer's title (jmp $0404); RUN/STOP pauses until it is pressed again; F1 switches between music and sound effects (sound_mode). Keeps A, X and Y."
+  },
+  {
+   "address": 3928,
+   "type": "line",
+   "text": "Waits, a frame at a time at the bottom of the screen, until the stick and fire are let go."
+  },
+  {
+   "address": 3939,
+   "type": "line",
+   "text": "Clears the level's variables: zero page $33-$E0 and page 2 ($0200-$02FF)."
+  },
+  {
+   "address": 3959,
+   "type": "line",
+   "text": "Waits X frames (wait_frame X times)."
+  },
+  {
+   "address": 3966,
+   "type": "line",
+   "text": "Counts the spawns spawn_extra makes; every second one uses up one of spawn_extra_count."
+  },
+  {
+   "address": 3967,
+   "type": "line",
+   "text": "Once the spawn list has ended (spawn_list_done), makes one more enemy while spawn_extra_count lasts: takes a free enemy slot (find_free_slot), picks kind 1-3 at random (1 when the random bits are 0), with bit 6 set, and calls that kind's spawn routine from spawn_routines."
+  },
+  {
+   "address": 4007,
+   "type": "line",
+   "text": "A JSR whose operand spawn_extra sets from spawn_routines."
+  },
+  {
+   "address": 4008,
+   "type": "line",
+   "text": "The low byte of spawn_extra_call's JSR operand, set from spawn_routines."
+  },
+  {
+   "address": 4009,
+   "type": "line",
+   "text": "The high byte of spawn_extra_call's JSR operand."
+  },
+  {
+   "address": 4024,
+   "type": "line",
+   "text": "Every eighth frame, reads the next pair of the level's spawn list (spawn_list, at offset spawn_list_pos): when the map position map_pos has reached the pair's first byte, takes a free slot and calls the spawn routine for the second byte (kind in bits 0-5, side in bit 6) from spawn_routines, and moves on two bytes. At the list's $FF it sets spawn_extra_count to 12 and spawn_list_done, and spawn_extra takes over."
+  },
+  {
+   "address": 4103,
+   "type": "line",
+   "text": "A JSR whose operand spawn_enemies sets from spawn_routines."
+  },
+  {
+   "address": 4104,
+   "type": "line",
+   "text": "The low byte of spawn_call's JSR operand, set from spawn_routines."
+  },
+  {
+   "address": 4105,
+   "type": "line",
+   "text": "The high byte of spawn_call's JSR operand."
+  },
+  {
+   "address": 4121,
+   "type": "line",
+   "text": "Level 1's spawn list: pairs of map position and enemy kind (bits 0-5 the kind, bit 6 the side it enters from, bit 7 set for the kinds that walk on the upper level), ending at $FF."
+  },
+  {
+   "address": 4155,
+   "type": "line",
+   "text": "The spawn routine of each enemy kind: kind 0 spawn_dog (the dog), kinds 1-4 spawn_walker, kind 5 spawn_flyer."
+  },
+  {
+   "address": 4156,
+   "type": "line",
+   "text": "The high bytes of spawn_routines."
+  },
+  {
+   "address": 4168,
+   "type": "line",
+   "text": "Puts Sly at X $AC, Y $AE, both his sprites colour 10, standing and facing right, with the pistol (weapon 1) and the scroll limits at their starting values."
+  },
+  {
+   "address": 4242,
+   "type": "line",
+   "text": "Added to Sly's action for each weapon: 0 for the kick, 8 for the pistol, 16 for the machine gun and the golden gun, picking that weapon's set of frames."
+  },
+  {
+   "address": 4246,
+   "type": "line",
+   "text": "Moves Sly each frame. Counts down sly_hit_timer, moves the left scroll limit on, stops the scroll when the fine scroll is at rest, then from the stick (stick_action, stick_facing and the move tables) starts a new action when the last one has ended (walk, kneel, jump, fire), plays its sound, and steps its animation with the durations in action_frame_time and action_frame_count. A jump moves him by the steps of a move table; walking at the screen's scroll point scrolls the map instead of moving him. At the end it puts his two sprites at his position and works out where the weapon or the kicking leg sprite goes."
+  },
+  {
+   "address": 4941,
+   "type": "line",
+   "text": "For each facing, the stick bits that keep a walk going."
+  },
+  {
+   "address": 4943,
+   "type": "line",
+   "text": "For each action, how far below Sly's top sprite the gun or leg sprite sits."
+  },
+  {
+   "address": 4970,
+   "type": "line",
+   "text": "For each of the 16 stick directions, the action it starts ($FF for none): 0 stand, 1 walk, 2 kneel, 3 jump."
+  },
+  {
+   "address": 5002,
+   "type": "line",
+   "text": "For each stick direction, the facing it sets (0 left, 1 right), or $FF to keep the facing."
+  },
+  {
+   "address": 5038,
+   "type": "line",
+   "text": "For each stick direction, the move table a jump uses (move_tables)."
+  },
+  {
+   "address": 5070,
+   "type": "line",
+   "text": "For each stick direction, how many steps the move lasts."
+  },
+  {
+   "address": 5102,
+   "type": "line",
+   "text": "For each action and facing, the address of its list of frames in action_frame_list: three bytes a step, Sly's two sprite frames and the gun sprite's."
+  },
+  {
+   "address": 5103,
+   "type": "line",
+   "text": "The high byte of the first entry of action_frames; the table is read as words."
+  },
+  {
+   "address": 5198,
+   "type": "line",
+   "text": "Non-zero for the actions that are jumps; sly_update sets up_latch then."
+  },
+  {
+   "address": 5206,
+   "type": "line",
+   "text": "For each action, the frames each animation step lasts."
+  },
+  {
+   "address": 5230,
+   "type": "line",
+   "text": "For each action, the number of animation steps."
+  },
+  {
+   "address": 5254,
+   "type": "line",
+   "text": "The frame lists action_frames points at: three bytes per step (top sprite, bottom sprite, gun sprite), $77 being the blank frame."
+  },
+  {
+   "address": 5518,
+   "type": "line",
+   "text": "Pointers to the move tables, then the tables: pairs of X step and Y step for each step of a move (the jumps rise and fall by these)."
+  },
+  {
+   "address": 5519,
+   "type": "line",
+   "text": "The high byte of the first entry of move_tables."
+  },
+  {
+   "address": 5612,
+   "type": "line",
+   "text": "When Sly kicks (no weapon) or holds the golden gun (weapon 3), sets the hit box of his kick or gun in hit_box from the gun sprite's position, plays the kick's sound at the right step, and tests it against the enemies (attack_hits)."
+  },
+  {
+   "address": 5706,
+   "type": "line",
+   "text": "For each action, the animation step at which a kick lands ($FF for none)."
+  },
+  {
+   "address": 5713,
+   "type": "line",
+   "text": "Tables of offsets read by the attack tests."
+  },
+  {
+   "address": 5813,
+   "type": "line",
+   "text": "For each of Sly's actions (its low three bits), the sound effect sly_update starts with it, 0 for none: only action 2 has one, effect 5."
+  },
+  {
+   "address": 5821,
+   "type": "line",
+   "text": "Spawn routine for kind 5, a flying enemy: Y $8A, entering from the right (X $148) or the left (X 0) by bit 6 of the kind, and a hover timer of $A0."
+  },
+  {
+   "address": 5867,
+   "type": "line",
+   "text": "Moves the two flying enemies (slots 0 and 1 of flyer_y): one falling after a hit drops by flyer_fall_steps and is removed below Y $B8; otherwise each flies in from its side, hovers while its timer runs (rising, sinking and firing with flyer_fire at set times), then flies on and is removed off the screen. Animates their frames from flyer_frames, moves them with the scroll, and puts them in sprites 4-7 (two sprites each) with a random one-pixel shake."
+  },
+  {
+   "address": 6235,
+   "type": "line",
+   "text": "Fires an enemy bullet (flyer_fire) when the random number is below 6."
+  },
+  {
+   "address": 6242,
+   "type": "line",
+   "text": "Fires an enemy bullet from the flyer in X when the random number is below $46 and no bullet is in flight: from the flyer's position, speed 5, and sets the flyer's firing frame for 15 frames."
+  },
+  {
+   "address": 6286,
+   "type": "line",
+   "text": "Moves the object in X by the scroll this frame (scroll_step, in the direction scroll_dir), so it stays put on the map."
+  },
+  {
+   "address": 6324,
+   "type": "line",
+   "text": "The Y steps of a falling flyer, then the flyers' frame pointers."
+  },
+  {
+   "address": 6333,
+   "type": "line",
+   "text": "The flyer's two frames while it flies, a pair for each facing: $40 and $41, $46 and $47."
+  },
+  {
+   "address": 6334,
+   "type": "line",
+   "text": "The second frame of the first pair in flyer_frames."
+  },
+  {
+   "address": 6337,
+   "type": "line",
+   "text": "The flyer's frame pairs while it hovers, picked by its hover timer: $44 and $45 twice, then $43 and $41, $42 and $41."
+  },
+  {
+   "address": 6338,
+   "type": "line",
+   "text": "The second frame of each pair in flyer_hover_frames."
+  },
+  {
+   "address": 6345,
+   "type": "line",
+   "text": "Starts the enemy bullet when none is flying: Y from $60, X from $5E/$5F, direction from $61, a random kind 0 or 1, speed 11 and frame $48, in sprite 3."
+  },
+  {
+   "address": 6391,
+   "type": "line",
+   "text": "Starts the enemy bullet from walker X: its Y and facing, kind 2, speed 9."
+  },
+  {
+   "address": 6414,
+   "type": "line",
+   "text": "Moves the enemy bullet: two pixels a frame sideways, rising or falling by bullet_arc steps, and removed off either edge. On reaching the ground ($C2) kinds 0 and 1 turn into an explosion animation from bullet_explosions; kind 2 stops there."
+  },
+  {
+   "address": 6658,
+   "type": "line",
+   "text": "Moves the enemy bullet by the scroll this frame."
+  },
+  {
+   "address": 6692,
+   "type": "line",
+   "text": "The bullet's Y steps by speed, then its colours, explosion lengths and the pointers to its explosion frames."
+  },
+  {
+   "address": 6704,
+   "type": "line",
+   "text": "The enemy bullet's colour for each of its states 0-2: 2, 5 and 10."
+  },
+  {
+   "address": 6707,
+   "type": "line",
+   "text": "The colour of each kind of burst: 8, 10 and 10."
+  },
+  {
+   "address": 6710,
+   "type": "line",
+   "text": "How long each kind of burst lasts, in frames: $1C, 5 and 5."
+  },
+  {
+   "address": 6713,
+   "type": "line",
+   "text": "The rolling barrel's four frames, $F6-$F9, stepped by the frame counter."
+  },
+  {
+   "address": 6717,
+   "type": "line",
+   "text": "The address of each burst's frame list, picked by the bullet's state less 3."
+  },
+  {
+   "address": 6718,
+   "type": "line",
+   "text": "The high byte of the first entry of the burst frame-list addresses."
+  },
+  {
+   "address": 6757,
+   "type": "line",
+   "text": "Spawn routine for kind 0, the dog: Y $C2, entering from the right (X $148) or the left by bit 6 of the kind."
+  },
+  {
+   "address": 6798,
+   "type": "line",
+   "text": "Moves the two dogs (slots 0 and 1 of dog_y): a hit dog falls by dog_fall_steps and is removed below Y $C8; otherwise each runs three pixels a frame from its side, its two-sprite frames from dog_frames by the frame counter, moves with the scroll (scroll_dog), is removed off the far edge, and is put in sprites 4-7."
+  },
+  {
+   "address": 7023,
+   "type": "line",
+   "text": "Moves dog X by the scroll this frame."
+  },
+  {
+   "address": 7061,
+   "type": "line",
+   "text": "The Y steps of a falling dog, then the dog's running frames, two sprites a frame, for each direction."
+  },
+  {
+   "address": 7070,
+   "type": "line",
+   "text": "The dog's running frames, eight pairs: four steps facing one way ($E6-$ED), then four the other way ($EE-$F5), picked by the frame counter and the facing."
+  },
+  {
+   "address": 7071,
+   "type": "line",
+   "text": "The second frame of each running pair."
+  },
+  {
+   "address": 7086,
+   "type": "line",
+   "text": "The falling dog's frame pair for each facing: $EC and $ED, $F4 and $F5."
+  },
+  {
+   "address": 7087,
+   "type": "line",
+   "text": "The second frame of each falling pair."
+  },
+  {
+   "address": 7090,
+   "type": "line",
+   "text": "Spawn routine for kinds 1-4, the men on foot: Y $AE, the walker type (the kind less 1), facing and side from bit 6, starting in action 1. A type-2 man (kind 3) spawned while no enemy bullet flies starts with a barrel at his feet (frame $F6) in the bullet sprite. With bit 6 set (spawn_extra's men) spawn_walker_drop puts him in from above at a random X."
+  },
+  {
+   "address": 7214,
+   "type": "line",
+   "text": "Starts a walker in action 5 at Y $30, at a random X from $18 up, facing Sly."
+  },
+  {
+   "address": 7255,
+   "type": "line",
+   "text": "Returns the first free enemy slot in A: 0 when sprites 4-5 are free, 1 when sprites 6-7 are, $FF (negative) when both are in use."
+  },
+  {
+   "address": 7276,
+   "type": "line",
+   "text": "Moves the two walkers (slots 0 and 1): steps each one's animation by walker_frame_time and walker_frame_count; when an action ends picks the next (walker_think), lands a dropping man on the ground at Y $AE, and turns a type-2 man round once when Sly carries the pistol or machine gun. Takes the frames for the action and facing from walker_frames (walker_frames_t2 for type 2) and the colour from walker_colours, moves him by the steps of his move table and with the scroll, removes him off either edge, and carries a type-2 man's barrel with him."
+  },
+  {
+   "address": 7717,
+   "type": "line",
+   "text": "Moves walker X by the scroll this frame."
+  },
+  {
+   "address": 7755,
+   "type": "line",
+   "text": "The choice for a type-2 man (kind 3): while he still holds the barrel, now and then (random below $14) turns to Sly and rolls it (walker_fire) and takes action 7; otherwise walks, or takes action 8 when within $18 pixels of Sly."
+  },
+  {
+   "address": 7817,
+   "type": "line",
+   "text": "Picks a walker's next action, returning A = 1 when it set one and 0 to go on walking. Type 0 turns round once after action 2 and then keeps walking; type 1 turns to Sly and fires the enemy bullet when the random number allows and plays sound 2; type 2 is walker_think_t2; type 3 throws a grenade (throw_grenade) now and then. A man within $18 pixels of Sly takes his attack action (2 plus the type)."
+  },
+  {
+   "address": 8038,
+   "type": "line",
+   "text": "Returns A = 1 when Sly is right of walker X (or level with it), 0 when he is left of it: the facing that turns the walker to him."
+  },
+  {
+   "address": 8060,
+   "type": "line",
+   "text": "The colour of each walker type: 5, 9, 8 and 8."
+  },
+  {
+   "address": 8064,
+   "type": "line",
+   "text": "For each action and facing of a walker, the address of its list of frame pairs; walker_frames_t2 is type 2's."
+  },
+  {
+   "address": 8065,
+   "type": "line",
+   "text": "The high byte of the first entry of walker_frames."
+  },
+  {
+   "address": 8092,
+   "type": "line",
+   "text": "Type 2's frame-list addresses, the man with the barrel."
+  },
+  {
+   "address": 8093,
+   "type": "line",
+   "text": "The high byte of the first entry of walker_frames_t2."
+  },
+  {
+   "address": 8124,
+   "type": "line",
+   "text": "The walkers' frame pairs (top and bottom sprite) that walker_frames points at."
+  },
+  {
+   "address": 8214,
+   "type": "line",
+   "text": "For each walker action, the frames each step lasts, then the step counts (walker_frame_count at $201F), the move-table addresses for each action ($2028) and the move tables themselves."
+  },
+  {
+   "address": 8223,
+   "type": "line",
+   "text": "For each walker action, the number of animation steps."
+  },
+  {
+   "address": 8232,
+   "type": "line",
+   "text": "The address of each walker action's move table, a word per action."
+  },
+  {
+   "address": 8233,
+   "type": "line",
+   "text": "The high bytes of walker_move_ptrs, then the move tables: pairs of step count and X step."
+  },
+  {
+   "address": 8280,
+   "type": "line",
+   "text": "Sly's six bullets, drawn as characters in the screen: the column of each, then bullet_row ($205E, the row plus 1, 0 for a free slot), the character each covers (bullet_under, $2064), the direction (bullet_dir, $206A, 0 or 1), and the screen address each was drawn at (bullet_addr_hi, $2071, and bullet_addr_lo, $2077)."
+  },
+  {
+   "address": 8283,
+   "type": "line",
+   "text": "The column of each thrown grenade (bullet slots 3-5), set by throw_grenade."
+  },
+  {
+   "address": 8286,
+   "type": "line",
+   "text": "The row of each of Sly's bullets plus 1 (slots 0-2); 0 marks a free slot."
+  },
+  {
+   "address": 8289,
+   "type": "line",
+   "text": "The row of each thrown grenade plus 1 (slots 3-5); 0 marks a free slot."
+  },
+  {
+   "address": 8292,
+   "type": "line",
+   "text": "The character each bullet covers, put back by bullets_erase."
+  },
+  {
+   "address": 8298,
+   "type": "line",
+   "text": "The direction of each of Sly's bullets: 0 left, 1 right."
+  },
+  {
+   "address": 8301,
+   "type": "line",
+   "text": "The direction of each thrown grenade."
+  },
+  {
+   "address": 8304,
+   "type": "line",
+   "text": "Set to 1 by scroll_screen whenever the two screens swap."
+  },
+  {
+   "address": 8305,
+   "type": "line",
+   "text": "The high byte of the screen address each bullet was drawn at."
+  },
+  {
+   "address": 8311,
+   "type": "line",
+   "text": "The low byte of the screen address each bullet was drawn at."
+  },
+  {
+   "address": 8317,
+   "type": "line",
+   "text": "Frees Sly's six bullets."
+  },
+  {
+   "address": 8334,
+   "type": "line",
+   "text": "Moves each of Sly's bullets one column in its direction (bullet_steps)."
+  },
+  {
+   "address": 8359,
+   "type": "line",
+   "text": "Draws each of Sly's bullets as character $E9 at its new place, keeping the character it covers. A bullet that leaves the screen (column 0 or past 38), or meets a character 1, is freed; on the second screen (screen_select) it writes to the $4000 screen instead of $4400."
+  },
+  {
+   "address": 8451,
+   "type": "line",
+   "text": "Puts back the character each of Sly's bullets covers, before they move."
+  },
+  {
+   "address": 8495,
+   "type": "line",
+   "text": "The column step for each direction ($FF, 1), then the screen address of each row of the $4400 screen (bullet_rows)."
+  },
+  {
+   "address": 8497,
+   "type": "line",
+   "text": "The column step of a bullet flying right: 1."
+  },
+  {
+   "address": 8498,
+   "type": "line",
+   "text": "The address of each row of the $4400 screen, low bytes then high bytes, for drawing Sly's bullets."
+  },
+  {
+   "address": 8547,
+   "type": "line",
+   "text": "Ends Sly's bullet Y after it hits something, unless Sly holds the kick or the golden gun: puts back the character it covered (bullet_under) at its screen address, on the $4000 screen when screen_select is 1, and frees the slot. Keeps Y."
+  },
+  {
+   "address": 8602,
+   "type": "line",
+   "text": "Tests Sly's three bullets (from the last) against the enemies: puts the bullet's character cell into hit_box as box A, then tests it against each walker (walker_shot), each dog, each flyer and the enemy bullet or barrel. A hit scores, kills or knocks back the enemy and ends the bullet (bullet_spent)."
+  },
+  {
+   "address": 8669,
+   "type": "line",
+   "text": "For each of the two walkers that is alive and not already dying (action 6): puts his body into hit_box as box B and tests it against box A. A shot man may drop a pickup (drop_pickup): always for type 3, otherwise when the random number is below $30, unless no_drops is set. He scores kill_scores by type (add_score), except a type-3 man while Sly holds a gun and the man carries no grenade; then he takes action 6 (falling), knocked the way the bullet flew. A barrel he carried becomes a rolling barrel in the enemy bullet."
+  },
+  {
+   "address": 8864,
+   "type": "line",
+   "text": "The same test for the two dogs: a shot dog scores 5 (add_score), takes its falling frames from dog_fall_steps and falls (dog_fall = 8), flung the way the bullet flew."
+  },
+  {
+   "address": 8975,
+   "type": "line",
+   "text": "The same test for the two flyers: a shot flyer scores 7 (add_score), starts falling (flyer_fall = 8) and is flung the way the bullet flew."
+  },
+  {
+   "address": 9060,
+   "type": "line",
+   "text": "The same test for the enemy bullet while it is a rolling barrel (state 2): a shot barrel bursts (state 5)."
+  },
+  {
+   "address": 9135,
+   "type": "line",
+   "text": "The score for shooting each walker type: 4, 10, 7 and 8, added by add_score to the score's first digit."
+  },
+  {
+   "address": 9139,
+   "type": "line",
+   "text": "A type-3 walker throws (walker_think): takes the first free slot of Sly's bullet table's upper three (slots 3-5) and starts it at the walker's row and column, flying the way he faces, with sound 3. Keeps X and Y."
+  },
+  {
+   "address": 9201,
+   "type": "line",
+   "text": "Code that nothing in this part calls or jumps to (no operand in memory points into it): it starts in the middle of an instruction and reads a map block from the tables at $36CA and $36E2 by map_pos. Left over from development."
+  },
+  {
+   "address": 9316,
+   "type": "line",
+   "text": "Tests Sly against the pickup in sprite 2 (when one is out): on a touch it takes the pickup's effect by type. Type 0, the machine gun, gives 99 shots (mg_shots); types 1 and 2 are golden gun pieces, counted in gun_parts and flown to the panel (gun_part_fly); type 3, the clock, goes through time_add; type 4, the cola can, adds 3 energy (at most 12); types 5-7, the flashing B, add 5 bullets (at most 999) and give the pistol when Sly was kicking. Then goes on to the enemy touches."
+  },
+  {
+   "address": 9451,
+   "type": "line",
+   "text": "The clock pickup: adds 5 to the first time digit, but the branch after the add skips the store unless the sum carries past 255, so the clock pickup never changes the time. The code after it (the carry into the next digit, capped at 99) never runs."
+  },
+  {
+   "address": 9547,
+   "type": "line",
+   "text": "Tests Sly's body against the enemies, while he is not already flashing from a hit (hit_timer): the enemy bullet or barrel (2 energy), each dog, each flyer, each walker that is not dying, and the thrown grenades in bullet slots 3-5 (1 energy each). A touch knocks Sly back (sly_hit), away from the side it came from, and costs the energy (lose_energy)."
+  },
+  {
+   "address": 9947,
+   "type": "line",
+   "text": "Sly is hit: plays sound 0, takes action $0F (knocked down) and is thrown back and up (move steps 8 and 4, jumping), and starts the hit timer at $96 frames."
+  },
+  {
+   "address": 9988,
+   "type": "line",
+   "text": "Takes A from energy; below zero it sets energy to 0 and sets sly_dead."
+  },
+  {
+   "address": 10008,
+   "type": "line",
+   "text": "Set while fire has fired a single shot and is still held, so the kick, the pistol and the golden gun fire once per press; the machine gun ignores it."
+  },
+  {
+   "address": 10009,
+   "type": "line",
+   "text": "Fires when the fire bit of controls is set, unless Sly is knocked down (action $0F) or in action 7: the kick (sly_attack_pose), the golden gun (golden_fire) or a bullet (fire_bullet), at most one every four frames (fire_delay). Releasing fire clears fire_latch."
+  },
+  {
+   "address": 10079,
+   "type": "line",
+   "text": "Fires the golden gun when its shot (sprite 2) is free: the shot starts eight pixels below Sly's top, twelve more in action 3 (the jump), twelve pixels ahead of him, frame $68 in colour 8, flying the way he faces; plays sound 4."
+  },
+  {
+   "address": 10168,
+   "type": "line",
+   "text": "The row offset a bullet leaves from for each of Sly's actions (taken from the action's low three bits), added to his row; bullet_col_offset ($27C5) is the column step from Sly for each facing."
+  },
+  {
+   "address": 10181,
+   "type": "line",
+   "text": "The column step from Sly a bullet leaves at, for each facing."
+  },
+  {
+   "address": 10183,
+   "type": "line",
+   "text": "Fires a pistol or machine-gun bullet from the first free slot of Sly's three: sets its row and column from Sly's place, action and facing, starts the attack pose and sound 3, and counts the shot. Machine-gun shots come off mg_shots (back to the pistol at 0); pistol shots come off the three bullet digits, and at 000 Sly is back to the kick."
+  },
+  {
+   "address": 10342,
+   "type": "line",
+   "text": "Puts Sly in his attack action for his stance and weapon: standing or walking becomes action 4, kneeling 5, jumping 6, plus the weapon's frame base (weapon_frame_base); does nothing when he is already in action 4 or later."
+  },
+  {
+   "address": 10380,
+   "type": "line",
+   "text": "Counts down fire_delay, then moves the golden gun's shot (sprite 2) eight pixels a frame the way it flies, freeing it at the screen's edge."
+  },
+  {
+   "address": 10450,
+   "type": "line",
+   "text": "Drops a pickup where a shot walker stood, when sprite 2 is free: Y $C3, a random type 1-7 (0 becomes 1), its frame from pickup_frames, colour $0C, and a life of 255 frames (pickup_timer). Keeps X."
+  },
+  {
+   "address": 10505,
+   "type": "line",
+   "text": "The sprite frame of each pickup type: $6C machine gun, $6B golden gun piece (types 1 and 2), $69 clock, $6A cola can, $53 the B for bullets (types 5-7); pickup_colours ($2911) holds two flashing colours for each type."
+  },
+  {
+   "address": 10513,
+   "type": "line",
+   "text": "The two flashing colours of each pickup type, eight pairs, picked by bit 3 of the frame counter."
+  },
+  {
+   "address": 10529,
+   "type": "line",
+   "text": "Moves the pickup with the scroll, flashes it between its two colours every eight frames, and removes it when its timer ends or it leaves the screen."
+  },
+  {
+   "address": 10617,
+   "type": "line",
+   "text": "Flies a collected golden gun piece (sprite 2, frames $7E and $7F) up four pixels a frame to the panel. With the fifth piece it starts the gun's assembly (gun_assemble): two halves at Y $30, $60 pixels either side of Sly."
+  },
+  {
+   "address": 10712,
+   "type": "line",
+   "text": "Brings the golden gun's two halves together on Sly, three pixels inward and four down a frame, in its own loop that waits for each frame and redraws the sprites, so the game stands still meanwhile. When they reach him Sly holds the golden gun (weapon 3) with $18 in gun_timer."
+  },
+  {
+   "address": 10799,
+   "type": "line",
+   "text": "82 zero bytes between routines that nothing reads."
+  },
+  {
+   "address": 10879,
+   "type": "line",
+   "text": "Cleared by each of the copy routines; nothing reads it."
+  },
+  {
+   "address": 10881,
+   "type": "line",
+   "text": "Scrolls the play area by scroll_step pixels sideways (scroll_dir bit 0 picks the way) and by scroll_step_y pixels up or down (bit 1). Within a character it only changes the fine scroll and copies a third of the screen to the hidden screen (copy_left_third and its partners); when the fine scroll crosses a character it builds the new column or row from the map, swaps the two screens (screen_select), and shifts colour RAM to match."
+  },
+  {
+   "address": 11078,
+   "type": "line",
+   "text": "Copies a third of the shown screen one row down into the hidden screen, picked by the vertical fine scroll (2: rows 1-8, 4: rows 9-16, otherwise rows 17-24), so the whole copy is spread over three frames. Goes to the $4400-to-$4000 version when the $4000 screen is the one hidden."
+  },
+  {
+   "address": 11263,
+   "type": "line",
+   "text": "Copies a third of the shown screen one row up into the hidden screen, the same way as copy_down_third."
+  },
+  {
+   "address": 11448,
+   "type": "line",
+   "text": "Copies a third of the shown screen one column left into the hidden screen, picked by the horizontal fine scroll, so the copy is spread over three frames."
+  },
+  {
+   "address": 11645,
+   "type": "line",
+   "text": "Copies a third of the shown screen one column right into the hidden screen, the same way as copy_left_third."
+  },
+  {
+   "address": 11836,
+   "type": "line",
+   "text": "The common return of scroll_screen."
+  },
+  {
+   "address": 11837,
+   "type": "line",
+   "text": "copy_down_third for the other screen: from $4000 into $4400."
+  },
+  {
+   "address": 11979,
+   "type": "line",
+   "text": "copy_up_third for the other screen: from $4000 into $4400."
+  },
+  {
+   "address": 12156,
+   "type": "line",
+   "text": "copy_left_third for the other screen: from $4000 into $4400."
+  },
+  {
+   "address": 12345,
+   "type": "line",
+   "text": "copy_right_third for the other screen: from $4000 into $4400."
+  },
+  {
+   "address": 12528,
+   "type": "line",
+   "text": "Moves the map position up a character row and builds the row that comes into view (build_row), then writes it to the top row of the screen that is about to be shown."
+  },
+  {
+   "address": 12602,
+   "type": "line",
+   "text": "Moves the map position down a character row and builds the row 24 rows below it (build_row), then writes it to the bottom row of the screen about to be shown."
+  },
+  {
+   "address": 12689,
+   "type": "line",
+   "text": "Moves the map position right a character and builds the column that comes in at the right (build_column), then writes its 25 characters to column 39 of the screen about to be shown, unrolled."
+  },
+  {
+   "address": 13016,
+   "type": "line",
+   "text": "Moves the map position left a character and builds the column 9 blocks to the left (build_column), then writes it to column 0 of the screen about to be shown, unrolled."
+  },
+  {
+   "address": 13369,
+   "type": "line",
+   "text": "A working byte for build_row and build_column: the character row or column inside a block."
+  },
+  {
+   "address": 13370,
+   "type": "line",
+   "text": "The 40 characters of the row build_row makes, then row_colours ($346A), the colour of each (one colour per block, so four bytes at a time)."
+  },
+  {
+   "address": 13418,
+   "type": "line",
+   "text": "The 40 colours of the row build_row makes, one per character."
+  },
+  {
+   "address": 13419,
+   "type": "line",
+   "text": "The second colour of row_colours: build_row stores each block's colour at four addresses in a row, row_colours to row_colours_3."
+  },
+  {
+   "address": 13420,
+   "type": "line",
+   "text": "The third colour of row_colours, the third of a block's four stores."
+  },
+  {
+   "address": 13421,
+   "type": "line",
+   "text": "The fourth colour of row_colours, the last of a block's four stores; the colours run on to $3491."
+  },
+  {
+   "address": 13460,
+   "type": "line",
+   "text": "The 25 characters of the column build_column makes, then column_colours ($34B4), the colour of each."
+  },
+  {
+   "address": 13461,
+   "type": "line",
+   "text": "Row 1 of column_chars, written to row 1 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13462,
+   "type": "line",
+   "text": "Row 2 of column_chars, written to row 2 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13463,
+   "type": "line",
+   "text": "Row 3 of column_chars, written to row 3 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13464,
+   "type": "line",
+   "text": "Row 4 of column_chars, written to row 4 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13465,
+   "type": "line",
+   "text": "Row 5 of column_chars, written to row 5 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13466,
+   "type": "line",
+   "text": "Row 6 of column_chars, written to row 6 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13467,
+   "type": "line",
+   "text": "Row 7 of column_chars, written to row 7 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13468,
+   "type": "line",
+   "text": "Row 8 of column_chars, written to row 8 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13469,
+   "type": "line",
+   "text": "Row 9 of column_chars, written to row 9 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13470,
+   "type": "line",
+   "text": "Row 10 of column_chars, written to row 10 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13471,
+   "type": "line",
+   "text": "Row 11 of column_chars, written to row 11 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13472,
+   "type": "line",
+   "text": "Row 12 of column_chars, written to row 12 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13473,
+   "type": "line",
+   "text": "Row 13 of column_chars, written to row 13 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13474,
+   "type": "line",
+   "text": "Row 14 of column_chars, written to row 14 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13475,
+   "type": "line",
+   "text": "Row 15 of column_chars, written to row 15 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13476,
+   "type": "line",
+   "text": "Row 16 of column_chars, written to row 16 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13477,
+   "type": "line",
+   "text": "Row 17 of column_chars, written to row 17 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13478,
+   "type": "line",
+   "text": "Row 18 of column_chars, written to row 18 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13479,
+   "type": "line",
+   "text": "Row 19 of column_chars, written to row 19 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13480,
+   "type": "line",
+   "text": "Row 20 of column_chars, written to row 20 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13481,
+   "type": "line",
+   "text": "Row 21 of column_chars, written to row 21 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13482,
+   "type": "line",
+   "text": "Row 22 of column_chars, written to row 22 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13483,
+   "type": "line",
+   "text": "Row 23 of column_chars, written to row 23 of column 39 or column 0 by the unrolled stores of new_right_column and new_left_column."
+  },
+  {
+   "address": 13484,
+   "type": "line",
+   "text": "The 25th byte of column_chars, the last row."
+  },
+  {
+   "address": 13492,
+   "type": "line",
+   "text": "The 25 colours of the column build_column makes, written into colour RAM by colour_left and colour_right."
+  },
+  {
+   "address": 13493,
+   "type": "line",
+   "text": "Row 1 of column_colours, the second of a block's four stores."
+  },
+  {
+   "address": 13494,
+   "type": "line",
+   "text": "Row 2 of column_colours, the third of a block's four stores."
+  },
+  {
+   "address": 13495,
+   "type": "line",
+   "text": "Row 3 of column_colours, the last of a block's four stores."
+  },
+  {
+   "address": 13496,
+   "type": "line",
+   "text": "Row 4 of column_colours, put into colour RAM row 4 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13497,
+   "type": "line",
+   "text": "Row 5 of column_colours, put into colour RAM row 5 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13498,
+   "type": "line",
+   "text": "Row 6 of column_colours, put into colour RAM row 6 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13499,
+   "type": "line",
+   "text": "Row 7 of column_colours, put into colour RAM row 7 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13500,
+   "type": "line",
+   "text": "Row 8 of column_colours, put into colour RAM row 8 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13501,
+   "type": "line",
+   "text": "Row 9 of column_colours, put into colour RAM row 9 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13502,
+   "type": "line",
+   "text": "Row 10 of column_colours, put into colour RAM row 10 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13503,
+   "type": "line",
+   "text": "Row 11 of column_colours, put into colour RAM row 11 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13504,
+   "type": "line",
+   "text": "Row 12 of column_colours, put into colour RAM row 12 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13505,
+   "type": "line",
+   "text": "Row 13 of column_colours, put into colour RAM row 13 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13506,
+   "type": "line",
+   "text": "Row 14 of column_colours, put into colour RAM row 14 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13507,
+   "type": "line",
+   "text": "Row 15 of column_colours, put into colour RAM row 15 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13508,
+   "type": "line",
+   "text": "Row 16 of column_colours, put into colour RAM row 16 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13509,
+   "type": "line",
+   "text": "Row 17 of column_colours, put into colour RAM row 17 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13510,
+   "type": "line",
+   "text": "Row 18 of column_colours, put into colour RAM row 18 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13511,
+   "type": "line",
+   "text": "Row 19 of column_colours, put into colour RAM row 19 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13512,
+   "type": "line",
+   "text": "Row 20 of column_colours, put into colour RAM row 20 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13513,
+   "type": "line",
+   "text": "Row 21 of column_colours, put into colour RAM row 21 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13514,
+   "type": "line",
+   "text": "Row 22 of column_colours, put into colour RAM row 22 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13515,
+   "type": "line",
+   "text": "Row 23 of column_colours, put into colour RAM row 23 by the unrolled stores of colour_left and colour_right."
+  },
+  {
+   "address": 13516,
+   "type": "line",
+   "text": "One byte past the 25 column colours that colour_left copies too, and four bytes build_column can write past the last row."
+  },
+  {
+   "address": 13524,
+   "type": "line",
+   "text": "Builds a screen row from the map into row_chars and row_colours: takes the map section's start (map_starts) plus the row offset of map row map_y (map_row_tables), then for each block across reads the block number, its colour from block_colours ($9600), and its four characters on the wanted character row (copy_block_row)."
+  },
+  {
+   "address": 13626,
+   "type": "line",
+   "text": "Copies the characters of one block's row, from the character row inside the block up to the block's right edge, into row_chars. The block's address is $8600 plus block_offsets for the block number; the routine patches it into its own load."
+  },
+  {
+   "address": 13661,
+   "type": "line",
+   "text": "The operand of copy_block_row's load, patched to the block's address: its low byte."
+  },
+  {
+   "address": 13662,
+   "type": "line",
+   "text": "The high byte of copy_block_row's patched load address."
+  },
+  {
+   "address": 13685,
+   "type": "line",
+   "text": "Builds a screen column from the map into column_chars and column_colours: 25 characters down, block by block, stepping through the map by the section's row length (map_row_lengths)."
+  },
+  {
+   "address": 13805,
+   "type": "line",
+   "text": "Copies the characters of one block's column, from the character row inside the block down to its bottom, into column_chars, the block's address patched into its own load."
+  },
+  {
+   "address": 13838,
+   "type": "line",
+   "text": "The operand of copy_block_column's load, patched to the block's address: its low byte."
+  },
+  {
+   "address": 13839,
+   "type": "line",
+   "text": "The high byte of copy_block_column's patched load address."
+  },
+  {
+   "address": 13866,
+   "type": "line",
+   "text": "The offset of each of the 128 blocks from $8600, 16 bytes a block (four characters by four)."
+  },
+  {
+   "address": 13867,
+   "type": "line",
+   "text": "The high bytes of block_offsets, read with the low bytes one address before."
+  },
+  {
+   "address": 14026,
+   "type": "line",
+   "text": "The address of each of the eight map sections; map_row_lengths ($36DA) holds each section's width in blocks (30 or 60), map_row_tables ($36E2) points each at its table of row offsets."
+  },
+  {
+   "address": 14027,
+   "type": "line",
+   "text": "The high bytes of map_starts."
+  },
+  {
+   "address": 14042,
+   "type": "line",
+   "text": "The width in blocks of each of the eight map sections: 30 or 60."
+  },
+  {
+   "address": 14050,
+   "type": "line",
+   "text": "For each map section, the address of its table of row offsets (map_rows_30 or map_rows_60)."
+  },
+  {
+   "address": 14051,
+   "type": "line",
+   "text": "The high bytes of map_row_tables."
+  },
+  {
+   "address": 14066,
+   "type": "line",
+   "text": "Bytes after map_row_tables that nothing reads by their own address."
+  },
+  {
+   "address": 14080,
+   "type": "line",
+   "text": "The offset of each map row in a section 60 blocks wide (multiples of $3C), then map_rows_30 ($3738) for sections 30 blocks wide."
+  },
+  {
+   "address": 14192,
+   "type": "line",
+   "text": "Shifts colour RAM one column left when the screens swap. Because every block is one colour and four characters wide, only one column in four can change, so it copies only those columns, starting from the fine scroll's position, then fills column 39 from column_colours."
+  },
+  {
+   "address": 14509,
+   "type": "line",
+   "text": "Shifts colour RAM one column right the same way, one column in four, then fills column 0 from column_colours."
+  },
+  {
+   "address": 14832,
+   "type": "line",
+   "text": "Shifts colour RAM up one row the same way, only the rows that can change (one in four), then fills the bottom row from row_colours."
+  },
+  {
+   "address": 14893,
+   "type": "line",
+   "text": "The operand of colour_up's CPX, patched to the first column of the band it stops at."
+  },
+  {
+   "address": 14911,
+   "type": "line",
+   "text": "Shifts colour RAM down one row the same way, then fills the top row from row_colours."
+  },
+  {
+   "address": 14972,
+   "type": "line",
+   "text": "The operand of colour_down's CPX, patched the same way."
+  },
+  {
+   "address": 14990,
+   "type": "line",
+   "text": "The first colour RAM offset of each band of rows colour_up and colour_down copy: 0, 40, 80 and 120."
+  },
+  {
+   "address": 14994,
+   "type": "line",
+   "text": "The map section the level is in (0 here): picks map_starts, map_row_lengths and map_row_tables."
+  },
+  {
+   "address": 14995,
+   "type": "line",
+   "text": "Plays the level from its start: clears the variables, sets up time and bullets (level_setup) and Sly, puts the map at its start, then for each life clears the screen, swaps in the level's character set, draws the first screen (prefill_screen) and the panel (panel_init) and runs the frame loop (frame_update after each frame) until Sly dies. The level ends when the last spawn wave (no_drops) has been beaten, sprites 4-7 are empty and the time bonus has been added (twice each time digit, at the score's hundreds and thousands); then the loader loads the next stage ($0407)."
+  },
+  {
+   "address": 15165,
+   "type": "line",
+   "text": "Sly is dead: uses a credit. With credits left it shows PRESS FIRE TO CONTINUE, a countdown from 9 and CREDIT with the credits left, and waits; fire within the countdown backs the map up eleven blocks, refills energy to 12, gives 100 frames without harm and starts the life again."
+  },
+  {
+   "address": 15305,
+   "type": "line",
+   "text": "No credits left, or the countdown ran out: shows GAME OVER, waits for the stick to be let go and then pressed or for 150 frames, and returns to the title ($0404)."
+  },
+  {
+   "address": 15388,
+   "type": "line",
+   "text": "The countdown's text record (draw_block): two characters at $457A, 0 and the digit that play_level counts down from 9 at $3C22."
+  },
+  {
+   "address": 15394,
+   "type": "line",
+   "text": "The countdown's digit, counted down from 9 by play_level."
+  },
+  {
+   "address": 15395,
+   "type": "line",
+   "text": "The text record PRESS FIRE TO CONTINUE, at $4520 in colour 7."
+  },
+  {
+   "address": 15422,
+   "type": "line",
+   "text": "The text record CREDIT 0n at $4787, its last character set to the credits left."
+  },
+  {
+   "address": 15435,
+   "type": "line",
+   "text": "The credits digit of credit_text."
+  },
+  {
+   "address": 15436,
+   "type": "line",
+   "text": "One frame of play, in order: copies the sprites to the shadow, erases Sly's bullets, scrolls, draws the bullets, copies Sly's frames in (sly_frames_copy), moves the bullets, tests them against the enemies, reads the controls, moves Sly, moves the golden gun's shot, tests Sly's kick, fires, spawns, then moves the walkers, dogs, enemy bullet and flyers, the pickup and the golden gun pieces, tests Sly's touches, steps the random number, updates the panel and the time, and brings the golden gun together."
+  },
+  {
+   "address": 15509,
+   "type": "line",
+   "text": "Copies Sly's two current frames (sly_frame_top and sly_frame_bottom) from the frame store under the KERNAL at $EF00, 64 bytes each, into $6000 and $6080 on even frames and $6040 and $60C0 on odd ones, patching the source into its own loads."
+  },
+  {
+   "address": 15592,
+   "type": "line",
+   "text": "The low byte of the first patched load in sly_frames_copy, Sly's top frame."
+  },
+  {
+   "address": 15593,
+   "type": "line",
+   "text": "The high byte of the first patched load in sly_frames_copy."
+  },
+  {
+   "address": 15595,
+   "type": "line",
+   "text": "The low byte of the first patched store in sly_frames_copy: $00 or $40."
+  },
+  {
+   "address": 15596,
+   "type": "line",
+   "text": "The high byte of the first patched store: $60."
+  },
+  {
+   "address": 15598,
+   "type": "line",
+   "text": "The low byte of the second patched load, Sly's bottom frame."
+  },
+  {
+   "address": 15599,
+   "type": "line",
+   "text": "The high byte of the second patched load."
+  },
+  {
+   "address": 15601,
+   "type": "line",
+   "text": "The low byte of the second patched store: $80 or $C0."
+  },
+  {
+   "address": 15602,
+   "type": "line",
+   "text": "The high byte of the second patched store: $60."
+  },
+  {
+   "address": 15607,
+   "type": "line",
+   "text": "Draws the first screen by scrolling it in: 168 steps of two pixels (42 columns) with no vertical scroll."
+  },
+  {
+   "address": 15632,
+   "type": "line",
+   "text": "Three scroll loops nothing calls (no operand points here): $16 steps of eight pixels down, a loop eight pixels sideways, and $18 steps down; left from development."
+  },
+  {
+   "address": 15691,
+   "type": "line",
+   "text": "Sets both fine scrolls to 0, draws the first screen (prefill_screen) and stops the scroll."
+  },
+  {
+   "address": 15707,
+   "type": "line",
+   "text": "Swaps the four pages of the character set at $4800 with the four at $8200, so a call puts the font (ALPHA) in for the texts and the next puts the level's characters back."
+  },
+  {
+   "address": 15765,
+   "type": "line",
+   "text": "The text record GAME OVER, at $45EF in colour 7."
+  },
+  {
+   "address": 15779,
+   "type": "line",
+   "text": "Puts the panel's sixteen sprites (sprite table entries 8-23) in place from panel_x, panel_xhi, panel_frames, panel_colours and panel_y."
+  },
+  {
+   "address": 15810,
+   "type": "line",
+   "text": "The X of each of the panel's sixteen sprites; panel_xhi ($3DD2) their X high bits, panel_frames ($3DE2) their frames, panel_colours ($3DF2) their colours, and panel_y ($3E02) their Y: eight in the top band at Y 8 and $12, eight in the bottom band at Y $E6."
+  },
+  {
+   "address": 15826,
+   "type": "line",
+   "text": "The X high bit of each panel sprite."
+  },
+  {
+   "address": 15842,
+   "type": "line",
+   "text": "The frame of each panel sprite: 1UP, the score, TIME and its digits, then the gun pieces, AMMO, digits, LIFE, the energy bar and the pistol."
+  },
+  {
+   "address": 15858,
+   "type": "line",
+   "text": "The colour of each panel sprite."
+  },
+  {
+   "address": 15874,
+   "type": "line",
+   "text": "The Y of each panel sprite: eight at the top, eight at Y $E6."
+  },
+  {
+   "address": 15890,
+   "type": "line",
+   "text": "Draws the digit in A into a panel sprite at the address in $33: copies the digit's eight rows from the font at $8380 (ALPHA's digits) into every third byte of the sprite, from byte $15 up."
+  },
+  {
+   "address": 15931,
+   "type": "line",
+   "text": "The operand of draw_digit's load, patched to the digit's address in the font: its low byte."
+  },
+  {
+   "address": 15932,
+   "type": "line",
+   "text": "The high byte of draw_digit's patched load."
+  },
+  {
+   "address": 15942,
+   "type": "line",
+   "text": "Every 256 frames takes one off the two time digits (time_lo and time_hi); at 00 the time is up and Sly dies with no credits left (credits set to 0, sly_died set)."
+  },
+  {
+   "address": 15973,
+   "type": "line",
+   "text": "Sets the time to 49, clears no_drops' counter, adds 5 to the bullets (at most 999), draws the score's two last zeros, and runs the panel update 32 times so every digit is drawn."
+  },
+  {
+   "address": 16056,
+   "type": "line",
+   "text": "Eight bytes nothing reads by their own address."
+  },
+  {
+   "address": 16064,
+   "type": "line",
+   "text": "Redraws part of the panel each frame, by the frame counter: on odd frames the score (after carrying its digits, score_carry) in four digits from score; on even frames the time, or the ammunition (bullets, or the machine gun's shots); then the energy bar, the bar of men left in the last wave, the weapon icon (weapon_icons), and the golden gun's pieces or, while it is held, its timer bar, which loses one every 64 frames and at 0 puts Sly back to the pistol and clears gun_parts."
+  },
+  {
+   "address": 16294,
+   "type": "line",
+   "text": "The panel frame of each weapon: blank for the kick, $72 the pistol, $51 the machine gun, blank for the golden gun; gun_part_frames ($3FAA) are the two frames showing 0 to 5 pieces of the golden gun."
+  },
+  {
+   "address": 16298,
+   "type": "line",
+   "text": "The two panel frames for each count of golden gun pieces, 0 to 5."
+  },
+  {
+   "address": 16299,
+   "type": "line",
+   "text": "The right-hand frame of each pair in gun_part_frames."
+  },
+  {
+   "address": 16310,
+   "type": "line",
+   "text": "The sprite addresses the panel digits are drawn at: time ($3FB6 low, $3FB8 high), ammunition ($3FBA, $3FBD), the score's last zeros ($3FC0, $3FC6) and the score ($3FC2, $3FC8)."
+  },
+  {
+   "address": 16312,
+   "type": "line",
+   "text": "The high bytes of the time digits' sprite addresses."
+  },
+  {
+   "address": 16314,
+   "type": "line",
+   "text": "The low bytes of the three ammunition digits' sprite addresses."
+  },
+  {
+   "address": 16317,
+   "type": "line",
+   "text": "The high bytes of the ammunition digits' sprite addresses."
+  },
+  {
+   "address": 16320,
+   "type": "line",
+   "text": "The low bytes of the score's two last zeros."
+  },
+  {
+   "address": 16322,
+   "type": "line",
+   "text": "The low bytes of the four score digits' sprite addresses."
+  },
+  {
+   "address": 16326,
+   "type": "line",
+   "text": "The high bytes of the score's two last zeros."
+  },
+  {
+   "address": 16328,
+   "type": "line",
+   "text": "The high bytes of the four score digits' addresses."
+  },
+  {
+   "address": 16332,
+   "type": "line",
+   "text": "Set while start_tune or play_effect is talking to the sound driver, so the interrupt skips its call that frame."
+  },
+  {
+   "address": 16333,
+   "type": "line",
+   "text": "Called by the interrupt: plays the sound driver's frame ($B131) unless music_busy is set."
+  },
+  {
+   "address": 16342,
+   "type": "line",
+   "text": "In music mode (sound_mode 0) starts tune X through the driver ($B06F)."
+  },
+  {
+   "address": 16360,
+   "type": "line",
+   "text": "In effects mode (sound_mode not 0) starts sound effect X through the driver ($B105)."
+  },
+  {
+   "address": 16375,
+   "type": "line",
+   "text": "Nine bytes after the last routine that nothing reads."
+  },
+  {
+   "address": 18432,
+   "type": "line",
+   "text": "Characters 0-127 of street 1's multicolour character set (file S1), the pieces the blocks are built from. swap_charset swaps this half's first four pages with the font at $8200 while a text is on screen."
+  },
+  {
+   "address": 18688,
+   "type": "line",
+   "text": "Page 1 of the level's character set (characters 32-63), a page swap_charset swaps with $8300."
+  },
+  {
+   "address": 18944,
+   "type": "line",
+   "text": "Page 2 of the level's character set (characters 64-95), a page swap_charset swaps with $8400."
+  },
+  {
+   "address": 19200,
+   "type": "line",
+   "text": "Page 3 of the level's character set (characters 96-127), a page swap_charset swaps with $8500."
+  },
+  {
+   "address": 19456,
+   "type": "line",
+   "text": "Characters 128-255 of street 1's character set, including character $E9, the shape Sly's bullets and the thrown grenades are drawn with."
+  },
+  {
+   "address": 20480,
+   "type": "line",
+   "text": "Sprite frames $40-$4F (file MAINSPR, the same in every street level): the flying man ($40-$47, four frames each way), the enemy bullet ($48), the explosion that grows and bursts ($49-$4E) and the top of a large figure ($4F)."
+  },
+  {
+   "address": 21504,
+   "type": "line",
+   "text": "Sprite frames $50-$5F: the bottom of the large figure ($50), the machine-gun panel icon ($51), a panel picture ($52), the flashing B pickup ($53) and the energy bar with 1 to 12 segments ($54-$5F)."
+  },
+  {
+   "address": 22528,
+   "type": "line",
+   "text": "Sprite frames $60-$6F: the panel's GOLDEN GUN picture, left half with 0 to 3 pieces ($60-$63) and right half ($64-$67), the golden gun's shot ($68), the clock ($69), the cola can ($6A), a golden gun piece ($6B), the machine gun pickup ($6C), two frames no table here names ($6D, $6E) and the AMMO caption ($6F)."
+  },
+  {
+   "address": 23552,
+   "type": "line",
+   "text": "Sprite frames $70-$7F: the ammunition digits ($70, drawn by draw_digit), the LIFE caption ($71), the pistol icon ($72), 1UP with the score ($73, $74), TIME and its digits ($75, $76), the blank frame ($77), the dust a dead man leaves ($78-$7D) and the sparkle of a flying gun piece ($7E, $7F)."
+  },
+  {
+   "address": 24576,
+   "type": "line",
+   "text": "Sprite frames $80-$8F: Sly's top and bottom, copied in from the frame store each frame ($80-$83, two buffers), the swing of his kick and his gun ($84-$87), and the first walking men ($88-$8F, top and bottom halves)."
+  },
+  {
+   "address": 24704,
+   "type": "line",
+   "text": "Frame $82 (and $83 at $60C0), Sly's bottom half as sly_frames_copy writes it, after his top half at $6000 and $6040."
+  },
+  {
+   "address": 25600,
+   "type": "line",
+   "text": "Sprite frames $90-$9F: the walking men's top and bottom halves, walking and turning."
+  },
+  {
+   "address": 26624,
+   "type": "line",
+   "text": "Sprite frames $A0-$AF: more walking men's halves, and men holding guns."
+  },
+  {
+   "address": 27648,
+   "type": "line",
+   "text": "Sprite frames $B0-$BF: more men with guns, crouching men, and a man thrown back ($B9)."
+  },
+  {
+   "address": 28672,
+   "type": "line",
+   "text": "Sprite frames $C0-$CF: a man falling flat ($C0-$C2), a crouching man ($C3) and the start of a second set of walking men."
+  },
+  {
+   "address": 29696,
+   "type": "line",
+   "text": "Sprite frames $D0-$DF: the second set of walking men, walking and kicking."
+  },
+  {
+   "address": 30720,
+   "type": "line",
+   "text": "Sprite frames $E0-$EF: the last of the second set of men ($E0-$E5) and the dog's running frames, two sprites each ($E6-$EF)."
+  },
+  {
+   "address": 31744,
+   "type": "line",
+   "text": "Sprite frames $F0-$FF: the rest of the dog's frames ($F0-$F5), the rolling barrel ($F6-$F9), a spring ($FA) and five blank frames; the last byte, $7FFF, is the one the video chip shows in the opened lower border, set to $FF by play_level."
+  },
+  {
+   "address": 32767,
+   "type": "line",
+   "text": "The last byte of the video bank, which the video chip shows in the opened lower border: play_level sets it to $FF."
+  },
+  {
+   "address": 33280,
+   "type": "line",
+   "text": "The font (file ALPHA) for the texts, 128 characters of eight bytes: letters, and the digits at $8380 that draw_digit copies into the panel. swap_charset swaps it with the level's first 128 characters while a text is shown."
+  },
+  {
+   "address": 33536,
+   "type": "line",
+   "text": "Page 1 of the font (characters 32-63), the digits from $8380, swapped with $4900 by swap_charset."
+  },
+  {
+   "address": 33792,
+   "type": "line",
+   "text": "Page 2 of the font (characters 64-95), swapped with $41000 by swap_charset."
+  },
+  {
+   "address": 34048,
+   "type": "line",
+   "text": "Page 3 of the font (characters 96-127), swapped with $41100 by swap_charset."
+  },
+  {
+   "address": 34304,
+   "type": "line",
+   "text": "The street's 46 blocks (file G1), 16 characters each, four by four, in rows: the map is built from them."
+  },
+  {
+   "address": 35040,
+   "type": "line",
+   "text": "Room for 82 more blocks, all zero in this level."
+  },
+  {
+   "address": 36064,
+   "type": "line",
+   "text": "The rest of the unused block room, zeros."
+  },
+  {
+   "address": 37088,
+   "type": "line",
+   "text": "The last of the unused block room, zeros, up to the colour table."
+  },
+  {
+   "address": 38112,
+   "type": "line",
+   "text": "The end of the unused block room, zeros up to block_colours at $9600."
+  },
+  {
+   "address": 38400,
+   "type": "line",
+   "text": "The colour of each of the 128 blocks (one per block, so build_row and build_column colour four characters at once): 8, 9 and 11 for the buildings, 1 for the sky."
+  },
+  {
+   "address": 38626,
+   "type": "line",
+   "text": "Street 1's map (map section 0): seven rows of 30 blocks, row 0 the sky, then the buildings and the pavement."
+  },
+  {
+   "address": 38836,
+   "type": "line",
+   "text": "Zeros after the map, to the end of the file."
+  },
+  {
+   "address": 48806,
+   "type": "line",
+   "text": "The start of street 1's music file: for each of its 1 tune, the addresses of the three voices' note streams, which start_tune hands the driver ($B06F)."
+  },
+  {
+   "address": 48807,
+   "type": "line",
+   "text": "The high byte of tune 0's voice 1 stream address."
+  },
+  {
+   "address": 48808,
+   "type": "line",
+   "text": "The low byte of tune 0's voice 2 stream address."
+  },
+  {
+   "address": 48809,
+   "type": "line",
+   "text": "The high byte of tune 0's voice 2 stream address."
+  },
+  {
+   "address": 48810,
+   "type": "line",
+   "text": "The low byte of tune 0's voice 3 stream address."
+  },
+  {
+   "address": 48811,
+   "type": "line",
+   "text": "The high byte of tune 0's voice 3 stream address."
+  },
+  {
+   "address": 48812,
+   "type": "line",
+   "text": "The low bytes of the addresses of street 1's 9 sound effects' lists, read by the driver's effect start ($B105); m1_effects_hi ($BEB5) holds the high bytes."
+  },
+  {
+   "address": 48821,
+   "type": "line",
+   "text": "The high bytes of the addresses of street 1's effect lists."
+  },
+  {
+   "address": 48830,
+   "type": "line",
+   "text": "Sound effect 0's list: voice 2 from $BEFD, voice 3 from $BF36, then $FF to end it."
+  },
+  {
+   "address": 48837,
+   "type": "line",
+   "text": "Sound effect 1's list: voice 1 from $BF5B, voice 2 from $BF95, then $FF to end it."
+  },
+  {
+   "address": 48844,
+   "type": "line",
+   "text": "Sound effect 2's list: voice 2 from $BFC1, voice 3 from $C030, then $FF to end it."
+  },
+  {
+   "address": 48851,
+   "type": "line",
+   "text": "Sound effect 3's list: voice 1 from $C088, voice 2 from $C0BB, then $FF to end it."
+  },
+  {
+   "address": 48858,
+   "type": "line",
+   "text": "Sound effect 4's list: voice 1 from $C0E4, voice 2 from $C115, then $FF to end it."
+  },
+  {
+   "address": 48865,
+   "type": "line",
+   "text": "Sound effect 5's list: voice 2 from $C133, voice 3 from $C169, then $FF to end it."
+  },
+  {
+   "address": 48872,
+   "type": "line",
+   "text": "Sound effect 6's list: voice 2 from $C18B, voice 3 from $C1BB, then $FF to end it."
+  },
+  {
+   "address": 48879,
+   "type": "line",
+   "text": "Sound effect 7's list: voice 1 from $C1E1, voice 2 from $C213, then $FF to end it."
+  },
+  {
+   "address": 48886,
+   "type": "line",
+   "text": "Sound effect 8's list: voice 1 from $C235, voice 2 from $C261, then $FF to end it."
+  },
+  {
+   "address": 48893,
+   "type": "line",
+   "text": "The note stream of voice 2 of sound effect 0, 57 bytes: the driver reads a stream a byte at a time, a note (1-$7F, its pitch from the driver's frequency table), a rest (0) or a command ($80 and up, through the driver's command table, with its arguments)."
+  },
+  {
+   "address": 48950,
+   "type": "line",
+   "text": "The note stream of voice 3 of sound effect 0, 37 bytes."
+  },
+  {
+   "address": 48987,
+   "type": "line",
+   "text": "The note stream of voice 1 of sound effect 1, 58 bytes."
+  },
+  {
+   "address": 49045,
+   "type": "line",
+   "text": "The note stream of voice 2 of sound effect 1, 44 bytes."
+  },
+  {
+   "address": 49089,
+   "type": "line",
+   "text": "The note stream of voice 2 of sound effect 2, 111 bytes."
+  },
+  {
+   "address": 49152,
+   "type": "line",
+   "text": "The rest of the note stream of voice 2 of sound effect 2, from $C000."
+  },
+  {
+   "address": 49200,
+   "type": "line",
+   "text": "The note stream of voice 3 of sound effect 2, 88 bytes."
+  },
+  {
+   "address": 49288,
+   "type": "line",
+   "text": "The note stream of voice 1 of sound effect 3, 51 bytes."
+  },
+  {
+   "address": 49339,
+   "type": "line",
+   "text": "The note stream of voice 2 of sound effect 3, 41 bytes."
+  },
+  {
+   "address": 49380,
+   "type": "line",
+   "text": "The note stream of voice 1 of sound effect 4, 49 bytes."
+  },
+  {
+   "address": 49429,
+   "type": "line",
+   "text": "The note stream of voice 2 of sound effect 4, 30 bytes."
+  },
+  {
+   "address": 49459,
+   "type": "line",
+   "text": "The note stream of voice 2 of sound effect 5, 54 bytes."
+  },
+  {
+   "address": 49513,
+   "type": "line",
+   "text": "The note stream of voice 3 of sound effect 5, 34 bytes."
+  },
+  {
+   "address": 49547,
+   "type": "line",
+   "text": "The note stream of voice 2 of sound effect 6, 48 bytes."
+  },
+  {
+   "address": 49595,
+   "type": "line",
+   "text": "The note stream of voice 3 of sound effect 6, 38 bytes."
+  },
+  {
+   "address": 49633,
+   "type": "line",
+   "text": "The note stream of voice 1 of sound effect 7, 50 bytes."
+  },
+  {
+   "address": 49683,
+   "type": "line",
+   "text": "The note stream of voice 2 of sound effect 7, 34 bytes."
+  },
+  {
+   "address": 49717,
+   "type": "line",
+   "text": "The note stream of voice 1 of sound effect 8, 44 bytes."
+  },
+  {
+   "address": 49761,
+   "type": "line",
+   "text": "The note stream of voice 2 of sound effect 8, 16 bytes."
+  },
+  {
+   "address": 49777,
+   "type": "line",
+   "text": "The note stream of voice 1 of tune 0, 728 bytes."
+  },
+  {
+   "address": 50505,
+   "type": "line",
+   "text": "The note stream of voice 2 of tune 0, 497 bytes."
+  },
+  {
+   "address": 51002,
+   "type": "line",
+   "text": "The note stream of voice 3 of tune 0, 1990 bytes."
+  },
+  {
+   "address": 52002,
+   "type": "line",
+   "text": "Part 2 of the note stream of voice 3 of tune 0, from byte 1000."
+  },
+  {
+   "address": 57344,
+   "type": "line",
+   "text": "Adds A to the score's hundreds digit (score). Keeps X."
+  },
+  {
+   "address": 57358,
+   "type": "line",
+   "text": "Adds A to the score's thousands digit."
+  },
+  {
+   "address": 57372,
+   "type": "line",
+   "text": "Adds A to the score's ten-thousands digit; nothing in this level calls it."
+  },
+  {
+   "address": 57386,
+   "type": "line",
+   "text": "Carries the four score digits into each other, each above 9 losing 10 and adding one to the next. The carry out of the last digit goes to $14, the first digit of the bullets, so a score past 999,900 would add a bullet."
+  },
+  {
+   "address": 57421,
+   "type": "line",
+   "text": "The rest of file C1B: a repeating $FF $00 pattern, the memory the file was saved from rather than anything the game reads."
+  },
+  {
+   "address": 61184,
+   "type": "line",
+   "text": "Sly's frames 0-15 (file MANSPR), kept under the KERNAL and copied into the video bank by sly_frames_copy: facing right, his top halves with the pistol and his legs, standing, walking and firing."
+  },
+  {
+   "address": 62208,
+   "type": "line",
+   "text": "Sly's frames 16-31, facing right: kneeling and firing, the flying kick, thrown back, and the jump."
+  },
+  {
+   "address": 62930,
+   "type": "line",
+   "text": "A point inside Sly's frame 23 that the disassembler reached from the resident loader's JSR $F5D2 at $0601: that call runs while the KERNAL is banked in, so it goes to the ROM routine at this address, never to these bytes."
+  },
+  {
+   "address": 63232,
+   "type": "line",
+   "text": "Sly's frames 32-47: lying down (32-34), then the left-facing copies of his standing, walking and firing frames."
+  },
+  {
+   "address": 64256,
+   "type": "line",
+   "text": "Sly's frames 48-63, facing left: kneeling, the flying kick and thrown back, to the end of the file at $FFEF."
+  },
+  {
+   "address": 65280,
+   "type": "line",
+   "text": "Sly's frames 64-66, facing out with his arms raised, then zeros to the end of the file at $FFEF."
+  }
+ ]
+}

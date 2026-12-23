@@ -1,0 +1,25 @@
+{
+  "title": "Level 7: under water",
+  "order": 16,
+  "over": "loading",
+  "ranges": [
+    [
+      "$0800",
+      "$A7DF"
+    ],
+    [
+      "$B000",
+      "$CEFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

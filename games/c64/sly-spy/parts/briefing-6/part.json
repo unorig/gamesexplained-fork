@@ -1,0 +1,25 @@
+{
+  "title": "Briefing 6",
+  "order": 15,
+  "over": "loading",
+  "ranges": [
+    [
+      "$3D00",
+      "$7FFF"
+    ],
+    [
+      "$BEA6",
+      "$C3FF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

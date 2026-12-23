@@ -1,0 +1,21 @@
+{
+  "title": "Title",
+  "order": 2,
+  "over": "loading",
+  "ranges": [
+    [
+      "$4000",
+      "$53FF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

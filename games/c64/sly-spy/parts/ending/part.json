@@ -1,0 +1,25 @@
+{
+  "title": "Ending",
+  "order": 20,
+  "over": "loading",
+  "ranges": [
+    [
+      "$4000",
+      "$6DFF"
+    ],
+    [
+      "$BEA6",
+      "$C8FF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

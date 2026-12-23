@@ -1,0 +1,25 @@
+{
+  "title": "Level 4: under water",
+  "order": 10,
+  "over": "loading",
+  "ranges": [
+    [
+      "$0800",
+      "$98FF"
+    ],
+    [
+      "$B000",
+      "$CEFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

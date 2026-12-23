@@ -1,0 +1,29 @@
+{
+  "title": "Level 2: the motorbike chase",
+  "order": 6,
+  "over": "loading",
+  "ranges": [
+    [
+      "$0800",
+      "$33CF"
+    ],
+    [
+      "$4000",
+      "$86FF"
+    ],
+    [
+      "$BEA6",
+      "$CEFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

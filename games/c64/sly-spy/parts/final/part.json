@@ -1,0 +1,33 @@
+{
+  "title": "Level 9: the missile base",
+  "order": 19,
+  "over": "loading",
+  "ranges": [
+    [
+      "$0880",
+      "$3FFF"
+    ],
+    [
+      "$4800",
+      "$7FFF"
+    ],
+    [
+      "$8600",
+      "$AFFF"
+    ],
+    [
+      "$E000",
+      "$EEFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

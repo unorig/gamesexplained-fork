@@ -1,0 +1,41 @@
+{
+  "title": "Level 1: Washington",
+  "order": 4,
+  "over": "loading",
+  "ranges": [
+    [
+      "$0880",
+      "$3FFF"
+    ],
+    [
+      "$4800",
+      "$7FFF"
+    ],
+    [
+      "$8200",
+      "$97FF"
+    ],
+    [
+      "$BEA6",
+      "$CEFF"
+    ],
+    [
+      "$E000",
+      "$E0FF"
+    ],
+    [
+      "$EF00",
+      "$FFEF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

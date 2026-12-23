@@ -1,0 +1,29 @@
+{
+  "title": "Level 1: the sky-dive",
+  "order": 3,
+  "over": "loading",
+  "ranges": [
+    [
+      "$0800",
+      "$2D3F"
+    ],
+    [
+      "$3CB0",
+      "$902F"
+    ],
+    [
+      "$B000",
+      "$CEFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}
