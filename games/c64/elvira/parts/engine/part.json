@@ -1,0 +1,25 @@
+{
+  "title": "The engine",
+  "order": 1,
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [
+      [
+        "$6F00",
+        "$74FF",
+        "runtime: the rest of video bank 1's bitmap. At the hand-over it holds leftover bytes of the engine file; install_state ($501E) copies the bitmap $2F00-$34FF over it before anything shows it"
+      ],
+      [
+        "$7780",
+        "$CFFF",
+        "runtime: the room-file buffer. Each room file (A0-E7 on the six disk sides) loads here when the player enters it: picture pointers at $7780, picture lists at $7880, location records at $7980, then the pictures. At the hand-over it holds the file L2 from the boot, which the first room file loads over before any instruction reads it (a read watch from the hand-over to the first room's picture)"
+      ]
+    ],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

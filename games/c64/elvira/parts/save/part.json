@@ -1,0 +1,16 @@
+{
+  "title": "The save and load overlay",
+  "order": 2,
+  "over": "engine",
+  "ranges": [],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}
