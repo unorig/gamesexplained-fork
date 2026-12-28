@@ -1,0 +1,14 @@
+{
+  "title": "Level Four",
+  "order": 4,
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

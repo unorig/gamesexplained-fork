@@ -1,0 +1,20 @@
+{
+  "title": "Level One: Greek Legends",
+  "order": 1,
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": [
+      [
+        "$D000",
+        "$DFFF",
+        "the section's character set ($D000-$D7FF, the video chip's charset in bank 3) and sprite frames $60 to $7F ($D800-$DFFF), in the RAM under the I/O area; each later section's packed graphics unpack over it"
+      ]
+    ]
+  },
+  "io": []
+}

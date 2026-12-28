@@ -1,0 +1,14 @@
+{
+  "title": "Level Two: Viking Legends",
+  "order": 2,
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}
