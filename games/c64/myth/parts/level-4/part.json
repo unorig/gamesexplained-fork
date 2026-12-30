@@ -8,7 +8,13 @@
   "coverage": {
     "exclude": [],
     "extra": [],
-    "include": []
+    "include": [
+      [
+        "$D000",
+        "$DFFF",
+        "the RAM under the I/O area: the section's character set at $D000 and sprite frames $60 to $7F from $D800, which the section's packed graphics unpack over"
+      ]
+    ]
   },
   "io": []
 }
