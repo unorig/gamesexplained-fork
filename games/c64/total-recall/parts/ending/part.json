@@ -1,0 +1,25 @@
+{
+  "title": "The ending",
+  "order": 5,
+  "over": "level-4",
+  "ranges": [
+    [
+      "$0902",
+      "$28B6"
+    ],
+    [
+      "$8100",
+      "$BF5B"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

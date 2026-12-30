@@ -1,0 +1,29 @@
+{
+  "title": "Level 1: across the city",
+  "order": 1,
+  "over": "resident",
+  "ranges": [
+    [
+      "$0B00",
+      "$2BFF"
+    ],
+    [
+      "$5000",
+      "$7F3F"
+    ],
+    [
+      "$8100",
+      "$C3FF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

@@ -1,0 +1,29 @@
+{
+  "title": "Level 2: the Johnny Cab chase",
+  "order": 2,
+  "over": "resident",
+  "ranges": [
+    [
+      "$0902",
+      "$227F"
+    ],
+    [
+      "$5000",
+      "$7F3F"
+    ],
+    [
+      "$8100",
+      "$C2FF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

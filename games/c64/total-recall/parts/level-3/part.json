@@ -1,0 +1,25 @@
+{
+  "title": "Level 3: Benny's cab through the caverns",
+  "order": 3,
+  "over": "level-2",
+  "ranges": [
+    [
+      "$0902",
+      "$227F"
+    ],
+    [
+      "$BB00",
+      "$C2FF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

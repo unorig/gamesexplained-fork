@@ -1,0 +1,29 @@
+{
+  "title": "Level 4: the caverns and the reactor",
+  "order": 4,
+  "over": "resident",
+  "ranges": [
+    [
+      "$0B00",
+      "$2BFF"
+    ],
+    [
+      "$5000",
+      "$7F3F"
+    ],
+    [
+      "$8100",
+      "$C5FF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}
