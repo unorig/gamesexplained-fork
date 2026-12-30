@@ -61,6 +61,14 @@ class ListingAlignment(unittest.TestCase):
             self.assertEqual([(r['a'], r['m'], len(r['b'])) for r in rows(p, 0x8007)], [
                 (0x8000, 'lax', 3), (0x8003, 'anc', 2), (0x8005, 'bne', 2), (0x8007, 'rts', 1)])
 
+    def test_lax_indirect_y_decodes_whole(self):
+        # LAX ($98),Y then LDA $0400,X: a screen character read into A and X, its type looked up at once
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            fixture(p, [0xB3, 0x98, 0xBD, 0x00, 0x04, 0x60])
+            self.assertEqual([(r['a'], r['m'], len(r['b'])) for r in rows(p, 0x8005)], [
+                (0x8000, 'lax', 2), (0x8002, 'lda', 3), (0x8005, 'rts', 1)])
+
     def test_one_and_two_byte_noops_decode_whole(self):
         # NOOP implied ($1A) and NOOP zero page ($04): two no-ops after reading a timer
         with tempfile.TemporaryDirectory() as d:

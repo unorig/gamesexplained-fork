@@ -1,0 +1,45 @@
+{
+  "title": "Level 4",
+  "order": 4,
+  "over": "engine",
+  "ranges": [
+    [
+      "$0400",
+      "$04FF"
+    ],
+    [
+      "$0EFC",
+      "$0FFF"
+    ],
+    [
+      "$1000",
+      "$2FFF"
+    ],
+    [
+      "$4800",
+      "$4FFF"
+    ],
+    [
+      "$5000",
+      "$567F"
+    ],
+    [
+      "$D380",
+      "$E79F"
+    ],
+    [
+      "$F3B8",
+      "$F53D"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

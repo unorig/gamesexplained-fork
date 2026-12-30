@@ -60,7 +60,7 @@ ENDS = frozenset({"rts", "rti", "jmp"})     # after these the processor never ru
 UNDOCUMENTED = {0xBF: ("lax", "aby"),
                 0xAF: ("lax", "abs"), 0x4B: ("asr", "imm"), 0x8F: ("sax", "abs"),
                 0x0B: ("anc", "imm"), 0x1A: ("noop", "imp"), 0x04: ("noop", "zp"),
-                0x80: ("noop", "imm")}
+                0x80: ("noop", "imm"), 0xB3: ("lax", "izy")}
 
 
 def decode(ram, a):
