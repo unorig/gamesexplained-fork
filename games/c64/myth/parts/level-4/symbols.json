@@ -18179,7 +18179,7 @@
   {
    "address": 22507,
    "type": "line",
-   "text": "Waits a moment, then until the drive releases the data line ($DD00 bit 6), sets the lines back ($C7) and marks $580A with $FE."
+   "text": "Waits a moment, then until the drive releases the clock line ($DD00 bit 6), sets the lines back ($C7) and marks $580A with $FE."
   },
   {
    "address": 22520,

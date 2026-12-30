@@ -6,9 +6,31 @@
     "charset": ""
   },
   "coverage": {
-    "exclude": [],
+    "exclude": [
+      [
+        "$0440",
+        "$10D0",
+        "left behind by the file M6 and by M7's own unpacker, which has finished before the hand-over"
+      ],
+      [
+        "$10D2",
+        "$1224",
+        "the end of M7's unpacker and BASIC work areas it saved, finished with before the hand-over"
+      ],
+      [
+        "$F000",
+        "$FFF9",
+        "left behind by the file M6: its ROMUZAK music and its copy of the loader, not used by the ending"
+      ]
+    ],
     "extra": [],
-    "include": []
+    "include": [
+      [
+        "$D000",
+        "$DFFF",
+        "the RAM under the I/O area: the farewell picture's bitmap, which the VIC reads"
+      ]
+    ]
   },
   "io": []
 }

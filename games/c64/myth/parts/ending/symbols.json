@@ -13,9 +13,19 @@
     "stack"
    ],
    [
-    53248,
-    57343,
-    "I/O and colour RAM"
+    1088,
+    4304,
+    "left behind by the file M6 and by M7's own unpacker, which has finished before the hand-over"
+   ],
+   [
+    4306,
+    4644,
+    "the end of M7's unpacker and BASIC work areas it saved, finished with before the hand-over"
+   ],
+   [
+    61440,
+    65529,
+    "left behind by the file M6: its ROMUZAK music and its copy of the loader, not used by the ending"
    ]
   ],
   "extra": [],
@@ -32,63 +42,29 @@
    49152,
    53248,
    57344
+  ],
+  "beneath": [
+   [
+    53248,
+    57343
+   ]
   ]
  },
  "blocks": [
   {
    "start": 0,
-   "end": 255,
+   "end": 4644,
    "type": "Undefined"
   },
   {
-   "start": 256,
-   "end": 368,
-   "type": "Code"
-  },
-  {
-   "start": 369,
-   "end": 2303,
-   "type": "Undefined"
-  },
-  {
-   "start": 2304,
-   "end": 2306,
-   "type": "Code"
-  },
-  {
-   "start": 2307,
-   "end": 2326,
-   "type": "Undefined"
-  },
-  {
-   "start": 2327,
-   "end": 2385,
-   "type": "Code"
-  },
-  {
-   "start": 2386,
-   "end": 4801,
-   "type": "Undefined"
-  },
-  {
-   "start": 4802,
-   "end": 5035,
-   "type": "Code"
-  },
-  {
-   "start": 5036,
-   "end": 5093,
-   "type": "Undefined"
-  },
-  {
-   "start": 5094,
+   "start": 4645,
    "end": 5325,
    "type": "Code"
   },
   {
    "start": 5326,
    "end": 5339,
-   "type": "Undefined"
+   "type": "Byte"
   },
   {
    "start": 5340,
@@ -98,7 +74,7 @@
   {
    "start": 5499,
    "end": 5538,
-   "type": "Undefined"
+   "type": "Byte"
   },
   {
    "start": 5539,
@@ -107,16 +83,51 @@
   },
   {
    "start": 5731,
-   "end": 6039,
-   "type": "Undefined"
+   "end": 5910,
+   "type": "Byte"
   },
   {
-   "start": 6040,
+   "start": 5911,
    "end": 6129,
    "type": "Code"
   },
   {
    "start": 6130,
+   "end": 6191,
+   "type": "Byte"
+  },
+  {
+   "start": 6192,
+   "end": 9471,
+   "type": "Undefined"
+  },
+  {
+   "start": 9472,
+   "end": 11071,
+   "type": "Byte"
+  },
+  {
+   "start": 11072,
+   "end": 12287,
+   "type": "Undefined"
+  },
+  {
+   "start": 12288,
+   "end": 13663,
+   "type": "Byte"
+  },
+  {
+   "start": 13664,
+   "end": 16383,
+   "type": "Undefined"
+  },
+  {
+   "start": 16384,
+   "end": 17919,
+   "type": "Byte"
+  },
+  {
+   "start": 17920,
    "end": 22179,
    "type": "Undefined"
   },
@@ -127,6 +138,11 @@
   },
   {
    "start": 22493,
+   "end": 22847,
+   "type": "Byte"
+  },
+  {
+   "start": 22848,
    "end": 36869,
    "type": "Undefined"
   },
@@ -147,8 +163,13 @@
   },
   {
    "start": 36963,
-   "end": 37375,
+   "end": 37106,
    "type": "Undefined"
+  },
+  {
+   "start": 37107,
+   "end": 37375,
+   "type": "Byte"
   },
   {
    "start": 37376,
@@ -157,16 +178,21 @@
   },
   {
    "start": 39191,
+   "end": 40959,
+   "type": "Byte"
+  },
+  {
+   "start": 40960,
    "end": 49151,
    "type": "Undefined"
   },
   {
    "start": 49152,
-   "end": 52164,
-   "type": "Code"
+   "end": 59367,
+   "type": "Byte"
   },
   {
-   "start": 52165,
+   "start": 59368,
    "end": 65535,
    "type": "Undefined"
   }
@@ -174,183 +200,105 @@
  "symbols": [
   {
    "address": 1,
-   "name": "zpa_01",
+   "name": "cpu_port",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 15,
-   "name": "zpf_0F",
+   "name": "pattern_ptr_base",
    "type": "ZeroPageField",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 16,
-   "name": "zpa_10",
+   "name": "pattern_ptr",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 17,
-   "name": "zpa_11",
+   "name": "pattern_ptr_hi",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
-  },
-  {
-   "address": 45,
-   "name": "zpp_2D",
-   "type": "ZeroPagePointer",
-   "kind": "auto"
-  },
-  {
-   "address": 46,
-   "name": "zpa_2E",
-   "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 174,
-   "name": "zpp_AE",
-   "type": "ZeroPagePointer",
-   "kind": "auto"
+   "name": "load_ptr",
+   "type": "ZeroPageAbsoluteAddress",
+   "kind": "user"
   },
   {
    "address": 175,
-   "name": "zpa_AF",
+   "name": "load_ptr_hi",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 183,
-   "name": "zpa_B7",
+   "name": "load_bits",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 233,
-   "name": "zpa_E9",
+   "name": "fade_step",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 234,
-   "name": "zpp_EA",
+   "name": "line_ptr",
    "type": "ZeroPagePointer",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 235,
-   "name": "zpa_EB",
+   "name": "line_ptr_hi",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 236,
-   "name": "zpa_EC",
+   "name": "line_colour_ptr",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 237,
-   "name": "zpa_ED",
+   "name": "line_colour_ptr_hi",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 255,
-   "name": "zpa_FF",
+   "name": "load_part",
    "type": "ZeroPageAbsoluteAddress",
-   "kind": "auto"
-  },
-  {
-   "address": 256,
-   "name": "b_0100",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 258,
-   "name": "b_0102",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 261,
-   "name": "a_0105",
-   "type": "AbsoluteAddress",
-   "kind": "auto"
-  },
-  {
-   "address": 277,
-   "name": "b_0115",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 284,
-   "name": "b_011C",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 293,
-   "name": "b_0125",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 305,
-   "name": "b_0131",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 337,
-   "name": "b_0151",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 345,
-   "name": "b_0159",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 353,
-   "name": "b_0161",
-   "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 1024,
-   "name": "f_0400",
+   "name": "screen_text",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 1280,
-   "name": "f_0500",
+   "name": "screen_text_1",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 1536,
-   "name": "f_0600",
+   "name": "screen_text_2",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 1768,
-   "name": "f_06E8",
+   "name": "screen_text_3",
    "type": "Field",
-   "kind": "auto"
-  },
-  {
-   "address": 2249,
-   "name": "f_08C9",
-   "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 2304,
@@ -359,52 +307,40 @@
    "kind": "auto"
   },
   {
-   "address": 2306,
-   "name": "f_0902",
-   "type": "Field",
-   "kind": "auto"
+   "address": 4305,
+   "name": "nmi_none",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
-   "address": 2327,
-   "name": "b_0917",
+   "address": 4645,
+   "name": "ending_start",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 4679,
+   "name": "score_digits_copy",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 4693,
+   "name": "b_1255",
    "type": "Branch",
    "kind": "auto"
   },
   {
-   "address": 2335,
-   "name": "b_091F",
+   "address": 4698,
+   "name": "b_125A",
    "type": "Branch",
    "kind": "auto"
   },
   {
-   "address": 2353,
-   "name": "b_0931",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 2355,
-   "name": "a_0933",
-   "type": "AbsoluteAddress",
-   "kind": "auto"
-  },
-  {
-   "address": 2360,
-   "name": "a_0938",
-   "type": "AbsoluteAddress",
-   "kind": "auto"
-  },
-  {
-   "address": 2375,
-   "name": "b_0947",
-   "type": "Branch",
-   "kind": "auto"
-  },
-  {
-   "address": 2386,
-   "name": "f_0952",
-   "type": "Field",
-   "kind": "auto"
+   "address": 4802,
+   "name": "title_screen",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 4809,
@@ -420,33 +356,69 @@
   },
   {
    "address": 4862,
-   "name": "j_12FE",
+   "name": "title_loop",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5033,
-   "name": "b_13A9",
+   "name": "ending_exit",
+   "type": "Branch",
+   "kind": "user"
+  },
+  {
+   "address": 5036,
+   "name": "clear_screen",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 5038,
+   "name": "b_13AE",
    "type": "Branch",
    "kind": "auto"
+  },
+  {
+   "address": 5068,
+   "name": "text_screen",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 5082,
+   "name": "logo_fade_out",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 5094,
-   "name": "s_13E6",
+   "name": "logo_show",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5128,
-   "name": "b_1408",
+   "name": "logo_clear_loop",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
+  },
+  {
+   "address": 5171,
+   "name": "logo_fade_start",
+   "type": "Jump",
+   "kind": "user"
+  },
+  {
+   "address": 5201,
+   "name": "irq_text",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 5212,
-   "name": "a_145C",
+   "name": "irq_save_x",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5221,
@@ -486,9 +458,9 @@
   },
   {
    "address": 5284,
-   "name": "a_14A4",
+   "name": "irq_save_y",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5300,
@@ -510,9 +482,15 @@
   },
   {
    "address": 5326,
-   "name": "f_14CE",
+   "name": "fade_colours",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
+  },
+  {
+   "address": 5340,
+   "name": "irq_split",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 5356,
@@ -528,33 +506,33 @@
   },
   {
    "address": 5381,
-   "name": "s_1505",
+   "name": "vic_text",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5405,
-   "name": "s_151D",
+   "name": "vic_logo",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5418,
-   "name": "s_152A",
+   "name": "vic_picture",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5443,
-   "name": "j_1543",
+   "name": "vic_bitmap_on",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5459,
-   "name": "s_1553",
+   "name": "fade_two_step",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5471,
@@ -570,33 +548,33 @@
   },
   {
    "address": 5499,
-   "name": "f_157B",
+   "name": "fade_logo_screen",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5519,
-   "name": "f_158F",
+   "name": "fade_logo_ram",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5539,
-   "name": "s_15A3",
+   "name": "to_colour_ram",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5547,
-   "name": "s_15AB",
+   "name": "to_screen",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5555,
-   "name": "s_15B3",
+   "name": "line_fill",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5558,
@@ -606,9 +584,9 @@
   },
   {
    "address": 5566,
-   "name": "s_15BE",
+   "name": "wait_frames",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5577,
@@ -618,33 +596,33 @@
   },
   {
    "address": 5592,
-   "name": "b_15D8",
+   "name": "wait_frames_test",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5601,
-   "name": "s_15E1",
+   "name": "line_address",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5612,
-   "name": "s_15EC",
+   "name": "vic_bank_set",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5629,
-   "name": "a_15FD",
+   "name": "vic_bank_bits",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5634,
-   "name": "s_1602",
+   "name": "clear_line",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5650,
@@ -654,15 +632,15 @@
   },
   {
    "address": 5662,
-   "name": "s_161E",
+   "name": "print_message",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5672,
-   "name": "j_1628",
+   "name": "print_stack",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5684,
@@ -672,9 +650,9 @@
   },
   {
    "address": 5686,
-   "name": "j_1636",
+   "name": "print_letter",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5720,
@@ -684,153 +662,207 @@
   },
   {
    "address": 5731,
-   "name": "f_1663",
+   "name": "messages",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
+  },
+  {
+   "address": 5795,
+   "name": "messages_score",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 5813,
+   "name": "score_digits",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 5858,
+   "name": "messages_title",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 5895,
-   "name": "f_1707",
+   "name": "farewell_messages",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 5903,
-   "name": "f_170F",
+   "name": "farewell_columns",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
+  },
+  {
+   "address": 5911,
+   "name": "farewell",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 5962,
+   "name": "picture_colours_copy",
+   "type": "Branch",
+   "kind": "user"
   },
   {
    "address": 6040,
-   "name": "j_1798",
+   "name": "farewell_loop",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6090,
-   "name": "b_17CA",
+   "name": "farewell_fade",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6121,
-   "name": "b_17E9",
+   "name": "farewell_end",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6130,
-   "name": "f_17F2",
+   "name": "line_addr_lo",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6155,
-   "name": "f_180B",
+   "name": "line_addr_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6180,
-   "name": "a_1824",
+   "name": "message_num",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6181,
-   "name": "a_1825",
+   "name": "fade_hold_step",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6182,
-   "name": "a_1826",
+   "name": "fade_wait",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6183,
-   "name": "a_1827",
+   "name": "wait_count",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6184,
-   "name": "a_1828",
+   "name": "fill_length",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6185,
-   "name": "a_1829",
+   "name": "fade_hold",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6186,
-   "name": "a_182A",
+   "name": "split_mode",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6187,
-   "name": "a_182B",
+   "name": "fade_two",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6188,
-   "name": "a_182C",
+   "name": "fire_pressed",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6189,
-   "name": "a_182D",
+   "name": "split_line",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6190,
-   "name": "a_182E",
+   "name": "letter_gap",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 6191,
-   "name": "a_182F",
+   "name": "frame_wait",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
+  },
+  {
+   "address": 9472,
+   "name": "logo_bitmap",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 10496,
+   "name": "logo_bitmap_2",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 12288,
+   "name": "big_font",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 13312,
+   "name": "big_font_2",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 16384,
-   "name": "f_4000",
+   "name": "logo_colours",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 16640,
-   "name": "f_4100",
+   "name": "logo_colours_1",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 17408,
-   "name": "f_4400",
+   "name": "logo_ram_colours",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 17664,
-   "name": "f_4500",
+   "name": "logo_ram_colours_1",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22180,
-   "name": "j_56A4",
+   "name": "loader_start",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22189,
@@ -840,21 +872,21 @@
   },
   {
    "address": 22245,
-   "name": "s_56E5",
+   "name": "load_file",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22294,
-   "name": "j_5716",
+   "name": "load_byte",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22322,
-   "name": "b_5732",
+   "name": "load_store",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22332,
@@ -864,75 +896,75 @@
   },
   {
    "address": 22334,
-   "name": "b_573E",
+   "name": "load_ok",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22335,
-   "name": "b_573F",
+   "name": "load_end",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22344,
-   "name": "s_5748",
+   "name": "send_command",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22352,
-   "name": "a_5750",
+   "name": "send_line_bits",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22376,
-   "name": "s_5768",
+   "name": "get_byte",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22393,
-   "name": "r_5779",
+   "name": "load_rts",
    "type": "Return",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22394,
-   "name": "s_577A",
+   "name": "get_two_bits",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22395,
-   "name": "a_577B",
+   "name": "get_bits_hi",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22410,
-   "name": "a_578A",
+   "name": "get_bits_lo",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22421,
-   "name": "s_5795",
+   "name": "send_byte",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22436,
-   "name": "s_57A4",
+   "name": "send_two_bits",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22437,
-   "name": "a_57A5",
+   "name": "send_bits_hi",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22444,
@@ -942,9 +974,9 @@
   },
   {
    "address": 22452,
-   "name": "a_57B4",
+   "name": "send_bits_lo",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22459,
@@ -954,9 +986,9 @@
   },
   {
    "address": 22465,
-   "name": "s_57C1",
+   "name": "wait_drive",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22467,
@@ -972,9 +1004,9 @@
   },
   {
    "address": 22478,
-   "name": "a_57CE",
+   "name": "wait_bits",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22489,
@@ -983,58 +1015,82 @@
    "kind": "auto"
   },
   {
+   "address": 22493,
+   "name": "load_spare",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
    "address": 22494,
-   "name": "a_57DE",
+   "name": "load_name1",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22495,
-   "name": "a_57DF",
+   "name": "load_name2",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 22496,
-   "name": "a_57E0",
+   "name": "load_flag",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
+  },
+  {
+   "address": 22497,
+   "name": "unused_unpacker",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 36864,
+   "name": "music_init",
+   "type": "Subroutine",
+   "kind": "user"
+  },
+  {
+   "address": 36867,
+   "name": "music_stop",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 36870,
-   "name": "s_9006",
+   "name": "music_play",
    "type": "Subroutine",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36873,
-   "name": "a_9009",
+   "name": "music_fade",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36874,
-   "name": "a_900A",
+   "name": "music_base",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36875,
-   "name": "a_900B",
+   "name": "music_base_hi",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36876,
-   "name": "s_900C",
-   "type": "Subroutine",
-   "kind": "auto"
+   "name": "music_start",
+   "type": "Jump",
+   "kind": "user"
   },
   {
    "address": 36888,
-   "name": "a_9018",
+   "name": "music_tune",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36935,
@@ -1056,411 +1112,411 @@
   },
   {
    "address": 36963,
-   "name": "f_9063",
+   "name": "music_voice_reg",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36966,
-   "name": "a_9066",
+   "name": "music_speed",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36967,
-   "name": "a_9067",
+   "name": "music_voice",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36968,
-   "name": "a_9068",
+   "name": "music_byte",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36969,
-   "name": "f_9069",
+   "name": "voice_freq_lo",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36972,
-   "name": "f_906C",
+   "name": "voice_freq_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36975,
-   "name": "f_906F",
+   "name": "voice_pulse_lo",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36978,
-   "name": "f_9072",
+   "name": "voice_pulse_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36981,
-   "name": "f_9075",
+   "name": "voice_ad",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36984,
-   "name": "f_9078",
+   "name": "voice_sr",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36987,
-   "name": "f_907B",
+   "name": "voice_gate",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36990,
-   "name": "f_907E",
+   "name": "voice_instr",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36993,
-   "name": "f_9081",
+   "name": "voice_note_time",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36996,
-   "name": "f_9084",
+   "name": "voice_first",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 36999,
-   "name": "a_9087",
+   "name": "instr_flags",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37000,
-   "name": "a_9088",
+   "name": "instr_vibrato",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37001,
-   "name": "a_9089",
+   "name": "instr_pulse",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37002,
-   "name": "a_908A",
+   "name": "instr_extra",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37003,
-   "name": "f_908B",
+   "name": "voice_arp",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37006,
-   "name": "f_908E",
+   "name": "voice_arp_wait",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37009,
-   "name": "f_9091",
+   "name": "voice_arp_pos",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37012,
-   "name": "f_9094",
+   "name": "vib_count",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37015,
-   "name": "f_9097",
+   "name": "vib_dir",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37018,
-   "name": "f_909A",
+   "name": "vib_delay",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37021,
-   "name": "a_909D",
+   "name": "filter_cutoff",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37022,
-   "name": "a_909E",
+   "name": "filter_wait",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37023,
-   "name": "a_909F",
+   "name": "filter_pos",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37024,
-   "name": "f_90A0",
+   "name": "pulse_pos",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37027,
-   "name": "f_90A3",
+   "name": "pulse_wait",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37030,
-   "name": "f_90A6",
+   "name": "pulse_step",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37033,
-   "name": "f_90A9",
+   "name": "pulse_dir",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37036,
-   "name": "f_90AC",
+   "name": "voice_hold",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37039,
-   "name": "f_90AF",
+   "name": "voice_freq_base",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37042,
-   "name": "f_90B2",
+   "name": "voice_freq_hi2",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37045,
-   "name": "f_90B5",
+   "name": "drum_time",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37048,
-   "name": "f_90B8",
+   "name": "glide_target",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37051,
-   "name": "f_90BB",
+   "name": "glide_speed",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37054,
-   "name": "a_90BE",
+   "name": "glide_step",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37057,
-   "name": "f_90C1",
+   "name": "vib_widen",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37060,
-   "name": "f_90C4",
+   "name": "drum_pos",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37063,
-   "name": "f_90C7",
+   "name": "voice_retrigger",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37066,
-   "name": "a_90CA",
+   "name": "voice_track",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37067,
-   "name": "a_90CB",
+   "name": "voice_track_1",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37068,
-   "name": "a_90CC",
+   "name": "voice_track_2",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37069,
-   "name": "a_90CD",
+   "name": "music_step",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37070,
-   "name": "a_90CE",
+   "name": "music_tick",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37071,
-   "name": "f_90CF",
+   "name": "voice_wave",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37074,
-   "name": "a_90D2",
+   "name": "music_fade_wait",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37075,
-   "name": "f_90D3",
+   "name": "pulse_hold",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37078,
-   "name": "f_90D6",
+   "name": "track_pos",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37081,
-   "name": "f_90D9",
+   "name": "voice_transpose",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37084,
-   "name": "f_90DC",
+   "name": "instr_base",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37087,
-   "name": "f_90DF",
+   "name": "pattern_repeat",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37090,
-   "name": "f_90E2",
+   "name": "pattern_pos",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37093,
-   "name": "f_90E5",
+   "name": "voice_instr_num",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37096,
-   "name": "f_90E8",
+   "name": "note_length",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37099,
-   "name": "f_90EB",
+   "name": "note_left",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37105,
-   "name": "f_90F1",
+   "name": "voice_note",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37107,
-   "name": "f_90F3",
+   "name": "note_lo_prev",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37108,
-   "name": "f_90F4",
+   "name": "note_freq_lo",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37202,
-   "name": "f_9152",
+   "name": "note_hi_prev",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37203,
-   "name": "f_9153",
+   "name": "note_freq_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37298,
-   "name": "f_91B2",
+   "name": "pattern_ptrs",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37299,
-   "name": "f_91B3",
+   "name": "pattern_ptrs_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37376,
-   "name": "b_9200",
-   "type": "Branch",
-   "kind": "auto"
+   "name": "music_tune_0",
+   "type": "Jump",
+   "kind": "user"
   },
   {
    "address": 37382,
-   "name": "b_9206",
+   "name": "music_halt",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37397,
-   "name": "j_9215",
+   "name": "music_frame",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37398,
-   "name": "a_9216",
+   "name": "music_on",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37402,
@@ -1470,15 +1526,15 @@
   },
   {
    "address": 37423,
-   "name": "b_922F",
+   "name": "music_voices",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37431,
-   "name": "a_9237",
+   "name": "music_tick_len",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37437,
@@ -1488,9 +1544,9 @@
   },
   {
    "address": 37448,
-   "name": "b_9248",
+   "name": "music_voice_go",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37462,
@@ -1500,27 +1556,27 @@
   },
   {
    "address": 37470,
-   "name": "b_925E",
+   "name": "track_next",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37498,
-   "name": "b_927A",
+   "name": "track_byte",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37502,
-   "name": "a_927E",
+   "name": "track_addr",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37503,
-   "name": "a_927F",
+   "name": "track_addr_hi",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37526,
@@ -1530,9 +1586,9 @@
   },
   {
    "address": 37538,
-   "name": "a_92A2",
+   "name": "music_transpose",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37547,
@@ -1542,15 +1598,15 @@
   },
   {
    "address": 37558,
-   "name": "b_92B6",
+   "name": "pattern_start",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37577,
-   "name": "j_92C9",
+   "name": "pattern_next",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37605,
@@ -1584,9 +1640,9 @@
   },
   {
    "address": 37653,
-   "name": "j_9315",
+   "name": "glide_start",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37678,
@@ -1650,9 +1706,9 @@
   },
   {
    "address": 37834,
-   "name": "j_93CA",
+   "name": "note_start",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 37944,
@@ -1668,9 +1724,9 @@
   },
   {
    "address": 37980,
-   "name": "j_945C",
+   "name": "note_running",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38009,
@@ -1692,9 +1748,9 @@
   },
   {
    "address": 38023,
-   "name": "j_9487",
+   "name": "music_effects",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38031,
@@ -1710,9 +1766,9 @@
   },
   {
    "address": 38097,
-   "name": "b_94D1",
+   "name": "glide_go",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38105,
@@ -1752,9 +1808,9 @@
   },
   {
    "address": 38245,
-   "name": "j_9565",
+   "name": "arp_go",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38270,
@@ -1812,9 +1868,9 @@
   },
   {
    "address": 38401,
-   "name": "b_9601",
+   "name": "vibrato_go",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38406,
@@ -1866,9 +1922,9 @@
   },
   {
    "address": 38535,
-   "name": "a_9687",
+   "name": "vib_start",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38567,
@@ -1896,9 +1952,9 @@
   },
   {
    "address": 38612,
-   "name": "j_96D4",
+   "name": "filter_go",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38625,
@@ -1914,9 +1970,9 @@
   },
   {
    "address": 38683,
-   "name": "a_971B",
+   "name": "filter_running",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38691,
@@ -1926,9 +1982,9 @@
   },
   {
    "address": 38704,
-   "name": "a_9730",
+   "name": "filter_loop",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38715,
@@ -1944,9 +2000,9 @@
   },
   {
    "address": 38733,
-   "name": "a_974D",
+   "name": "filter_step",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38737,
@@ -1956,9 +2012,9 @@
   },
   {
    "address": 38738,
-   "name": "a_9752",
+   "name": "filter_voice",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38751,
@@ -1968,9 +2024,9 @@
   },
   {
    "address": 38757,
-   "name": "b_9765",
+   "name": "pulse_go",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38770,
@@ -2010,9 +2066,9 @@
   },
   {
    "address": 38917,
-   "name": "a_9805",
+   "name": "pulse_top",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38926,
@@ -2022,15 +2078,15 @@
   },
   {
    "address": 38945,
-   "name": "a_9821",
+   "name": "pulse_bottom",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 38951,
-   "name": "j_9827",
+   "name": "drum_go",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39001,
@@ -2052,9 +2108,9 @@
   },
   {
    "address": 39027,
-   "name": "b_9873",
+   "name": "drum_prog",
    "type": "Branch",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39065,
@@ -2076,9 +2132,9 @@
   },
   {
    "address": 39102,
-   "name": "j_98BE",
+   "name": "music_write",
    "type": "Jump",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39157,
@@ -2100,190 +2156,1608 @@
   },
   {
    "address": 39179,
-   "name": "a_990B",
+   "name": "music_volume",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39181,
-   "name": "a_990D",
+   "name": "filter_mode",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39186,
-   "name": "a_9912",
+   "name": "filter_res",
    "type": "AbsoluteAddress",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39191,
-   "name": "f_9917",
+   "name": "track_ptrs",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39192,
-   "name": "f_9918",
+   "name": "track_ptrs_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39197,
-   "name": "f_991D",
+   "name": "tune_settings",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39198,
-   "name": "f_991E",
+   "name": "tune_tick",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39199,
-   "name": "f_991F",
+   "name": "tune_transpose",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39200,
-   "name": "f_9920",
+   "name": "pulse_prog_lo",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39203,
-   "name": "f_9923",
+   "name": "pulse_prog_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39206,
-   "name": "f_9926",
+   "name": "filter_prog_lo",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39208,
-   "name": "f_9928",
+   "name": "filter_prog_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39210,
-   "name": "f_992A",
+   "name": "arp_prog_lo",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39222,
-   "name": "f_9936",
+   "name": "arp_prog_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39234,
-   "name": "f_9942",
+   "name": "drum_prog_lo",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39236,
-   "name": "f_9944",
+   "name": "drum_prog_hi",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
+  },
+  {
+   "address": 39238,
+   "name": "music_programs",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 39346,
-   "name": "f_99B2",
+   "name": "instruments",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39347,
-   "name": "f_99B3",
+   "name": "instr_wave",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39348,
-   "name": "f_99B4",
+   "name": "instr_ad",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39349,
-   "name": "f_99B5",
+   "name": "instr_sr",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39350,
-   "name": "f_99B6",
+   "name": "instr_flag_byte",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39351,
-   "name": "f_99B7",
+   "name": "instr_vib_byte",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39352,
-   "name": "f_99B8",
+   "name": "instr_pulse_prog",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39353,
-   "name": "f_99B9",
+   "name": "instr_program",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39530,
-   "name": "f_9A6A",
+   "name": "drum_times",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 39535,
-   "name": "f_9A6F",
+   "name": "drum_waves",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
+  },
+  {
+   "address": 39540,
+   "name": "track_0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 39706,
+   "name": "track_2",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 39819,
+   "name": "track_1",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 39869,
+   "name": "patterns",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 40547,
+   "name": "patterns_late",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 49152,
-   "name": "j_C000",
-   "type": "Jump",
-   "kind": "auto"
+   "name": "picture_bitmap",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 50176,
+   "name": "picture_bitmap_4",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 51200,
+   "name": "picture_bitmap_8",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 52224,
+   "name": "picture_bitmap_c",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 53248,
+   "name": "picture_bitmap_d0",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 54272,
+   "name": "picture_bitmap_d4",
+   "type": "UserDefined",
+   "kind": "user"
   },
   {
    "address": 55296,
-   "name": "f_D800",
+   "name": "colour_ram",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 55552,
-   "name": "f_D900",
+   "name": "colour_ram_1",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 55808,
-   "name": "f_DA00",
+   "name": "colour_ram_2",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
   },
   {
    "address": 56040,
-   "name": "f_DAE8",
+   "name": "colour_ram_3",
    "type": "Field",
-   "kind": "auto"
+   "kind": "user"
+  },
+  {
+   "address": 56320,
+   "name": "picture_bitmap_dc",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 57344,
+   "name": "picture_colours",
+   "type": "UserDefined",
+   "kind": "user"
+  },
+  {
+   "address": 58368,
+   "name": "picture_ram_colours",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 58624,
+   "name": "picture_ram_colours_1",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 58880,
+   "name": "picture_ram_colours_2",
+   "type": "Field",
+   "kind": "user"
+  },
+  {
+   "address": 59112,
+   "name": "picture_ram_colours_3",
+   "type": "Field",
+   "kind": "user"
   }
  ],
- "comments": []
+ "comments": [
+  {
+   "address": 1,
+   "type": "line",
+   "text": "The processor port: $35 while the ending runs, $30 for the moments farewell reads the picture's colours from the RAM under the I/O area."
+  },
+  {
+   "address": 15,
+   "type": "line",
+   "text": "The byte before pattern_ptr; music_start clears pattern_ptr through it with X at 1."
+  },
+  {
+   "address": 16,
+   "type": "line",
+   "text": "The address of the track or pattern being read, low byte."
+  },
+  {
+   "address": 17,
+   "type": "line",
+   "text": "High byte of pattern_ptr."
+  },
+  {
+   "address": 174,
+   "type": "line",
+   "text": "Where load_file stores the next byte, low byte."
+  },
+  {
+   "address": 175,
+   "type": "line",
+   "text": "High byte of load_ptr."
+  },
+  {
+   "address": 183,
+   "type": "line",
+   "text": "The byte being sent to or received from the drive, shifted two bits at a time."
+  },
+  {
+   "address": 233,
+   "type": "line",
+   "text": "The colour fade's place in fade_colours (or the logo's two lists)."
+  },
+  {
+   "address": 234,
+   "type": "line",
+   "text": "The screen address of the line being printed or coloured, low byte (from line_addr_lo)."
+  },
+  {
+   "address": 235,
+   "type": "line",
+   "text": "High byte of line_ptr; the fade adds $D4 to it for a moment to reach colour RAM."
+  },
+  {
+   "address": 236,
+   "type": "line",
+   "text": "clear_line's pointer to the same line in colour RAM, low byte."
+  },
+  {
+   "address": 237,
+   "type": "line",
+   "text": "High byte of clear_line's colour RAM pointer."
+  },
+  {
+   "address": 255,
+   "type": "line",
+   "text": "0, the number the loader is told before the file M6 is loaded: back to the title."
+  },
+  {
+   "address": 1024,
+   "type": "line",
+   "text": "The screen at $0400. When the ending starts its first seven bytes hold the final score's digits, which ending_start copies into the score message."
+  },
+  {
+   "address": 1280,
+   "type": "line",
+   "text": "The screen's second page."
+  },
+  {
+   "address": 1536,
+   "type": "line",
+   "text": "The screen's third page."
+  },
+  {
+   "address": 1768,
+   "type": "line",
+   "text": "The screen's last page, cleared from here."
+  },
+  {
+   "address": 4305,
+   "type": "line",
+   "text": "A lone RTI: the NMI vector points here, so RESTORE does nothing."
+  },
+  {
+   "address": 4645,
+   "type": "line",
+   "text": "The ending's first instruction: blank screen, NMIs sent to nmi_none, the score's digits copied into the score message, the music started, and the raster interrupt set to irq_text at line $FA. Then the farewell plays (farewell) and the title screen follows (title_screen)."
+  },
+  {
+   "address": 4679,
+   "type": "line",
+   "text": "Copies the seven digits of the score from the top of the screen over the seven placeholder characters in messages, adding $21 to make each a character code."
+  },
+  {
+   "address": 4802,
+   "type": "line",
+   "text": "Waits three frames, draws the MYTH logo (logo_show) with the screen split at line $80, and fades it in."
+  },
+  {
+   "address": 4862,
+   "type": "line",
+   "text": "The title screen's loop: HISTORY, then IN THE MAKING, held and faded out, then YOUR FINAL SCORE and the score, held and faded out, over and over until fire is pressed."
+  },
+  {
+   "address": 5033,
+   "type": "line",
+   "text": "Fire was pressed: goes to the loader, which starts the game again."
+  },
+  {
+   "address": 5036,
+   "type": "line",
+   "text": "Clears the screen at $0400 and colour RAM."
+  },
+  {
+   "address": 5068,
+   "type": "line",
+   "text": "Clears the screen and points the VIC at it with the big character set ($3000)."
+  },
+  {
+   "address": 5082,
+   "type": "line",
+   "text": "Would fade the logo out from step 9; no instruction calls it."
+  },
+  {
+   "address": 5094,
+   "type": "line",
+   "text": "Shows the logo bitmap at $2000 in multicolour with every colour black, and starts the two-colour fade that brings it up (fade_two set). The colours it copies from $4000 and $4400 are all 0."
+  },
+  {
+   "address": 5128,
+   "type": "line",
+   "text": "Copies the logo's 200 screen and colour bytes and clears the rest, a page at a time."
+  },
+  {
+   "address": 5171,
+   "type": "line",
+   "text": "Points the fade at the logo's lines (line 4, 200 cells) and starts it, frame_wait frames a step."
+  },
+  {
+   "address": 5201,
+   "type": "line",
+   "text": "Raster interrupt at line $FA, below the picture. Plays a frame of music, counts wait_count down, and when fade_wait reaches 0 takes the fade's next colour and paints the line with it. Then sets the top of the next frame: the logo bitmap (split_mode 1) or text (2), with irq_split due at line split_line."
+  },
+  {
+   "address": 5212,
+   "type": "line",
+   "text": "The operand of the LDX #$FF at $145B: X kept across the interrupt."
+  },
+  {
+   "address": 5284,
+   "type": "line",
+   "text": "The operand of the LDY #$FF at $14A3: Y kept across it."
+  },
+  {
+   "address": 5326,
+   "type": "line",
+   "text": "The colours a line of text steps through: black, brown, orange, yellow, white, white, white, white, white, yellow, orange, brown, black, then $FF."
+  },
+  {
+   "address": 5340,
+   "type": "line",
+   "text": "Raster interrupt at split_line: under the logo switches to text, or under the text switches to the farewell picture, and points the next interrupt at irq_text."
+  },
+  {
+   "address": 5381,
+   "type": "line",
+   "text": "Shows the text screen: $0400 with the character set at $3000, multicolour bit off."
+  },
+  {
+   "address": 5405,
+   "type": "line",
+   "text": "Shows the logo: the bitmap at $2000 with the colours at $0400."
+  },
+  {
+   "address": 5418,
+   "type": "line",
+   "text": "Shows the farewell picture: VIC bank 3, bitmap $C000, screen colours $E000."
+  },
+  {
+   "address": 5443,
+   "type": "line",
+   "text": "Sets the bitmap and multicolour bits."
+  },
+  {
+   "address": 5459,
+   "type": "line",
+   "text": "The fade for the logo: takes a step's screen colours from fade_logo_screen and its colour RAM colour from fade_logo_ram, unless it is held at fade_hold_step."
+  },
+  {
+   "address": 5499,
+   "type": "line",
+   "text": "The logo's screen colours at each step (two colours a byte), $FF at the end. The five bytes after the first $FF are never reached."
+  },
+  {
+   "address": 5519,
+   "type": "line",
+   "text": "The logo's colour RAM colour at each step, $FF at the end."
+  },
+  {
+   "address": 5539,
+   "type": "line",
+   "text": "Moves line_ptr from the screen to the same line in colour RAM (adds $D4 to the high byte)."
+  },
+  {
+   "address": 5547,
+   "type": "line",
+   "text": "Moves line_ptr back from colour RAM to the screen."
+  },
+  {
+   "address": 5555,
+   "type": "line",
+   "text": "Fills fill_length+1 cells from line_ptr with A."
+  },
+  {
+   "address": 5566,
+   "type": "line",
+   "text": "Waits A frames, or until fire on port 2 cuts it to $14; once fire has been pressed every later wait is $14 frames too. Returns fire_pressed."
+  },
+  {
+   "address": 5592,
+   "type": "line",
+   "text": "Ends the wait when wait_count has run down."
+  },
+  {
+   "address": 5601,
+   "type": "line",
+   "text": "Points line_ptr at screen line Y (line_addr_lo and line_addr_hi)."
+  },
+  {
+   "address": 5612,
+   "type": "line",
+   "text": "Selects VIC bank A in $DD00 (3 for $0000, 0 for $C000)."
+  },
+  {
+   "address": 5629,
+   "type": "line",
+   "text": "The operand of the ORA #$FF at $15FC, written with the bank bits."
+  },
+  {
+   "address": 5634,
+   "type": "line",
+   "text": "Clears the line's characters and its colours."
+  },
+  {
+   "address": 5662,
+   "type": "line",
+   "text": "Clears the line and prints the message that ends at messages + Y, starting X columns in, in letters two characters wide and two high. It walks back to the 0 before the message, stacking the letters, then prints them; letter_gap sets the spacing. Starts the fade."
+  },
+  {
+   "address": 5672,
+   "type": "line",
+   "text": "Stacks the message's letters times four, from the last back to the 0 in front."
+  },
+  {
+   "address": 5686,
+   "type": "line",
+   "text": "Prints a letter's four characters, two on each line, and moves on by 2 to 4 columns."
+  },
+  {
+   "address": 5731,
+   "type": "line",
+   "text": "The messages in screen codes, each after a 0: YOU HAVE DEFEATED, DAMERON AND HIS, EVIL LEGIONS, WELL DONE HERO, YOUR FINAL SCORE, seven placeholders the score's digits go over, I BID THEE FAREWELL, TILL NEXT WE MEET, HISTORY, IN THE MAKING, and a last one of symbols that nothing prints."
+  },
+  {
+   "address": 5795,
+   "type": "line",
+   "text": "The messages from YOUR FINAL SCORE on."
+  },
+  {
+   "address": 5813,
+   "type": "line",
+   "text": "The seven placeholders in the score message, written over with the score."
+  },
+  {
+   "address": 5858,
+   "type": "line",
+   "text": "HISTORY and IN THE MAKING, the title screen's messages."
+  },
+  {
+   "address": 5895,
+   "type": "line",
+   "text": "Where each of the farewell's eight messages ends in messages, the last message first."
+  },
+  {
+   "address": 5903,
+   "type": "line",
+   "text": "The column each of the farewell's messages starts at."
+  },
+  {
+   "address": 5911,
+   "type": "line",
+   "text": "The priestess's farewell: her picture under a line of text, with its colours copied from the RAM under the I/O area, and then the eight messages (farewell_loop)."
+  },
+  {
+   "address": 5962,
+   "type": "line",
+   "text": "Copies the picture's colour RAM values from $E400, switching the I/O area out for each read."
+  },
+  {
+   "address": 6040,
+   "type": "line",
+   "text": "Shows the farewell's next message on line 3, holds it for 60 frames (120 for the score), fades it out, and goes on until message_num is below 0."
+  },
+  {
+   "address": 6090,
+   "type": "line",
+   "text": "Fades the message out from step 7."
+  },
+  {
+   "address": 6121,
+   "type": "line",
+   "text": "A last wait of 50 frames, and the return to title_screen."
+  },
+  {
+   "address": 6130,
+   "type": "line",
+   "text": "Low bytes of the address of each of the 25 screen lines at $0400."
+  },
+  {
+   "address": 6155,
+   "type": "line",
+   "text": "High bytes of the screen lines' addresses."
+  },
+  {
+   "address": 6180,
+   "type": "line",
+   "text": "The farewell's message being shown, from 7 down."
+  },
+  {
+   "address": 6181,
+   "type": "line",
+   "text": "The step at which a fade stops while fade_hold is set."
+  },
+  {
+   "address": 6182,
+   "type": "line",
+   "text": "Frames until the fade's next step; $FF once the fade has ended."
+  },
+  {
+   "address": 6183,
+   "type": "line",
+   "text": "Frames left of wait_frames's wait, counted down by irq_text."
+  },
+  {
+   "address": 6184,
+   "type": "line",
+   "text": "The number of cells the fade paints, less one."
+  },
+  {
+   "address": 6185,
+   "type": "line",
+   "text": "While set, a fade stops at fade_hold_step instead of running on to black."
+  },
+  {
+   "address": 6186,
+   "type": "line",
+   "text": "What the screen shows: 0 text alone, 1 the logo over text, 2 text over the farewell picture."
+  },
+  {
+   "address": 6187,
+   "type": "line",
+   "text": "Set for the logo, whose fade changes screen and colour RAM colours together (fade_two_step)."
+  },
+  {
+   "address": 6188,
+   "type": "line",
+   "text": "$14 once fire has been pressed, 0 before."
+  },
+  {
+   "address": 6189,
+   "type": "line",
+   "text": "The raster line irq_split runs at: $60 in the farewell, $80 on the title screen."
+  },
+  {
+   "address": 6190,
+   "type": "line",
+   "text": "How far print_letter steps back after a letter: $27 puts the next letter 2 columns on, $26 3 columns, and $25 4 columns."
+  },
+  {
+   "address": 6191,
+   "type": "line",
+   "text": "Frames between the steps of a fade: 6, or 8 in the farewell and on the title screen."
+  },
+  {
+   "address": 9472,
+   "type": "line",
+   "text": "The MYTH logo's part of the multicolour bitmap at $2000, lines 4 to 8."
+  },
+  {
+   "address": 10496,
+   "type": "line",
+   "text": "The rest of the logo's bitmap, to $2B2F."
+  },
+  {
+   "address": 12288,
+   "type": "line",
+   "text": "The ending's character set: each letter is four characters, top left, top right, bottom left, and bottom right, from code times four."
+  },
+  {
+   "address": 13312,
+   "type": "line",
+   "text": "The character set's codes from $80, letters and the score's digits."
+  },
+  {
+   "address": 16384,
+   "type": "line",
+   "text": "512 bytes copied to the logo's screen lines, all 0, so the logo starts black."
+  },
+  {
+   "address": 16640,
+   "type": "line",
+   "text": "The second page of the logo's screen bytes, all 0."
+  },
+  {
+   "address": 17408,
+   "type": "line",
+   "text": "512 bytes copied to the logo's colour RAM lines, all 0."
+  },
+  {
+   "address": 17664,
+   "type": "line",
+   "text": "The second page of them, all 0."
+  },
+  {
+   "address": 22180,
+   "type": "line",
+   "text": "Blanks the screen, silences the sound, turns the interrupts off, loads the file M6 at $0900 (load_file) and runs it."
+  },
+  {
+   "address": 22245,
+   "type": "line",
+   "text": "Loads a file from the drive two bits at a time: writes the VIC bank bits into the send and receive routines' operands, sends the command and the file name in X and Y, takes the load address, then stores bytes to the end marker. $AC escapes a data byte; $AC $FF ends the file, and $AC $F7 ends it with an error."
+  },
+  {
+   "address": 22294,
+   "type": "line",
+   "text": "Takes the next byte: a marker after $AC, or a byte to store."
+  },
+  {
+   "address": 22322,
+   "type": "line",
+   "text": "Stores a byte and moves load_ptr on."
+  },
+  {
+   "address": 22334,
+   "type": "line",
+   "text": "Ends the load with the carry clear; the error end jumps past the CLC."
+  },
+  {
+   "address": 22335,
+   "type": "line",
+   "text": "Returns with the file name in X and Y."
+  },
+  {
+   "address": 22344,
+   "type": "line",
+   "text": "Sends the drive command A and the two characters of the file name."
+  },
+  {
+   "address": 22352,
+   "type": "line",
+   "text": "The operand of the LDA #$27 at $574F, written with the VIC bank bits so the bank is kept."
+  },
+  {
+   "address": 22376,
+   "type": "line",
+   "text": "Reads a byte from the drive into load_bits, two bits at a time."
+  },
+  {
+   "address": 22393,
+   "type": "line",
+   "text": "The RTS that ends get_byte, called once on its own as a delay."
+  },
+  {
+   "address": 22394,
+   "type": "line",
+   "text": "Reads two bits from the serial bus's data line, one after each change of the clock line."
+  },
+  {
+   "address": 22395,
+   "type": "line",
+   "text": "The operand of the LDX #$97 at $577A, written with the VIC bank bits by load_file."
+  },
+  {
+   "address": 22410,
+   "type": "line",
+   "text": "The operand of the LDX #$C7 at $5789, written with the VIC bank bits."
+  },
+  {
+   "address": 22421,
+   "type": "line",
+   "text": "Sends A to the drive, two bits at a time."
+  },
+  {
+   "address": 22436,
+   "type": "line",
+   "text": "Sends two bits of load_bits on the data line."
+  },
+  {
+   "address": 22437,
+   "type": "line",
+   "text": "The operand of the LDA #$17 at $57A4, written with the VIC bank bits."
+  },
+  {
+   "address": 22452,
+   "type": "line",
+   "text": "The operand of the LDA #$07 at $57B3, written with the VIC bank bits."
+  },
+  {
+   "address": 22465,
+   "type": "line",
+   "text": "Waits a moment, then until the drive lets the clock line go ($DD00 bit 6), and sets the lines back."
+  },
+  {
+   "address": 22478,
+   "type": "line",
+   "text": "The operand of the LDA #$C7 at $57CD, written with the VIC bank bits."
+  },
+  {
+   "address": 22493,
+   "type": "line",
+   "text": "A byte before the file name that no instruction reads."
+  },
+  {
+   "address": 22494,
+   "type": "line",
+   "text": "The first character of the file name being loaded."
+  },
+  {
+   "address": 22495,
+   "type": "line",
+   "text": "The second character of the file name."
+  },
+  {
+   "address": 22496,
+   "type": "line",
+   "text": "Written with $FE by wait_drive; nothing reads it."
+  },
+  {
+   "address": 22497,
+   "type": "line",
+   "text": "The end of an unpacker and a second copy of the loader's routines, which no instruction in the ending calls."
+  },
+  {
+   "address": 36864,
+   "type": "line",
+   "text": "The music player's entry points, a jump table: music_init (here; the ending's only tune needs no number), music_stop ($9003), and music_play ($9006)."
+  },
+  {
+   "address": 36867,
+   "type": "line",
+   "text": "Jumps to music_halt; the ending never calls it."
+  },
+  {
+   "address": 36870,
+   "type": "line",
+   "text": "Jumps to music_frame. irq_text calls it every frame, and ending_start once before the tune starts."
+  },
+  {
+   "address": 36873,
+   "type": "line",
+   "text": "Set by a pattern's $FC command: the volume then drops by one every music_fade_wait frames until it reaches 0 and the music stops."
+  },
+  {
+   "address": 36874,
+   "type": "line",
+   "text": "The address the music data's offsets are counted from, low byte ($00): the track and pattern tables hold offsets from $9000."
+  },
+  {
+   "address": 36875,
+   "type": "line",
+   "text": "The high byte of music_base ($90)."
+  },
+  {
+   "address": 36876,
+   "type": "line",
+   "text": "Starts tune A: keeps its number, takes its three settings from tune_settings (the tick length, the operand at $9237, and a transpose, the operand at $92A2), puts the voices' track offsets in voice_track, sets the filter mode ($30), resonance ($F1) and volume 15, clears the voice state from $90CD to $90F3, music_fade and the SID's voice registers, and switches the player on (music_on $FF)."
+  },
+  {
+   "address": 36888,
+   "type": "line",
+   "text": "The tune being played (only tune 0 exists)."
+  },
+  {
+   "address": 36963,
+   "type": "line",
+   "text": "The SID register offset of each voice: 0, 7 and 14."
+  },
+  {
+   "address": 36966,
+   "type": "line",
+   "text": "Frames in each note step of the tune (from tune_settings)."
+  },
+  {
+   "address": 36967,
+   "type": "line",
+   "text": "The voice the player is working on, 2 to 0."
+  },
+  {
+   "address": 36968,
+   "type": "line",
+   "text": "The track or pattern byte being read, and scratch for the slide and vibrato sums."
+  },
+  {
+   "address": 36969,
+   "type": "line",
+   "text": "Each voice's frequency, low byte, as written to the SID."
+  },
+  {
+   "address": 36972,
+   "type": "line",
+   "text": "Each voice's frequency, high byte."
+  },
+  {
+   "address": 36975,
+   "type": "line",
+   "text": "Each voice's pulse width, low byte."
+  },
+  {
+   "address": 36978,
+   "type": "line",
+   "text": "Each voice's pulse width, high nibble."
+  },
+  {
+   "address": 36981,
+   "type": "line",
+   "text": "Each voice's attack and decay, from the instrument."
+  },
+  {
+   "address": 36984,
+   "type": "line",
+   "text": "Each voice's sustain and release, from the instrument."
+  },
+  {
+   "address": 36987,
+   "type": "line",
+   "text": "Each voice's gate mask: $FF keeps the waveform's gate bit, $FE releases the note."
+  },
+  {
+   "address": 36990,
+   "type": "line",
+   "text": "Each voice's instrument offset (instrument number times 8 into instruments)."
+  },
+  {
+   "address": 36993,
+   "type": "line",
+   "text": "Frames since each voice's note began."
+  },
+  {
+   "address": 36996,
+   "type": "line",
+   "text": "0 on a note's first two frames, so the effect programs start again; otherwise the frame count."
+  },
+  {
+   "address": 36999,
+   "type": "line",
+   "text": "The instrument's fifth byte for this voice: bit 3 plays a drum program; bits 0 to 2 choose a filter program."
+  },
+  {
+   "address": 37000,
+   "type": "line",
+   "text": "The instrument's vibrato byte: bits 0 to 2 the delay, bits 4 to 6 the depth (a shift of the note's step), bit 7 a slowly widening vibrato."
+  },
+  {
+   "address": 37001,
+   "type": "line",
+   "text": "The instrument's pulse byte: low nibble a pulse program, high nibble the vibrato's start delay."
+  },
+  {
+   "address": 37002,
+   "type": "line",
+   "text": "The instrument's eighth byte: bit 0 detunes the voice up, bit 2 plays the arpeggio set by the pattern, high nibble an arpeggio or drum program."
+  },
+  {
+   "address": 37003,
+   "type": "line",
+   "text": "Each voice's arpeggio program, set by a pattern byte from $60 to $6F."
+  },
+  {
+   "address": 37006,
+   "type": "line",
+   "text": "Frames until each voice's arpeggio steps."
+  },
+  {
+   "address": 37009,
+   "type": "line",
+   "text": "Each voice's place in its arpeggio program."
+  },
+  {
+   "address": 37012,
+   "type": "line",
+   "text": "Each voice's vibrato step count before it turns."
+  },
+  {
+   "address": 37015,
+   "type": "line",
+   "text": "Each voice's vibrato direction (0 up, 1 down)."
+  },
+  {
+   "address": 37018,
+   "type": "line",
+   "text": "Frames before each voice's vibrato starts."
+  },
+  {
+   "address": 37021,
+   "type": "line",
+   "text": "The filter cutoff written to $D416."
+  },
+  {
+   "address": 37022,
+   "type": "line",
+   "text": "Frames until the filter program steps."
+  },
+  {
+   "address": 37023,
+   "type": "line",
+   "text": "The filter program's place."
+  },
+  {
+   "address": 37024,
+   "type": "line",
+   "text": "Each voice's place in its pulse program."
+  },
+  {
+   "address": 37027,
+   "type": "line",
+   "text": "Frames until each voice's pulse program steps."
+  },
+  {
+   "address": 37030,
+   "type": "line",
+   "text": "Each voice's pulse width step per frame."
+  },
+  {
+   "address": 37033,
+   "type": "line",
+   "text": "Each voice's pulse sweep: bit 0 sets up or down, $FF holds the width still."
+  },
+  {
+   "address": 37036,
+   "type": "line",
+   "text": "Set while a voice holds a note through a pattern's long rest ($E0 and up); the effects are then skipped."
+  },
+  {
+   "address": 37039,
+   "type": "line",
+   "text": "Each voice's frequency high byte before vibrato, which the vibrato adds to."
+  },
+  {
+   "address": 37042,
+   "type": "line",
+   "text": "A second copy of each note's high byte, set with voice_freq_base."
+  },
+  {
+   "address": 37045,
+   "type": "line",
+   "text": "Frames left of an instrument's noise attack."
+  },
+  {
+   "address": 37048,
+   "type": "line",
+   "text": "Each voice's target note of a glide (pattern command $FD)."
+  },
+  {
+   "address": 37051,
+   "type": "line",
+   "text": "Each voice's glide speed; 0 when it is not gliding."
+  },
+  {
+   "address": 37054,
+   "type": "line",
+   "text": "The glide's step per frame, low byte (the high byte in music_byte)."
+  },
+  {
+   "address": 37057,
+   "type": "line",
+   "text": "How far each voice's widening vibrato has grown."
+  },
+  {
+   "address": 37060,
+   "type": "line",
+   "text": "Each voice's place in its drum program."
+  },
+  {
+   "address": 37063,
+   "type": "line",
+   "text": "1 when the next note restarts the envelope, 0 after a $FB (tied) note."
+  },
+  {
+   "address": 37066,
+   "type": "line",
+   "text": "Each voice's track offset into track_ptrs (set from the tune number)."
+  },
+  {
+   "address": 37067,
+   "type": "line",
+   "text": "voice_track's entry for voice 1."
+  },
+  {
+   "address": 37068,
+   "type": "line",
+   "text": "voice_track's entry for voice 2; music_start also clears the 39 bytes after it."
+  },
+  {
+   "address": 37069,
+   "type": "line",
+   "text": "Frames left in the current note step, from music_speed."
+  },
+  {
+   "address": 37070,
+   "type": "line",
+   "text": "Frames to the next tick, from the operand of the LDA #$06 at $9236."
+  },
+  {
+   "address": 37071,
+   "type": "line",
+   "text": "Each voice's waveform (control register value before the gate mask)."
+  },
+  {
+   "address": 37074,
+   "type": "line",
+   "text": "Frames between volume steps of the fade."
+  },
+  {
+   "address": 37075,
+   "type": "line",
+   "text": "Bit 7 set when a voice's pulse program leaves the width alone."
+  },
+  {
+   "address": 37078,
+   "type": "line",
+   "text": "Each voice's place in its track."
+  },
+  {
+   "address": 37081,
+   "type": "line",
+   "text": "Each voice's transpose, set by a track byte $80 and up."
+  },
+  {
+   "address": 37084,
+   "type": "line",
+   "text": "Added to each pattern instrument command (always 0)."
+  },
+  {
+   "address": 37087,
+   "type": "line",
+   "text": "How many more times each voice repeats its pattern (track byte $70 to $7F)."
+  },
+  {
+   "address": 37090,
+   "type": "line",
+   "text": "Each voice's place in its pattern."
+  },
+  {
+   "address": 37093,
+   "type": "line",
+   "text": "Each voice's instrument number (pattern byte $C0 and up)."
+  },
+  {
+   "address": 37096,
+   "type": "line",
+   "text": "Each voice's note length in steps (pattern byte $81 and up, added up over several bytes)."
+  },
+  {
+   "address": 37099,
+   "type": "line",
+   "text": "Steps left of each voice's note."
+  },
+  {
+   "address": 37105,
+   "type": "line",
+   "text": "Each voice's note number with its transpose."
+  },
+  {
+   "address": 37107,
+   "type": "line",
+   "text": "The byte before note_freq_lo, read as the note below."
+  },
+  {
+   "address": 37108,
+   "type": "line",
+   "text": "The low bytes of the SID frequency of each of 95 notes, a semitone apart."
+  },
+  {
+   "address": 37202,
+   "type": "line",
+   "text": "The byte before note_freq_hi."
+  },
+  {
+   "address": 37203,
+   "type": "line",
+   "text": "The high bytes of the note frequencies."
+  },
+  {
+   "address": 37298,
+   "type": "line",
+   "text": "Each of the 39 patterns' offsets from music_base, low byte then high byte; pattern 0 points at the byte after the data."
+  },
+  {
+   "address": 37299,
+   "type": "line",
+   "text": "The high bytes of pattern_ptrs, read with the same index."
+  },
+  {
+   "address": 37376,
+   "type": "line",
+   "text": "Starts tune 0 through music_start; no instruction calls it."
+  },
+  {
+   "address": 37382,
+   "type": "line",
+   "text": "Turns the three voices' gates off and switches the player off (music_on 0)."
+  },
+  {
+   "address": 37397,
+   "type": "line",
+   "text": "One frame of music, while music_on (the operand of this LDA) is negative: steps the fade, counts the tick and the step, and for each voice reads its track and patterns at the start of a note, then runs the note's effects (glide, arpeggio, vibrato, filter, pulse, drum) and writes its registers."
+  },
+  {
+   "address": 37398,
+   "type": "line",
+   "text": "The operand of the LDA at $9215: $FF while the music plays, 0 when it is stopped."
+  },
+  {
+   "address": 37423,
+   "type": "line",
+   "text": "Counts the tick (music_tick) and, when it wraps, the step (music_step); then the voice loop from voice 2."
+  },
+  {
+   "address": 37431,
+   "type": "line",
+   "text": "The operand of the LDA #$06 at $9236: frames per tick, set from tune_settings by music_start (0 for tune 0)."
+  },
+  {
+   "address": 37448,
+   "type": "line",
+   "text": "For this voice: unless a new step has begun, goes straight to the effects (music_effects). At a step's start, counts the note down and reads the next pattern byte when it has run out."
+  },
+  {
+   "address": 37470,
+   "type": "line",
+   "text": "Reads the voice's next track byte through its track pointer (track_ptrs plus music_base): $FE stops the music, $FF loops to the track's start, $80 and up sets the transpose, $70 to $7F a repeat count, and below that it is a pattern number."
+  },
+  {
+   "address": 37498,
+   "type": "line",
+   "text": "The LDA $FFFF,Y here reads the track; its operand is set to the voice's track address."
+  },
+  {
+   "address": 37502,
+   "type": "line",
+   "text": "The operand of track_byte's LDA $FFFF,Y, low byte: the voice's track address, set by track_next."
+  },
+  {
+   "address": 37503,
+   "type": "line",
+   "text": "The track address's high byte."
+  },
+  {
+   "address": 37538,
+   "type": "line",
+   "text": "The operand of the ADC #$00 at $92A1: the tune's transpose added to each track transpose byte, from tune_settings."
+  },
+  {
+   "address": 37558,
+   "type": "line",
+   "text": "Points pattern_ptr at the pattern (pattern_ptrs plus music_base)."
+  },
+  {
+   "address": 37577,
+   "type": "line",
+   "text": "Reads the voice's next pattern byte: $FF ends the pattern (repeating it or going on in the track), $FE sets the filter resonance, $FD starts a glide, $FC starts the fade, $FB ties the note, $E0 and up rests that many steps, $C0 and up chooses the instrument, $81 and up sets the note length, $60 and up an arpeggio, and below $60 it is a note."
+  },
+  {
+   "address": 37653,
+   "type": "line",
+   "text": "A glide ($FD): its speed, the note, and the target note, after which the note is played."
+  },
+  {
+   "address": 37834,
+   "type": "line",
+   "text": "Starts a note: sets its length, clears its timers, looks up its frequency (note_freq_lo/hi), takes the instrument's envelope and, unless tied, its pulse width and waveform."
+  },
+  {
+   "address": 37980,
+   "type": "line",
+   "text": "A note already running: releases the gate when the instrument's release time (high nibble of its fifth byte) is reached or the note ends, unless the next note is tied."
+  },
+  {
+   "address": 38023,
+   "type": "line",
+   "text": "The effects, every frame: counts the note's frames and reads the instrument's four effect bytes into instr_flags, instr_vibrato, instr_pulse and instr_extra."
+  },
+  {
+   "address": 38097,
+   "type": "line",
+   "text": "A glide moves the frequency toward the target by glide_speed until it reaches it."
+  },
+  {
+   "address": 38245,
+   "type": "line",
+   "text": "The arpeggio or drum program, when the instrument has one: steps through its list of note offsets (or fixed notes, bit 7 set), $FF looping and $FE holding."
+  },
+  {
+   "address": 38401,
+   "type": "line",
+   "text": "Vibrato: after its delay, swings the frequency up and down by the note's step shifted by the depth, turning after a set count."
+  },
+  {
+   "address": 38535,
+   "type": "line",
+   "text": "The operand of the CMP #$00 at $9686: the instrument's vibrato start delay (instr_pulse's high nibble), compared with the steps the note has run."
+  },
+  {
+   "address": 38612,
+   "type": "line",
+   "text": "The filter program for voice 0, when the instrument names one: its first byte gives the filter mode and the voices routed through it, then pairs of time and cutoff; when none plays the cutoff is held at $FF."
+  },
+  {
+   "address": 38683,
+   "type": "line",
+   "text": "The operand of the LDA #$00 at $971A: $FF once the filter program has reached its end, so it stops stepping."
+  },
+  {
+   "address": 38704,
+   "type": "line",
+   "text": "The operand of the LDA #$00 at $972F: the filter program's loop point (the low nibble of its first byte); 0 means the program stops at its end."
+  },
+  {
+   "address": 38733,
+   "type": "line",
+   "text": "The operand of the ADC #$00 at $974C: the cutoff's step per frame from the filter program."
+  },
+  {
+   "address": 38738,
+   "type": "line",
+   "text": "The operand of the LDA #$00 at $9751: the voice whose filter program last ran; when that voice plays an instrument with none, the cutoff goes back to $FF."
+  },
+  {
+   "address": 38757,
+   "type": "line",
+   "text": "The pulse program, when the instrument names one: sweeps the pulse width up or down by its step for a set time, turning at the ends."
+  },
+  {
+   "address": 38917,
+   "type": "line",
+   "text": "The operand of the CMP #$00 at $9804: the pulse width's upper limit (the low nibble of the pulse program's first byte)."
+  },
+  {
+   "address": 38945,
+   "type": "line",
+   "text": "The operand of the CMP #$00 at $9820: the pulse width's lower limit (the high nibble)."
+  },
+  {
+   "address": 38951,
+   "type": "line",
+   "text": "A noise attack: for an instrument with a drum time, the waveform is noise for its first frames and then the instrument's own."
+  },
+  {
+   "address": 39027,
+   "type": "line",
+   "text": "A drum program: steps through a list of waveforms, one a frame."
+  },
+  {
+   "address": 39102,
+   "type": "line",
+   "text": "Writes the voice's registers: sustain and release, attack and decay, waveform with the gate mask, pulse width, and frequency (raised by 8 when instr_extra bit 0 asks); then the next voice, and at the end the volume and filter mode ($D418) and filter routing ($D417)."
+  },
+  {
+   "address": 39179,
+   "type": "line",
+   "text": "The volume, the operand of the LDA at $990A: 15 at the start, lowered by the fade."
+  },
+  {
+   "address": 39181,
+   "type": "line",
+   "text": "The filter mode bits ORed with the volume (the operand of the ORA at $990C): $30 at the start, set by filter programs."
+  },
+  {
+   "address": 39186,
+   "type": "line",
+   "text": "The resonance and routing written to $D417 (the operand of the LDA at $9911)."
+  },
+  {
+   "address": 39191,
+   "type": "line",
+   "text": "Each voice's track offset from music_base for tune 0, low byte then high byte: track_0, track_1, and track_2."
+  },
+  {
+   "address": 39192,
+   "type": "line",
+   "text": "The high bytes of track_ptrs."
+  },
+  {
+   "address": 39197,
+   "type": "line",
+   "text": "Tune 0's settings: frames per step (2), the tick length (0, so every frame ticks), and a transpose (4 semitones up)."
+  },
+  {
+   "address": 39198,
+   "type": "line",
+   "text": "Tune 0's tick length, music_tick_len."
+  },
+  {
+   "address": 39199,
+   "type": "line",
+   "text": "Tune 0's transpose, 4, which music_start writes into music_transpose."
+  },
+  {
+   "address": 39200,
+   "type": "line",
+   "text": "Low bytes of the three pulse programs (high bytes in pulse_prog_hi)."
+  },
+  {
+   "address": 39203,
+   "type": "line",
+   "text": "High bytes of the pulse programs."
+  },
+  {
+   "address": 39206,
+   "type": "line",
+   "text": "Low bytes of the two filter programs."
+  },
+  {
+   "address": 39208,
+   "type": "line",
+   "text": "High bytes of the filter programs."
+  },
+  {
+   "address": 39210,
+   "type": "line",
+   "text": "Low bytes of the twelve arpeggio programs."
+  },
+  {
+   "address": 39222,
+   "type": "line",
+   "text": "High bytes of the arpeggio programs."
+  },
+  {
+   "address": 39234,
+   "type": "line",
+   "text": "Low bytes of the two drum programs."
+  },
+  {
+   "address": 39236,
+   "type": "line",
+   "text": "High bytes of the drum programs."
+  },
+  {
+   "address": 39238,
+   "type": "line",
+   "text": "The pulse, filter, arpeggio, and drum programs the tables above point at, to $99B1."
+  },
+  {
+   "address": 39346,
+   "type": "line",
+   "text": "Twenty-three instruments of eight bytes: pulse width, waveform, attack/decay, sustain/release, flags, vibrato, pulse program, and arpeggio or drum program."
+  },
+  {
+   "address": 39347,
+   "type": "line",
+   "text": "Each instrument's waveform, its second byte."
+  },
+  {
+   "address": 39348,
+   "type": "line",
+   "text": "Each instrument's attack/decay."
+  },
+  {
+   "address": 39349,
+   "type": "line",
+   "text": "Each instrument's sustain/release."
+  },
+  {
+   "address": 39350,
+   "type": "line",
+   "text": "Each instrument's flags."
+  },
+  {
+   "address": 39351,
+   "type": "line",
+   "text": "Each instrument's vibrato."
+  },
+  {
+   "address": 39352,
+   "type": "line",
+   "text": "Each instrument's pulse program."
+  },
+  {
+   "address": 39353,
+   "type": "line",
+   "text": "Each instrument's arpeggio or drum program; its high nibble also decides whether the note restarts the waveform."
+  },
+  {
+   "address": 39530,
+   "type": "line",
+   "text": "For each drum setting, the frames of noise at the note's start."
+  },
+  {
+   "address": 39535,
+   "type": "line",
+   "text": "For each drum setting, the waveform or the arpeggio program it uses."
+  },
+  {
+   "address": 39540,
+   "type": "line",
+   "text": "Voice 0's track: transpose bytes before pattern numbers, $FF to loop."
+  },
+  {
+   "address": 39706,
+   "type": "line",
+   "text": "Voice 2's track."
+  },
+  {
+   "address": 39819,
+   "type": "line",
+   "text": "Voice 1's track."
+  },
+  {
+   "address": 39869,
+   "type": "line",
+   "text": "The patterns, to $9FED: each a list of notes, lengths, instruments, and commands ending in $FF."
+  },
+  {
+   "address": 40547,
+   "type": "line",
+   "text": "The patterns from this one on, to $9FED."
+  },
+  {
+   "address": 49152,
+   "type": "line",
+   "text": "The farewell picture's multicolour bitmap, 40 by 25 cells; its top is black."
+  },
+  {
+   "address": 50176,
+   "type": "line",
+   "text": "The picture's bitmap from cell 128, still black."
+  },
+  {
+   "address": 51200,
+   "type": "line",
+   "text": "The picture's bitmap from cell 256: the top of the priestess's hair."
+  },
+  {
+   "address": 52224,
+   "type": "line",
+   "text": "The picture's bitmap from cell 384."
+  },
+  {
+   "address": 53248,
+   "type": "line",
+   "text": "The picture's bitmap from cell 512, in the RAM under the I/O area."
+  },
+  {
+   "address": 54272,
+   "type": "line",
+   "text": "The picture's bitmap from cell 640."
+  },
+  {
+   "address": 55296,
+   "type": "line",
+   "text": "Colour RAM, and under it the picture's bitmap from cell 768."
+  },
+  {
+   "address": 55552,
+   "type": "line",
+   "text": "Colour RAM's second page."
+  },
+  {
+   "address": 55808,
+   "type": "line",
+   "text": "Colour RAM's third page."
+  },
+  {
+   "address": 56040,
+   "type": "line",
+   "text": "Colour RAM's last page, cleared from here."
+  },
+  {
+   "address": 56320,
+   "type": "line",
+   "text": "The picture's bitmap from cell 896, to $DF3F."
+  },
+  {
+   "address": 57344,
+   "type": "line",
+   "text": "The picture's two screen colours for each cell."
+  },
+  {
+   "address": 58368,
+   "type": "line",
+   "text": "The picture's third colour for each cell, copied to colour RAM by farewell."
+  },
+  {
+   "address": 58624,
+   "type": "line",
+   "text": "The second page of the picture's colour RAM bytes."
+  },
+  {
+   "address": 58880,
+   "type": "line",
+   "text": "The third page of the picture's colour RAM bytes."
+  },
+  {
+   "address": 59112,
+   "type": "line",
+   "text": "The picture's last colour RAM bytes, copied from here to $DAE8."
+  }
+ ]
 }
