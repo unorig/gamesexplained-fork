@@ -1,0 +1,21 @@
+{
+  "title": "Room file AA",
+  "order": 4,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$BF31"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

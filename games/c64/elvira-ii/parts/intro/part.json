@@ -1,0 +1,29 @@
+{
+  "title": "The intro: Flair logo, credits and tune",
+  "order": 0,
+  "over": "engine",
+  "ranges": [
+    [
+      "$0800",
+      "$1DFF"
+    ],
+    [
+      "$7F40",
+      "$AEBE"
+    ],
+    [
+      "$F46F",
+      "$FFF8"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Room file E3",
+  "order": 20,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$B0DA"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

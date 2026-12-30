@@ -1,0 +1,21 @@
+{
+  "title": "Room file D4",
+  "order": 15,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$C0D5"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

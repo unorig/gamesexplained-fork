@@ -1,0 +1,24 @@
+{
+  "title": "The engine",
+  "order": 1,
+  "ranges": [
+    [
+      "$0002",
+      "$777F"
+    ],
+    [
+      "$E000",
+      "$FFFF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

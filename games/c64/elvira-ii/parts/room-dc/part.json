@@ -1,0 +1,21 @@
+{
+  "title": "Room file DC",
+  "order": 17,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$BE3C"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Room file A4",
+  "order": 3,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$BDDF"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

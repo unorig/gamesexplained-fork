@@ -1,0 +1,21 @@
+{
+  "title": "Room file CC",
+  "order": 10,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$CFFC"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

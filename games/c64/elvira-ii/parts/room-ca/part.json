@@ -1,0 +1,21 @@
+{
+  "title": "Room file CA",
+  "order": 9,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$A7E2"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

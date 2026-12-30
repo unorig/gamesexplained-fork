@@ -1,0 +1,21 @@
+{
+  "title": "Room file B6",
+  "order": 7,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$C9D8"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

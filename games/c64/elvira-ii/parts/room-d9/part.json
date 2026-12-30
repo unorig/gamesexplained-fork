@@ -1,0 +1,21 @@
+{
+  "title": "Room file D9",
+  "order": 16,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$CAE4"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

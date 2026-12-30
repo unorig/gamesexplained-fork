@@ -1,0 +1,21 @@
+{
+  "title": "Room file E7",
+  "order": 22,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$BBE3"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

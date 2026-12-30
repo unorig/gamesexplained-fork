@@ -1,0 +1,21 @@
+{
+  "title": "Room file B8",
+  "order": 8,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$ABCC"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

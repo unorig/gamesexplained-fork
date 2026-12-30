@@ -1,0 +1,21 @@
+{
+  "title": "Room file DD",
+  "order": 18,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$8FDE"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

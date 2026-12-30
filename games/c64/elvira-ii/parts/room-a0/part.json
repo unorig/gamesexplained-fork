@@ -1,0 +1,21 @@
+{
+  "title": "Room file A0",
+  "order": 2,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$C913"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

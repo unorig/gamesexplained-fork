@@ -1,0 +1,21 @@
+{
+  "title": "Room file DE",
+  "order": 19,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$B841"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}

@@ -1,0 +1,21 @@
+{
+  "title": "Saving and loading a game (file LA)",
+  "order": 24,
+  "over": "engine",
+  "ranges": [
+    [
+      "$7780",
+      "$7BDD"
+    ]
+  ],
+  "video": {
+    "screen": "",
+    "charset": ""
+  },
+  "coverage": {
+    "exclude": [],
+    "extra": [],
+    "include": []
+  },
+  "io": []
+}
